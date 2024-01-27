@@ -23,10 +23,7 @@ Route::get('/', function () {
 
 
 
-Route::get('/', [UserController::class, 'index']);
-Route::post('/register', [UserController::class, 'store']);
-Route::get('/get-users', [UserController::class, 'getUsers']);
 
+Auth::routes();
 
-Route::get('/image', [ImageController::class, 'index']);
-Route::post('/post/images', [ImageController::class, 'store']);
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
