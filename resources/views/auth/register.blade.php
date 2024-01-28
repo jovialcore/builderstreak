@@ -66,7 +66,7 @@
                         </div>
                         <!-- /Logo -->
                         <h4 class="mb-2">Adventure starts here 🚀</h4>
-                        <p class="mb-4">Make your #buildInPublic fun, create memories track streaks </p>
+                        <p class="mb-4">Make your #buildInPublic fun, create memories track your Streak! </p>
 
                         <form id="formAuthentication" method="POST" action="{{ route('register') }}" class="mb-3">
 
