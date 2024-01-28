@@ -104,7 +104,8 @@
                             <div class="mb-3">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="remember-me" />
-                                    <label class="form-check-label" for="remember-me"> Remember Me </label>
+                                    <label class="form-check-label" name="remember" for="remember-me"  {{ old('remember') ? 'checked' : '' }}> Remember Me </label>
+                                    </label>
                                 </div>
                             </div>
                             <div class="mb-3">
