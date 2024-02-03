@@ -3,7 +3,7 @@
 @section('content')
 
 <div class="row">
-    <div class="col-lg-8 mb-4 order-0">
+    <div class="col-lg-6 mb-4 order-0">
       <div class="card">
         <div class="d-flex align-items-end row">
           <div class="col-sm-7">
@@ -29,7 +29,7 @@
         </div>
       </div>
     </div>
-    <div class="col-lg-4 col-md-4 order-1">
+    <div class="col-lg-6 col-md-4 order-1">
       <div class="row">
         <div class="col-lg-6 col-md-12 col-6 mb-4">
           <div class="card">
@@ -57,9 +57,9 @@
                   </div>
                 </div>
               </div>
-              <span class="fw-medium d-block mb-1">Profit</span>
-              <h3 class="card-title mb-2">$12,628</h3>
-              <small class="text-success fw-medium"><i class="bx bx-up-arrow-alt"></i> +72.80%</small>
+              <span class="fw-medium d-block mb-1">No of Streak Days</span>
+              <h3 class="card-title mb-2">30</h3>
+              <small class="text-danger fw-medium"><i class="bx bx-up-arrow-alt"></i> Out of 40 day remaining</small>
             </div>
           </div>
         </div>
@@ -89,16 +89,16 @@
                   </div>
                 </div>
               </div>
-              <span>Sales</span>
-              <h3 class="card-title text-nowrap mb-1">$4,679</h3>
-              <small class="text-success fw-medium"><i class="bx bx-up-arrow-alt"></i> +28.42%</small>
+              <span>Total Tweets For Streak</span>
+              <h3 class="card-title text-nowrap mb-1">33</h3>
+              {{-- <small class="text-success fw-medium"><i class="bx bx-up-arrow-alt"></i> +28.42%</small> --}}
             </div>
           </div>
         </div>
       </div>
     </div>
     <!-- Total Revenue -->
-    <div class="col-12 col-lg-8 order-2 order-md-3 order-lg-2 mb-4">
+    {{-- <div class="col-12 col-lg-8 order-2 order-md-3 order-lg-2 mb-4">
       <div class="card">
         <div class="row row-bordered g-0">
           <div class="col-md-8">
@@ -152,9 +152,9 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> --}}
     <!--/ Total Revenue -->
-    <div class="col-12 col-md-8 col-lg-4 order-3 order-md-2">
+    {{-- <div class="col-12 col-md-8 col-lg-4 order-3 order-md-2">
       <div class="row">
         <div class="col-6 mb-4">
           <div class="card">
@@ -214,8 +214,7 @@
             </div>
           </div>
         </div>
-        <!-- </div>
-<div class="row"> -->
+
         <div class="col-12 mb-4">
           <div class="card">
             <div class="card-body">
@@ -238,9 +237,9 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> --}}
   </div>
-  <div class="row">
+  {{-- <div class="row">
     <!-- Order Statistics -->
     <div class="col-md-6 col-lg-4 col-xl-4 order-0 mb-4">
       <div class="card h-100">
@@ -520,5 +519,5 @@
       </div>
     </div>
     <!--/ Transactions -->
-  </div>
+  </div> --}}
 @endsection
