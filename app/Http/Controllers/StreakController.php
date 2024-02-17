@@ -10,4 +10,9 @@ class StreakController extends Controller
     {
         return view('Streak.view');
     }
+
+    public function createStreak()
+    {
+        return view('Streak.create');
+    }
 }

@@ -29,3 +29,5 @@ Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::get('/streak/view', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('streak.view');
+Route::get('/streak/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('streak.create');
+

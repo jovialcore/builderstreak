@@ -7,12 +7,14 @@
                 <div class="d-flex align-items-end row">
                     <div class="col-sm-7">
                         <div class="card-body">
-                            <h5 class="card-title text-primary">Congratulations Chidi. 🎉</h5>
+                            <h5 class="card-title text-primary">Welcome back Chidi. 👋</h5>
                             <p class="mb-4">
-                                You have completed <span class="fw-medium">72%</span> more streaks today. View Your streaks.
+                                You have completed <span class="fw-medium">72%</span> of your active streak.
                             </p>
 
-                            <a href="javascript:;" class="btn btn-sm btn-outline-primary">View Streak</a>
+                            <a href="{{ route('streak.view') }}" class="btn btn-sm btn-outline-primary">View Streak</a>
+
+                            <a href="{{ route('streak.view') }}" class="btn btn-sm btn-primary">Create a streak 💪</a>
                         </div>
                     </div>
                     <div class="col-sm-5 text-center text-sm-left">
@@ -79,7 +81,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-6 col-md-12 col-6 mb-4">
+                {{-- <div class="col-lg-6 col-md-12 col-6 mb-4">
                     <div class="card">
                         <div class="card-body">
                             <div class="d-flex justify-content-between flex-sm-row flex-column gap-3">
@@ -97,9 +99,11 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
+
+
     </div>
 
     <!-- Hoverable Table rows -->
@@ -152,7 +156,7 @@
                                 </div>
                             </div>
                         </td>
-                    </tr>               
+                    </tr>
                 </tbody>
             </table>
         </div>

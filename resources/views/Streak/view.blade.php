@@ -2,8 +2,12 @@
 @section('content')
     <div class="row">
         <div class="col-12">
+            <div class="alert alert-secondary " id="alert">
+                <h6 class="alert-heading mb-1" id="time-note">You are in time 🥳</h6>
+                <p class="mb-0" id="timing">Time remaining: </p>
+            </div>
             <div class="card mb-4">
-                <h5 class="card-header">All time recorded stats for engagments for this Streak </h5>
+                <h5 class="card-header">All time recorded stats for engagments for this Streak : [streak name goes here] </h5>
                 <div class="card-body">
                     <div class="row gy-3">
                         <div class="col-xl-3 col-4">
@@ -54,10 +58,9 @@
         </div>
     </div>
 
-
     <!-- Top Tweets -->
     <div class="card">
-        <h5 class="card-header">Top Tweets for  "launch a new app"</h5>
+        <h5 class="card-header">Top Tweets for "launch a new app"</h5>
         <div class="table-responsive text-nowrap">
             <table class="table table-borderless">
                 <thead>
@@ -65,7 +68,7 @@
                         <th>Project</th>
                         <th>Comments</th>
                         <th>Retweets</th>
-                        <th>The tweet </th>      
+                        <th>The tweet </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -78,11 +81,47 @@
                         <td>
                             12
                         </td>
-                        <td><span class="badge bg-label-primary me-1">View</span></td>
+                        <td><span class="badge bg-label-primary me-1">View on X</span></td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </div>
     <!--/ Borderless Table -->
+
+    <!-- Display the countdown timer in an element -->
+
+    <script>
+        // Set the date we're counting down to
+        var countDownDate = new Date("Feb 17, 2024 21:56:25").getTime();
+
+        // Update the count down every 1 second
+        var x = setInterval(function() {
+
+            // Get today's date and time
+            var now = new Date().getTime();
+
+            // Find the distance between now and the count down date
+            var distance = countDownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result in the element with id="demo"
+            document.getElementById("timing").innerHTML = "Time remaining : " + days + "d " + hours + "h " +
+                minutes + "m " + seconds + "s ";
+
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("timing").innerHTML = "Streak Expired ! 🙂";
+                document.getElementById('time-note').remove();
+                document.getElementById('alert').classList.remove('alert-success');
+                document.getElementById('alert').classList.add('alert-danger');
+            }
+        }, 1000);
+    </script>
 @endsection
