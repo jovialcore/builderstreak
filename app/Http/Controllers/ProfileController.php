@@ -6,10 +6,15 @@ use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
-    //
 
-    public function view()
+    public function index()
     {
-        return view('profile');
+        return view('Profile.account');
+    }
+
+
+    public function billing()
+    {
+        return view('Profile.billing');
     }
 }

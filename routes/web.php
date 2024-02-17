@@ -32,5 +32,6 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
     Route::get('/view', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
     Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create');
-    Route::get('/profile', [App\Http\Controllers\ProfileController::class], 'view')->name('profile');
+    Route::get('/account', [App\Http\Controllers\ProfileController::class, 'index'])->name('account');
+    Route::get('/billing', [App\Http\Controllers\ProfileController::class, 'billing'])->name('billing');
 });

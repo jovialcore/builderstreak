@@ -14,7 +14,7 @@
 
                             <a href="{{ route('streak.view') }}" class="btn btn-sm btn-outline-primary">View Streak</a>
 
-                            <a href="{{ route('streak.view') }}" class="btn btn-sm btn-primary">Create a streak 💪</a>
+                            <a href="{{ route('streak.create') }}" class="btn btn-sm btn-primary">Create a streak 💪</a>
                         </div>
                     </div>
                     <div class="col-sm-5 text-center text-sm-left">
