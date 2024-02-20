@@ -2,12 +2,21 @@
 @section('content')
     <div class="row">
         <div class="col-12">
+
             <div class="alert alert-secondary " id="alert">
                 <h6 class="alert-heading mb-1" id="time-note">You are in time 🥳</h6>
                 <p class="mb-0" id="timing">Time remaining: </p>
+                <a class="btn btn-secondary btn-sm mt-3 disabled" href="www.google.com" style="color: white"
+                  ">Generate Streak Story 🤌
+                </a>
+                <span style="vertical-align: bottom; cursor:pointer;" data-bs-toggle="tooltip" data-bs-offset="0,4" data-bs-placement="top" data-bs-html="true"
+                title="<i class='bx bx-bell bx-xs' ></i> <span>Generates an animated story for your current streak. When your streak is complete, this button will be active </span>">❓ </span>
+               
             </div>
+
             <div class="card mb-4">
-                <h5 class="card-header">All time recorded stats for engagments for this Streak : [streak name goes here] </h5>
+                <h5 class="card-header">All time recorded stats for engagments for this Streak : [streak name goes here]
+                </h5>
                 <div class="card-body">
                     <div class="row gy-3">
                         <div class="col-xl-3 col-4">
@@ -93,7 +102,7 @@
 
     <script>
         // Set the date we're counting down to
-        var countDownDate = new Date("Feb 18, 2024 22:56:25").getTime();
+        var countDownDate = new Date("Feb 20, 2024 22:56:25").getTime();
 
         // Update the count down every 1 second
         var x = setInterval(function() {
