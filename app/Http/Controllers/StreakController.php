@@ -15,4 +15,10 @@ class StreakController extends Controller
     {
         return view('Streak.create');
     }
+
+    public function generateStory()
+    {
+
+        return view();
+    }
 }

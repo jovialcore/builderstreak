@@ -6,7 +6,7 @@
             <div class="alert alert-secondary " id="alert">
                 <h6 class="alert-heading mb-1" id="time-note">You are in time 🥳</h6>
                 <p class="mb-0" id="timing">Time remaining: </p>
-                <a class="btn btn-secondary btn-sm mt-3 disabled" href="www.google.com" style="color: white"
+                <a class="btn btn-secondary btn-sm mt-3 disabled" id="tool-tipp" href="www.google.com" style="color: white"
                   ">Generate Streak Story 🤌
                 </a>
                 <span style="vertical-align: bottom; cursor:pointer;" data-bs-toggle="tooltip" data-bs-offset="0,4" data-bs-placement="top" data-bs-html="true"
@@ -102,7 +102,7 @@
 
     <script>
         // Set the date we're counting down to
-        var countDownDate = new Date("Feb 20, 2024 22:56:25").getTime();
+        var countDownDate = new Date("Feb 20, 2024 22:17:25").getTime();
 
         // Update the count down every 1 second
         var x = setInterval(function() {
@@ -126,9 +126,11 @@
             // If the count down is finished, write some text
             if (distance < 0) {
                 clearInterval(x);
-                document.getElementById("timing").innerHTML = "Streak Expired ! 🙂";
+                document.getElementById("timing").innerHTML = "Streak Duration Elapsed! 🙂";
                 document.getElementById('time-note').remove();
                 document.getElementById('alert').classList.remove('alert-success');
+                document.getElementById('tool-tipp').classList.remove('disabled');
+                
                 document.getElementById('alert').classList.add('alert-danger');
             }
         }, 1000);
