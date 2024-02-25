@@ -43,13 +43,17 @@
     <script src="{{ asset('assets/vendor/js/helpers.js') }}"></script>
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
-    <script src="assets/js/config.js"></script>
+
+    @viteReactRefresh
+    @vite('resources/js/app.jsx')
+    {{-- <script src="assets/js/config.jsx"></script> --}}
+     
 </head>
 
 <body>
     <!-- Layout wrapper -->
-    <div id="app" class="layout-wrapper layout-content-navbar">
-        <div class="layout-container">
+    <div class="layout-wrapper layout-content-navbar">
+        <div  class="layout-container">
             <!-- Menu -->
 
             @include('layouts.menu')
@@ -65,7 +69,7 @@
                 <!-- / Navbar -->
 
                 <!-- Content wrapper -->
-                <div class="content-wrapper">
+                <div   class="content-wrapper">
                     <!-- Content -->
                     <div class="container-xxl flex-grow-1 container-p-y">
                         <!-- display all content -->

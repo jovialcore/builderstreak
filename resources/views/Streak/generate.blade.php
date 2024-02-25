@@ -1,4 +1,4 @@
 @extends('layouts.app')
-@section('section')
-    Generate a streak
+@section('content')
+<div id="app">  </div>
 @endsection
