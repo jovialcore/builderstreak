@@ -2,7 +2,7 @@ function BdsVideo() {
     return (
         <div>
 
-            <h2> The is chidi's first time doing something with react </h2>
+            <h2> Let's go. Creation of video summary  happens here. Powered by react-remotion 💪</h2>
         </div>
     );
 }
