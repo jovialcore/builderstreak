@@ -1,14 +1,38 @@
-// export const MyComposition = () => {
-//     return null;
-// };
+import { useCurrentFrame, useVideoConfig } from 'remotion'
 
 
-export const BdsVideo = ()  => {
-   
-        <div>
+const ONE_REPETITION = 2 * Math.PI
 
-            <h2> Let's go. Creation of video summary  happens here. Powered by react-remotion 💪</h2>
+export const BdsVideo = () => {
+
+    const frame = useCurrentFrame()
+
+    const { fps } = useVideoConfig()
+    const seconds = frame / fps
+    // used to create wave like repitation 
+    const rotation = 5 * Math.sin(seconds * ONE_REPETITION)
+
+    const wiggling = `translateX(${Math.sin(frame)}px)`
+
+    const rocking = `rotate(${rotation}deg)`
+
+    return (
+        <div
+            style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                fontSize: 64,
+                transform: `translateX(${Math.sin(frame)}px)`,
+                transform: `${wiggling} ${rocking}`
+            }}
+        >
+            Hello, Chidiebere 🌊 👋. 
         </div>
-  
+    );
+
+
 }
 
