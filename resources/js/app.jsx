@@ -1,16 +1,15 @@
 import './bootstrap';
 
 // import ReactDOM from 'react-dom/client';
-import {BdsVideo} from "./Remotion/BdsVideo";
-import { Composition, registerRoot } from 'remotion'
 import React from 'react';
-
+import { Composition, registerRoot } from 'remotion'
+import {BdsVideo} from "./Remotion/BdsVideo";
 
 const RemotionRoot = () => {
   return (
     <>
       <Composition
-        id="Empty"
+        id="bdsVideo"
         component={BdsVideo}
         durationInFrames={60}
         fps={30}

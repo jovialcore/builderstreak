@@ -8,7 +8,6 @@ export default defineConfig({
             input: [
                 'resources/sass/app.scss',
                 'resources/js/app.jsx',
-                'resources/js/components/NewAppFileComponent.jsx',
             ],
             refresh: true,
         }),
