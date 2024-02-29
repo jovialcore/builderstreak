@@ -1,7 +1,9 @@
-import { useCurrentFrame, useVideoConfig } from 'remotion'
+import { useState } from 'react';
+import { AbsoluteFill, Img } from 'remotion'
+import styles from './styles.module.css'
 
 
-const ONE_REPETITION = 2 * Math.PI
+
 
 export const BdsVideo = () => {
 
@@ -29,7 +31,7 @@ export const BdsVideo = () => {
                 transform: `${wiggling} ${rocking}`
             }}
         >
-            Hello, Chidiebere 🌊 👋. 
+            Hello, Chidiebere 🌊 👋.
         </div>
     );
 

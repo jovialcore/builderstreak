@@ -1,4 +1,21 @@
-export const MyComposition = () => {
+import { useCurrentFrame, useVideoConfig } from 'remotion'
+
+
+const ONE_REPETITION = 2 * Math.PI
+
+export const BdsVideo = () => {
+
+    const frame = useCurrentFrame()
+
+    const { fps } = useVideoConfig()
+    const seconds = frame / fps
+    // used to create wave like repitation 
+    const rotation = 5 * Math.sin(seconds * ONE_REPETITION)
+
+    const wiggling = `translateX(${Math.sin(frame)}px)`
+
+    const rocking = `rotate(${rotation}deg)`
+
     return (
         <div
             style={{
@@ -8,9 +25,14 @@ export const MyComposition = () => {
                 justifyContent: 'center',
                 alignItems: 'center',
                 fontSize: 64,
+                transform: `translateX(${Math.sin(frame)}px)`,
+                transform: `${wiggling} ${rocking}`
             }}
         >
-            Hi Chidi 👋
+            Hello, Chidiebere 🌊 👋. 
         </div>
     );
+
+
 }
+
