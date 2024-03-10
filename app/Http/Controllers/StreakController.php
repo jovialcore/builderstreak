@@ -19,6 +19,7 @@ class StreakController extends Controller
     public function generateStory()
     {
 
-        return view();
+        
+        return view('Streak.generate');
     }
 }
