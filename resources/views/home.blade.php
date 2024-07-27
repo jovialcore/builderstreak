@@ -17,7 +17,7 @@
                     {{ __('You are logged in!') }}
                 </div>
             </div>
-        </div>
+        </div>git 
     </div>
 </div>
 @endsection
