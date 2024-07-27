@@ -2,13 +2,10 @@
 @section('content')
     <div class="row">
         <div class="col-xxl">
-
-
             <div class="alert alert-warning alert-dismissible fade show" role="alert">
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 <span style="vertical-align: bottom; cursor:pointer;" data-bs-toggle="tooltip" data-bs-offset="0,4"
                     data-bs-placement="top" data-bs-html="true">
-
                     <ul>
                         Hi👋, Please note the following:
                         <li>Select an Ideal title for your streak. <i>E.g Launch an app </i></li>
@@ -21,7 +18,6 @@
             <div class="card mb-4">
                 <div class="card-header d-flex align-items-center justify-content-between">
                     <h5 class="mb-0">Create a Streak</h5>
-
                 </div>
                 <div class="card-body">
                     <form>
@@ -41,12 +37,12 @@
                                 <select class="form-select" id="exampleFormControlSelect1"
                                     aria-label="Default select example">
                                     <option selected>Pick one...</option>
-                                    <option value="1">Twitter</option>
+                                    <option value="1">X (formerly Twitter )</option>
                                     <option value="2" disabled style="font-style:italic">Linkedin *coming soon</option>
                                     <option value="3" disabled style="font-style:italic">Facebook *coming soon</option>
                                 </select>
                                 <div class="form-text">Select the social media app to use. <i>We feature only <span
-                                            class="text-dark">twitter </span>
+                                            class="text-dark">X (fromerly twitter) </span>
                                         for now</i></div>
 
                             </div>
@@ -58,8 +54,7 @@
                             <div class="col-sm-10">
                                 <div class="input-group input-group-merge">
                                     <div class="col-md-12">
-                                        <input class="form-control" type="date" value="2021-06-18"
-                                            id="html5-date-input" />
+                                        <input class="form-control" type="date" id="html5-date-input" />
                                     </div>
                                 </div>
                                 <div class="form-text">Select the date you plan to end the streak from today. <span
@@ -86,4 +81,13 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const dateInput = document.getElementById("html5-date-input");
+            const today = new Date();
+            const minDate = new Date(today.setDate(today.getDate() + 7)).toISOString().split("T")[0];
+            dateInput.setAttribute("min", minDate);
+        });
+    </script>
 @endsection
