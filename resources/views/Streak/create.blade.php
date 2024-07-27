@@ -2,6 +2,22 @@
 @section('content')
     <div class="row">
         <div class="col-xxl">
+
+
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <span style="vertical-align: bottom; cursor:pointer;" data-bs-toggle="tooltip" data-bs-offset="0,4"
+                    data-bs-placement="top" data-bs-html="true">
+
+                    <ul>
+                        Hi👋, Please note the following:
+                        <li>Select an Ideal title for your streak. <i>E.g Launch an app </i></li>
+                        <li>We will use the #buildInPublic hashtag to monitor your streaks. <a href="www.google.com"> Learn
+                                more.</a></li>
+                    </ul>
+                </span>
+            </div>
+
             <div class="card mb-4">
                 <div class="card-header d-flex align-items-center justify-content-between">
                     <h5 class="mb-0">Create a Streak</h5>
