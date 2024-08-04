@@ -33,6 +33,8 @@ Route::prefix('/streak')->name('streak.')->group(function () {
     Route::get('/view', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
     Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create');
 
+    Route::post('/store', [App\Http\Controllers\StreakController::class, 'store'])->name('store');
+
     Route::get('/generate-story', [App\Http\Controllers\StreakController::class, 'generateStory'])->name('generate-story');
 
     Route::get('/account', [App\Http\Controllers\ProfileController::class, 'index'])->name('account');
