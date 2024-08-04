@@ -11,7 +11,7 @@ class StreakFormRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,7 +21,14 @@ class StreakFormRequest extends FormRequest
      */
     public function rules(): array
     {
+
+      
         return [
+
+            'streak_name' => 'required|string|max:24',
+            'sm' => 'string|required',
+            'duration' => 'date|required',
+            'desc' => 'sometimes|string|max:400'
             //
         ];
     }
