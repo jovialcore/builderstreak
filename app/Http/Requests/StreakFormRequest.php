@@ -22,13 +22,11 @@ class StreakFormRequest extends FormRequest
     public function rules(): array
     {
 
-      
         return [
-
-            'streak_name' => 'required|string|max:24',
-            'sm' => 'string|required',
-            'duration' => 'date|required',
-            'desc' => 'sometimes|string|max:400'
+            'name' => 'required|string|max:100',
+            'social_media_platform' => 'string|required',
+            'end_date' => 'date|required',
+            'description' => 'sometimes|string|max:400'
             //
         ];
     }

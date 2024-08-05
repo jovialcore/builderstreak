@@ -27,16 +27,9 @@ class StreakController extends Controller
     public function store(StreakFormRequest $request)
     {
 
-
-        try {
+        // try {
             $streakService = $this->streakService->saveStreak($request);
 
-            if ($streakService) {
-                
-            }
-        } catch (\Throwable $th) {
-            //throw $th;
-        }
     }
 
     public function generateStory()

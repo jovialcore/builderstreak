@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Streak extends Model
 {
     use HasFactory;
+
+    protected $fillable = ['social_media_platform', 'description', 'name', 'end_date'];
 }
