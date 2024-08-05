@@ -15,10 +15,22 @@ class StreakService
     public function saveStreak($request)
     {
 
+
+
         $data = $request->all();
 
         $data['user_id'] = Auth::id();
+       
+        $streak = new Streak;
 
-        return Streak::create($data);
+        $streak->user_id = Auth::id();
+        $streak->name = $request->name;
+        $streak->social_media_platform = $request->social_media_platform;
+        $streak->end_date = $request->end_date;
+        $streak->description = $request->description;
+
+        return $streak->save();
+
+   
     }
 }
