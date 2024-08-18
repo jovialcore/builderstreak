@@ -79,7 +79,7 @@
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('streak.view') }}" class="menu-link">
+                    <a href="" class="menu-link">
                         <div data-i18n="Analytics">View Active Streak</div>
                     </a>
                 </li>

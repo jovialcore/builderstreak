@@ -16,6 +16,7 @@
     },
     "dependencies": {
         "@remotion/cli": "^4.0.119",
-        "motion": "^10.17.0"
+        "motion": "^10.17.0",
+        "rettiwt-api": "^3.1.1"
     }
 }
