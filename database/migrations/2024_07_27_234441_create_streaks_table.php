@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('social_media_platform');
             $table->date('end_date');
             $table->longText('description');
+            $table->tinyText('url_slug');
+            $table->integer('status')->default(1);
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

@@ -53,7 +53,7 @@
                                 <select class="form-select" id="exampleFormControlSelect1"
                                     aria-label="Default select example" name="social_media_platform" value="{{ old('social_media_platform') }}" required>
                                     <option selected>Pick one...</option>
-                                    <option value="twitter">X (formerly Twitter )</option>
+                                    <option value="twitter" selected>X (formerly Twitter )</option>
                                     <option value="linkedin" disabled style="font-style:italic">Linkedin *coming soon</option>
                                     <option value="facebook" disabled style="font-style:italic">Facebook *coming soon</option>
                                 </select>
