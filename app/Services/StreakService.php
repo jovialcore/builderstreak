@@ -14,11 +14,11 @@ class StreakService
     public function viewStreak($urlSlug)
     {
 
-        $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets')->withCount('streakTweets')->first();
-
+        $streak = Streak::where('user_id', Auth::id())->where('url_slug', $urlSlug)->with('streakTweets')->withCount('streakTweets')->first();
 
 
         $data =  $streak->streakTweets->toArray();
+
 
         $overview = array_reduce($data, function ($carry, $item) use ($streak) {
 
@@ -42,6 +42,7 @@ class StreakService
                 ),
             ];
         }, []);
+
 
         return compact('overview', 'streak');
     }
