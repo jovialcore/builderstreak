@@ -15,52 +15,48 @@
             </div>
 
             <div class="card mb-4">
-                <h5 class="card-header">All time recorded stats for engagments for this Streak : {{$streak->name}}
+                <h5 class="card-header">All time recorded stats for engagments for this Streak, '{{$streak->name}}'
                 </h5>
                 <div class="card-body">
                     <div class="row gy-3">
                         <div class="col-xl-3 col-4">
                             <h6 class="text-light">Days</h6>
 
-                            <h3 class="card-title text-nowrap mb-1">20</h3>
+                            <h3 class="card-title text-nowrap mb-1">{{$streakOverview['days']}}</h3>
 
                         </div>
                         <div class="col-xl-3 col-4">
-                            <h6 class="text-light">Tweets </h6>
+                            <h6 class="text-light">Tweets   </h6>
 
-                            <h3 class="card-title text-nowrap mb-1">13</h3>
+                            <h3 class="card-title text-nowrap mb-1"> {{$streak->streak_tweets_count}} </h3>
 
                         </div>
                         <div class="col-xl-3 col-4">
                             <h6 class="text-light">Retweets </h6>
 
-                            <h3 class="card-title text-nowrap mb-1">7</h3>
+                            <h3 class="card-title text-nowrap mb-1">{{$streakOverview['retweets']}}</h3>
 
                         </div>
                         <div class="col-xl-3 col-4">
                             <h6 class="text-light">Comments</h6>
 
-                            <h3 class="card-title text-nowrap mb-1">4</h3>
+                            <h3 class="card-title text-nowrap mb-1">{{$streakOverview['comments']}}</h3>
 
                         </div>
 
                         <div class="col-xl-3 col-4">
                             <h6 class="text-light"> Quotes </h6>
 
-                            <h3 class="card-title text-nowrap mb-1">17</h3>
+                            <h3 class="card-title text-nowrap mb-1">{{$streakOverview['quotes']}}</h3>
                         </div>
 
                         <div class="col-xl-3 col-4">
                             <h6 class="text-light">Impressions </h6>
 
-                            <h3 class="card-title text-nowrap mb-1">2.0k</h3>
+                            <h3 class="card-title text-nowrap mb-1">{{$streakOverview['impressions']}}</h3>
                         </div>
 
-                        <div class="col-xl-3 col-4">
-                            <h6 class="text-light">Follower counts</h6>
-
-                            <h3 class="card-title text-nowrap mb-1">19</h3>
-                        </div>
+        
                     </div>
                 </div>
             </div>

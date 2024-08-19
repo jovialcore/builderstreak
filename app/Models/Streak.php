@@ -12,4 +12,10 @@ class Streak extends Model
     use HasFactory;
 
     protected $fillable = ['social_media_platform', 'description', 'name', 'end_date'];
+
+
+    public function streakTweets()
+    {
+        return $this->hasMany(StreakTweet::class);
+    }
 }
