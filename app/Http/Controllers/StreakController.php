@@ -11,15 +11,17 @@ class StreakController extends Controller
 {
 
 
-    public function __construct(protected StreakService $streakService)
-    {
-    }
+    public function __construct(protected StreakService $streakService) {}
+
+
     public function viewStreak($urlSlug)
     {
 
-        $streak = Streak::where('url_slug', $urlSlug)->first();
+        ['overview' => $overview, 'streak' => $streak] = $this->streakService->viewStreak($urlSlug);
 
-        return view('Streak.view', ['streak' => $streak]);
+        // I just enjoyed using list here. 
+
+        return view('Streak.view', ['streak' => $streak, 'streakOverview' => $overview]);
     }
 
     public function createStreak()

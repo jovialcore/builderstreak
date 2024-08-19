@@ -47,6 +47,7 @@ class fetchTweets extends Command
 
         Log::info($data);
 
+    
 
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->error("Failed to parse JSON output");
