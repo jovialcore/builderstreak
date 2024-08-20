@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Streak;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -23,6 +24,14 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('Dashboard.home');
+        $activeStreakUrl = Streak::where('status', Streak::ACTIVE)->first()->url_slug;
+        $topStreaks = Streak::limit(10)->get();
+
+        return view('Dashboard.home', [
+
+            'activeStreakUrl' => $activeStreakUrl,
+            'topStreaks' => $topStreaks
+
+        ]);
     }
 }
