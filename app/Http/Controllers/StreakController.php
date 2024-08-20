@@ -17,11 +17,11 @@ class StreakController extends Controller
     public function viewStreak($urlSlug)
     {
 
-        ['overview' => $overview, 'streak' => $streak] = $this->streakService->viewStreak($urlSlug);
+        ['overview' => $overview, 'streak' => $streak, 'streakTweets' => $streakTweets] = $this->streakService->viewStreak($urlSlug);
 
         // I just enjoyed using list here. 
 
-        return view('Streak.view', ['streak' => $streak, 'streakOverview' => $overview]);
+        return view('Streak.view', compact('overview', 'streak', 'streakTweets'));
     }
 
     public function createStreak()
