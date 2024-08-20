@@ -15,7 +15,7 @@
                                                                 </div>
 
                                                                 <div class="card mb-4">
-                                                                    <h5 class="card-header">All time recorded stats for engagments for this Streak, '{{ $streak->name }}'
+                                                                    <h5 class="card-header">All time recorded stats of engagments for this Streak, '{{ $streak->name }}'
                                                                     </h5>
                                                                     <div class="card-body">
                                                                         <div class="row gy-3">
