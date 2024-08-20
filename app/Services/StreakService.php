@@ -14,37 +14,26 @@ class StreakService
     public function viewStreak($urlSlug)
     {
 
-        $streak = Streak::where('user_id', Auth::id())->where('url_slug', $urlSlug)->with('streakTweets')->withCount('streakTweets')->first();
+        $streak = Streak::where('user_id', Auth::id())
+            ->where('url_slug', $urlSlug)
+            ->with('streakTweets')->withCount('streakTweets')->first();
 
+        $streakTweets = $streak->streakTweets()->paginate(15);
 
-        $data =  $streak->streakTweets->toArray();
+        $overview = array_reduce($streak->streakTweets->toArray(), function ($carry, $item) use ($streak) {
 
+            $carry['id'] = $item['id'];
+            $carry['days'] = (int) floor(Carbon::createFromFormat('Y-m-d H:i:s', $streak['created_at'])->diffInDays(Carbon::createFromFormat('Y-m-d', $streak['end_date'])));
+            $carry['comments'] = ($carry['comments'] ?? 0) + $item['no_of_replies'];
+            $carry['retweets'] = ($carry['retweets'] ?? 0) + $item['no_of_retweets'];
+            $carry['quotes'] = ($carry['quotes'] ?? 0) + $item['no_of_quotes'];
+            $carry['impressions'] = ($carry['impressions'] ?? 0) + (is_numeric($item['no_of_impressions']) ? $item['no_of_impressions'] : 0);
 
-        $overview = array_reduce($data, function ($carry, $item) use ($streak) {
-
-            return [
-                'id' => $item['id'],
-
-                'days' => (int) floor(Carbon::createFromFormat('Y-m-d H:i:s', $streak['created_at'])->diffInDays(Carbon::createFromFormat('Y-m-d', $streak['end_date']))),
-
-
-                'comments' => !isset($carry['comments'])  ? $item['no_of_replies']  :  $item['no_of_replies'] + $carry['comments'],
-
-                'retweets' =>  !isset($carry['retweets'])  ? $item['no_of_retweets']  :  $item['no_of_retweets'] + $carry['retweets'],
-
-                'quotes' =>  !isset($carry['quotes'])  ? $item['no_of_quotes']  :  $item['no_of_quotes'] + $carry['quotes'],
-
-                'impressions' => Number::abbreviate(
-                    !isset($carry['impressions'])
-                        ? (is_numeric($item['no_of_impressions']) ? $item['no_of_impressions'] : 0)
-                        : ((is_numeric($item['no_of_impressions']) ? $item['no_of_impressions'] : 0) +
-                            (is_numeric($carry['impressions']) ? $carry['impressions'] : 0))
-                ),
-            ];
+            return $carry;
         }, []);
 
 
-        return compact('overview', 'streak');
+        return compact('overview', 'streak', 'streakTweets');
     }
 
     public function saveStreak($request)
