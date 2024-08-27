@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\Streak;
+use App\Services\Traits\StreakGeneratorTrait;
 use Carbon\Carbon;
+use Carbon\CarbonPeriod;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Number;
@@ -11,6 +13,9 @@ use Ramsey\Uuid\Uuid;
 
 class StreakService
 {
+
+    use StreakGeneratorTrait;
+
     public function viewStreak($urlSlug)
     {
 
@@ -53,5 +58,32 @@ class StreakService
         $streak->url_slug = (string) Uuid::uuid4();
 
         return $streak->save();
+    }
+
+
+    public function generateStory($urlSlug)
+    {
+
+        $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets')->first();
+
+        return $this->getTimelineDifference($streak->created_at, $streak->end_date);
+    }
+
+
+    private function getTimelineDifference($startDate, $endDate)
+    {
+
+        $startDate = Carbon::parse($startDate);
+        $endDate = Carbon::parse($endDate);
+
+        $monthDIff = $startDate->floatDiffInMonths($endDate);
+
+        $timelineArray = [];
+        $periods = CarbonPeriod::create($startDate, '1 week', $endDate);
+
+        foreach ($periods as $index => $date) {
+        
+        $weekEndDate = $date
+        }
     }
 }

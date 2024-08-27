@@ -3,20 +3,30 @@
     <div class="row">
         <div class="col">
 
-            <div class="card mb-4 most-engaged-tweet">
-                <div class="card-header d-flex align-items-center">
-                    <i class="bx bx-trending-up me-2"></i>
-                    <h5 class="card-title mb-0">Your Most Engaged Tweet</h5>
+            <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i> Streak Summary</h5>
 
-                </div>
 
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-3" style="border: 3px solid green">
-                            "date range here "
+            <div class="card mb-4 most-engaged-tweet mt-4">
+
+
+                <div class="card-body ">
+                    <div class="row ">
+                        <div class="col-3" style="border-right: 2px solid black">
+                            <ul class="list-unstyled align-items-center">
+
+                                <li class="align-middle">05 Aug, 2024 <i class="bx bx-right-arrow-alt"> </i> 12 Aug, 2024
+                                </li>
+                            </ul>
                         </div>
-                        <div class="col-9 " style="border: 3px solid red">
+                        <div class="col-9">
+
+                            <h5 class="">
+                                05 Aug, 2024
+                            </h5>
+
                             "list all tweets here "
+
+
                         </div>
                     </div>
                 </div>
@@ -28,7 +38,7 @@
         <br />
         <br />
 
-        <div class="card mb-4">
+        {{-- <div class="card mb-4">
             <h5 class="card-header"> Most Engaged ------
             </h5>
             <div class="card-body">
@@ -73,10 +83,9 @@
 
                 </div>
             </div>
-        </div>
+        </div> --}}
 
 
-        Graphics design --something you can share on your socials
 
     </div>
 @endsection
