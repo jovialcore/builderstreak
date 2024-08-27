@@ -6,7 +6,7 @@
             <div class="alert alert-secondary " id="alert">
                 <h6 class="alert-heading mb-1" id="time-note">You are in time 🥳</h6>
                 <p class="mb-0" id="timing">Time remaining: </p>
-                <a class="btn btn-secondary btn-sm mt-3 disabled" id="tool-tipp" href="{{ route('streak.generate-story') }}"
+                <a class="btn btn-secondary btn-sm mt-3 disabled" id="tool-tipp" href="{{ route('streak.generate-story', $streak->url_slug) }}"
                     style="color: white" ">Generate Streak Story 🤌
                                                                     </a>
                                                                     <span style="vertical-align: bottom; cursor:pointer;" data-bs-toggle="tooltip" data-bs-offset="0,4" data-bs-placement="top" data-bs-html="true"
