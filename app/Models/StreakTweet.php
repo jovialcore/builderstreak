@@ -8,4 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class StreakTweet extends Model
 {
     use HasFactory;
+
+
+
+    protected $casts  = [
+        'tweet_meida' => 'array',
+    ];
 }

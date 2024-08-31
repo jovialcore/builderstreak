@@ -11,22 +11,42 @@
 
                 <div class="card-body ">
                     <div class="row ">
-                        <div class="col-3" style="border-right: 2px solid black">
+                        <div class="col-2 px-0" style="border-right: 1px solid black">
                             <ul class="list-unstyled align-items-center">
 
-                                <li class="align-middle">05 Aug, 2024 <i class="bx bx-right-arrow-alt"> </i> 12 Aug, 2024
-                                </li>
+                                @foreach ($timeline as $timelinePerWeek)
+                                    <a href="">
+                                        <li class="align-bottom mb-4 ">
+                                            {{ $timelinePerWeek[0] }}
+                                            <i class="bx bx-right-arrow-alt"> </i>
+                                            {{ $timelinePerWeek[1] }}
+                                        </li>
+                                    </a>
+                                @endforeach
                             </ul>
                         </div>
-                        <div class="col-9">
+                        <div class="col-10">
 
-                            <h5 class="">
-                                05 Aug, 2024
-                            </h5>
+                            {{-- <h5 class="">
+                                {{ $timelinePerWeek[0] }}
+                            </h5> --}}
+                            <p>
+                                {{ $streak->streakTweets[0]->content }}
 
-                            "list all tweets here "
+                            </p>
 
+                            <div class="row">
+                                <div class="col-4">
+                                    <img src="{{ $streak->streakTweets[0]->tweet_meida[0] . '?format=jpg&name=900x900' }}"
+                                        class="img-thumbnail rounded " width="300px" height="20px">
 
+                                </div>
+                                <div class="col-4">
+                                    <img src="{{ $streak->streakTweets[0]->tweet_meida[0] . '?format=jpg&name=900x900' }}"
+                                        class="img-thumbnail rounded " width="300px" height="20px">
+
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
