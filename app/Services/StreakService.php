@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Streak;
+use App\Models\StreakTweet;
 use App\Services\Traits\StreakGeneratorTrait;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
@@ -63,27 +64,48 @@ class StreakService
 
     public function generateStory($urlSlug)
     {
+        $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
+            return $queryBuilder->limit(1);
+        })->first();
 
-        $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets')->first();
+        $timeline = $this->getTimeline($streak->created_at, $streak->end_date);
 
-        return $this->getTimelineDifference($streak->created_at, $streak->end_date);
+
+        return compact('streak', 'timeline');
     }
 
 
-    private function getTimelineDifference($startDate, $endDate)
+    private function getTimeline($startDate, $endDate): array
     {
-
         $startDate = Carbon::parse($startDate);
+
         $endDate = Carbon::parse($endDate);
 
-        $monthDIff = $startDate->floatDiffInMonths($endDate);
-
-        $timelineArray = [];
         $periods = CarbonPeriod::create($startDate, '1 week', $endDate);
 
+        $weekHolder = [];
+
         foreach ($periods as $index => $date) {
-        
-        $weekEndDate = $date
+            $weekEndDate  = $date->copy()->addWeek()->subDay();
+
+            if ($weekEndDate > $endDate) {
+
+                $weekEndDate = $endDate;
+            }
+            $weekHolder['week ' . $index + 1] = explode('-', $date->format('d M, Y') . '-' . $weekEndDate->format('d M, Y'));
+
+            if ($weekEndDate->eq($endDate)) {
+                break;
+            }
         }
+
+
+        return $weekHolder;
+    }
+
+
+    public function timelineTweet($request)
+    {
+        $streakTweets = StreakTweet::where('');
     }
 }
