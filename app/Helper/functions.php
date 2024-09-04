@@ -21,11 +21,10 @@ if (!function_exists('prepare_tweet_media')) {
 
 
 
-    function prepare_tweet_media(Collection $tweets)
+    function prepare_tweet_media(array $tweets)
     {
 
-        foreach ($tweets as $tweet) {
-            return $tweet->tweet_meida;
-        }
+
+        return $tweets;
     }
 }
