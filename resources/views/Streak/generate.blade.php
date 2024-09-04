@@ -1,5 +1,18 @@
 @extends('layouts.app')
 @section('content')
+    @push('custom-style')
+        <style>
+            .sticky-top {
+              
+                /* For Safari */
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                /* Optional: keeps it above other content */
+            }
+        </style>
+    @endpush
+
     <div class="row">
         <div class="col">
 
@@ -7,7 +20,7 @@
 
 
             <div class="row">
-                <div class="col-3">
+                <div class="col-3  d-none">
                     <div class="card mb-4 most-engaged-tweet mt-4 bg-dark">
 
                         <div class="card-body ">
@@ -36,16 +49,17 @@
                     </div>
                 </div>
 
-                <div class="col-9">
-                    <div class="card mb-4 most-engaged-tweet mt-4">
-                        <div class="card-body ">
-                            <div class="row ">
-                                @foreach ($streak->streakTweets as $tweet)
-                                    <div class="col-10">
+                <div class="col-md-9  col-12 mx-auto mx-sm-auto">
+                    @foreach ($streak->streakTweets as $tweet)
+                        <div class="card mb-4 most-engaged-tweet mt-4">
+                            <div class="card-body ">
+                                <div class="row ">
 
-                                        {{-- <h5 class="">
-                                {{ $timelinePerWeek[0] }}
-                            </h5> --}}
+                                    <div class="col-10" style="border-left:1px solid rgba(124, 116, 116, 0.568);">
+
+                                        <h5 class="">
+                                            {{ $streak->name }}
+                                        </h5>
                                         <p>
                                             {{ $tweet->content }}
 
@@ -54,20 +68,21 @@
                                         <div class="row">
 
                                             @foreach (\App\Helper\prepare_tweet_media($tweet->tweet_meida) as $media)
-                                                <div class="col-4">
+                                                <div class="col-6">
                                                     <img src="{{ $media . '?format=jpg&name=900x900' }}"
-                                                        class="img-thumbnail rounded " width="300px" height="20px">
+                                                        class="img-thumbnail rounded " width="" height="20px">
 
                                                 </div>
                                             @endforeach
                                         </div>
-                                    </div>timelineTweet
-                                @endforeach
+                                    </div>
+
+                                </div>
                             </div>
                         </div>
-
-                    </div>
+                    @endforeach
                 </div>
+
             </div>
         </div>
 
@@ -120,7 +135,6 @@
                 </div>
             </div>
         </div> --}}
-
 
 
     </div>

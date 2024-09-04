@@ -44,6 +44,9 @@
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
 
+
+    @stack('custom-style')
+
     @viteReactRefresh
     @vite('resources/js/app.jsx')
     {{-- <script src="assets/js/config.jsx"></script> --}}
