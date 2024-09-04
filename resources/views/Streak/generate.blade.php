@@ -15,12 +15,12 @@
                             <ul class="list-unstyled align-items-center">
 
                                 @foreach ($timeline as $timelinePerWeek)
-                                    <a
-                                        href="{{ route('streak.timelineTweet', [
-                                            'urlSlug' => $streak->url_slug,
-                                            'start_date' => $timelinePerWeek[0],
-                                            'end_date' => $timelinePerWeek[1],
-                                        ]) }}" class="text-secondary">
+                                    <a href="{{ route('streak.generate-story', [
+                                        'urlSlug' => $streak->url_slug,
+                                        'start_date' => $timelinePerWeek[0],
+                                        'end_date' => $timelinePerWeek[1],
+                                    ]) }}"
+                                        class="text-secondary">
                                         <li class="align-bottom mb-4 ">
                                             {{ $timelinePerWeek[0] }}
                                             <i class="bx bx-right-arrow-alt"> </i>
@@ -41,16 +41,19 @@
                             </p>
 
                             <div class="row">
-                                <div class="col-4">
-                                    <img src="{{ $streak->streakTweets[0]->tweet_meida[0] . '?format=jpg&name=900x900' }}"
-                                        class="img-thumbnail rounded " width="300px" height="20px">
 
-                                </div>
-                                <div class="col-4">
-                                    <img src="{{ $streak->streakTweets[0]->tweet_meida[0] . '?format=jpg&name=900x900' }}"
-                                        class="img-thumbnail rounded " width="300px" height="20px">
+                                @foreach (\App\Helper\prepare_tweet_media($streak->streakTweets) as $media)
+                                    <div class="col-4">
+                                        <img src="{{ $media . '?format=jpg&name=900x900' }}" class="img-thumbnail rounded "
+                                            width="300px" height="20px">
 
-                                </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <img src="{{ $media . '?format=jpg&name=900x900' }}" class="img-thumbnail rounded "
+                                            width="300px" height="20px">
+
+                                    </div>
+                                @endforeach
                             </div>
                         </div>timelineTweet
                     </div>
