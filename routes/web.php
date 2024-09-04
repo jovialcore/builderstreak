@@ -37,6 +37,9 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
     Route::get('/generate-story/{urlSlug}', [App\Http\Controllers\StreakController::class, 'generateStory'])->name('generate-story');
 
+
+    Route::get('/generate-story/{urlSlug}/timeline/week/', [App\Http\Controllers\StreakController::class, 'timelineTweet'])->name('timelineTweet');
+
     Route::get('/account', [App\Http\Controllers\ProfileController::class, 'index'])->name('account');
     Route::get('/billing', [App\Http\Controllers\ProfileController::class, 'billing'])->name('billing');
 });
