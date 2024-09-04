@@ -123,11 +123,12 @@ class StreakService
         $startDate =  Carbon::parse($request['start_date'])->format('Y-m-d');
         $endDate = Carbon::parse($request['end_date'])->format(('Y-m-d'));
 
-
-        $streakTweets = Streak::where('url_slug', $urlSlug)->with(['streakTweets' =>  function ($query) use ($startDate, $endDate) {
-
-            $query->where('created_at', '>=', $startDate);
-        }])->first();
+        $streakTweets = Streak::where('url_slug', $urlSlug)
+            ->with(['streakTweets' => function ($query) use ($startDate, $endDate) {
+                $query->whereBetween('created_at', [$startDate, $endDate])
+                    ->orderByRaw("ABS(TIMESTAMPDIFF(SECOND, '$startDate', created_at))")
+                    ->orderByRaw("ABS(TIMESTAMPDIFF(SECOND, '$endDate', created_at))");
+            }])->first();
 
         return $streakTweets;
     }
