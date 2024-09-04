@@ -7,6 +7,7 @@ use App\Models\StreakTweet;
 use App\Services\Traits\StreakGeneratorTrait;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Number;
@@ -68,7 +69,11 @@ class StreakService
             return $queryBuilder->limit(1);
         })->first();
 
-        $timeline = $this->getTimeline($streak->created_at, $streak->end_date);
+
+        $createdAt = Carbon::parse($streak->created_at)->format('Y-m-d');
+
+
+        $timeline = $this->getTimeline($createdAt, $streak->end_date);
 
 
         return compact('streak', 'timeline');
@@ -82,6 +87,8 @@ class StreakService
         $endDate = Carbon::parse($endDate);
 
         $periods = CarbonPeriod::create($startDate, '1 week', $endDate);
+
+
 
         $weekHolder = [];
 
@@ -99,13 +106,23 @@ class StreakService
             }
         }
 
-
         return $weekHolder;
     }
 
 
-    public function timelineTweet($request)
+    public function timelineTweet($urlSlug, $request): Collection
     {
-        $streakTweets = StreakTweet::where('');
+
+        $startDate =  Carbon::parse($request['start_date'])->format('Y-m-d');
+        $endDate = Carbon::parse($request['end_date'])->format(('Y-m-d'));
+
+        $streakTweets = Streak::where('url_slug', $urlSlug)->with(['streakTweets' =>  function ($query) use ($startDate, $endDate) {
+
+            $query->whereBetween('created_at', ['2023-12-15', '2023-12-19'])
+                ->orderBy('created_at', 'asc');
+        }])->get();
+
+
+        return $streakTweets;
     }
 }

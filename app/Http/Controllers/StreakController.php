@@ -52,4 +52,11 @@ class StreakController extends Controller
 
         return view('Streak.generate', $streakStory);
     }
+
+    public function timelineTweet($urlSlug, Request $request)
+    {
+
+        
+        return $this->streakService->timelineTweet($urlSlug, $request);
+    }
 }
