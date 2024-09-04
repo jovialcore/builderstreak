@@ -63,17 +63,24 @@ class StreakService
     }
 
 
-    public function generateStory($urlSlug)
+    public function generateStory($urlSlug, $request)
     {
         $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
             return $queryBuilder->limit(1);
         })->first();
 
-
         $createdAt = Carbon::parse($streak->created_at)->format('Y-m-d');
 
 
         $timeline = $this->getTimeline($createdAt, $streak->end_date);
+
+
+        if ($this->timelineTweetRequested($request)) {
+
+
+            $streak = $this->timelineTweet($urlSlug, $request);
+        }
+
 
 
         return compact('streak', 'timeline');
@@ -110,19 +117,28 @@ class StreakService
     }
 
 
-    public function timelineTweet($urlSlug, $request): Collection
+    public function timelineTweet($urlSlug, $request): Streak
     {
 
         $startDate =  Carbon::parse($request['start_date'])->format('Y-m-d');
         $endDate = Carbon::parse($request['end_date'])->format(('Y-m-d'));
 
+
         $streakTweets = Streak::where('url_slug', $urlSlug)->with(['streakTweets' =>  function ($query) use ($startDate, $endDate) {
 
-            $query->whereBetween('created_at', ['2023-12-15', '2023-12-19'])
-                ->orderBy('created_at', 'asc');
-        }])->get();
-
+            $query->where('created_at', '>=', $startDate);
+        }])->first();
 
         return $streakTweets;
+    }
+
+
+    private function timelineTweetRequested($request)
+    {
+        if ($request->has('start_date')  && $request->has('end_date')) {
+            return true;
+        }
+
+        return false;
     }
 }
