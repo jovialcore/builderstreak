@@ -2,7 +2,9 @@
 
 namespace App\Helper;
 
+use App\Models\Streak;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 if (!function_exists('generate_job_url_slug')) {
@@ -26,5 +28,23 @@ if (!function_exists('prepare_tweet_media')) {
 
 
         return $tweets;
+    }
+}
+
+
+
+
+if (!function_exists('story_annoucement')) {
+
+
+
+    function story_annoucement(Streak $streak): string
+    {
+
+        if (Auth::check()) {
+            return 'Your  Streak Journey  and Summary';
+        }
+
+        return $streak->user->name . "'s streak journey and summary for '$streak->name'";
     }
 }

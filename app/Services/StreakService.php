@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Number;
@@ -24,7 +25,7 @@ class StreakService
 
         $streak = Streak::where('user_id', Auth::id())
             ->where('url_slug', $urlSlug)
-            ->with('streakTweets')->withCount('streakTweets')->first();
+            ->withCount('streakTweets')->first();
 
         $streakTweets = $streak->streakTweets()->paginate(15);
 
@@ -64,12 +65,14 @@ class StreakService
     }
 
 
-    public function generateStory($urlSlug, $request)
+    public function generateStory($urlSlug, $request): array
     {
+        $streak = Streak::where('url_slug', $urlSlug)->where('user_id', Auth::id())->first();
 
-        $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
-            return $queryBuilder->orderBy('created_at', 'asc')->limit(6);
-        })->first();
+        $streakTweets = $streak->streakTweets(function ($queryBuilder) {
+            return $queryBuilder->orderBy('created_at', 'asc');
+        })->paginate(8);
+
 
         $createdAt = Carbon::parse($streak->created_at)->format('Y-m-d');
 
@@ -79,13 +82,12 @@ class StreakService
 
         if ($this->timelineTweetRequested($request)) {
 
-
-            $streak = $this->timelineTweet($urlSlug, $request);
+            $streakTweets = $this->timelineTweet($request, $streak);
         }
 
 
 
-        return compact('streak', 'timeline');
+        return compact('streak', 'streakTweets', 'timeline');
     }
 
 
@@ -119,26 +121,26 @@ class StreakService
     }
 
 
-    public function timelineTweet($urlSlug, $request): Streak
+    public function timelineTweet($request, Streak $streak): LengthAwarePaginator
     {
 
         $startDate =  Carbon::parse($request['start_date'])->format('Y-m-d');
         $endDate = Carbon::parse($request['end_date'])->format(('Y-m-d'));
 
 
-        $streakTweets = Streak::where('url_slug', $urlSlug)
-            ->with(['streakTweets' => function ($query) use ($startDate, $endDate) {
-                $query->select('*')
-                    ->whereDate('created_at', '>=', $startDate)
-                    ->whereDate('created_at', '<=', $endDate)
-                    ->addSelect(DB::raw("ABS(DATEDIFF(created_at, '$startDate')) AS date_difference"))
-                    ->orderBy('date_difference')
-                    ->orderBy('created_at');
-            }])
-            ->first();
+        $streakTweets = $streak->streakTweets()
+            ->select('*')
+            ->whereDate('created_at', '>=', $startDate)
+            ->whereDate('created_at', '<=', $endDate)
+            ->addSelect(DB::raw("ABS(DATEDIFF(created_at, '$startDate')) AS date_difference"))
+            ->orderBy('date_difference')
+            ->orderBy('created_at')
+            ->paginate(8);
 
-        return $streakTweets;
+
+        return  $streakTweets;
     }
+
 
 
     private function timelineTweetRequested($request)

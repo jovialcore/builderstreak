@@ -3,7 +3,7 @@
     @push('custom-style')
         <style>
             .sticky-top {
-              
+
                 /* For Safari */
                 position: sticky;
                 top: 0;
@@ -16,7 +16,10 @@
     <div class="row">
         <div class="col">
 
-            <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>Your Streak Journey and Summary</h5>
+        
+
+            <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i> {{ \App\Helper\story_annoucement($streak) }}
+            </h5>
 
 
             <div class="row">
@@ -50,7 +53,7 @@
                 </div>
 
                 <div class="col-md-9  col-12 mx-auto mx-sm-auto">
-                    @foreach ($streak->streakTweets as $tweet)
+                    @foreach ($streakTweets as $tweet)
                         <div class="card mb-4 most-engaged-tweet mt-4">
                             <div class="card-body ">
                                 <div class="row ">
@@ -58,7 +61,7 @@
                                     <div class="col-10" style="border-left:1px solid rgba(124, 116, 116, 0.568);">
 
                                         <h5 class="">
-                                            {{  $tweet->created_at->format('jS M, Y') }}
+                                            {{ $tweet->created_at->format('jS M, Y') }}
                                         </h5>
                                         <p>
                                             {{ $tweet->content }}
