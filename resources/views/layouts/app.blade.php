@@ -50,29 +50,33 @@
     @viteReactRefresh
     @vite('resources/js/app.jsx')
     {{-- <script src="assets/js/config.jsx"></script> --}}
-     
+
 </head>
 
 <body>
     <!-- Layout wrapper -->
     <div class="layout-wrapper layout-content-navbar">
-        <div  class="layout-container">
+        <div class="layout-container">
             <!-- Menu -->
 
-            @include('layouts.menu')
+            @auth
+                @include('layouts.menu')
+            @endauth
 
             <!-- / Menu -->
 
             <!-- Layout container -->
             <div class="layout-page">
                 <!-- Navbar -->
-                
-                @include('layouts.navbar')
+                @auth
+                    @include('layouts.navbar')
+                @endauth
+
 
                 <!-- / Navbar -->
 
                 <!-- Content wrapper -->
-                <div   class="content-wrapper">
+                <div class="content-wrapper">
                     <!-- Content -->
                     <div class="container-xxl flex-grow-1 container-p-y">
                         <!-- display all content -->

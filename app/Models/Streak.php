@@ -21,5 +21,8 @@ class Streak extends Model
         return $this->hasMany(StreakTweet::class);
     }
 
-
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
