@@ -20,8 +20,8 @@
 
 
             <div class="row">
-                <div class="col-3  d-none">
-                    <div class="card mb-4 most-engaged-tweet mt-4 bg-dark">
+                <div class="col-3 d-noe">
+                    <div class="card mb-4 most-engaged-tweet mt-4 bg-dar">
 
                         <div class="card-body ">
 
@@ -58,7 +58,7 @@
                                     <div class="col-10" style="border-left:1px solid rgba(124, 116, 116, 0.568);">
 
                                         <h5 class="">
-                                            {{ $streak->name }}
+                                            {{  $tweet->created_at->format('jS M, Y') }}
                                         </h5>
                                         <p>
                                             {{ $tweet->content }}

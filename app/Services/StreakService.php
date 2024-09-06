@@ -10,6 +10,7 @@ use Carbon\CarbonPeriod;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Number;
 use Ramsey\Uuid\Uuid;
 
@@ -65,8 +66,9 @@ class StreakService
 
     public function generateStory($urlSlug, $request)
     {
+
         $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
-            return $queryBuilder->limit(1);
+            return $queryBuilder->orderBy('created_at', 'asc')->limit(6);
         })->first();
 
         $createdAt = Carbon::parse($streak->created_at)->format('Y-m-d');
@@ -123,12 +125,17 @@ class StreakService
         $startDate =  Carbon::parse($request['start_date'])->format('Y-m-d');
         $endDate = Carbon::parse($request['end_date'])->format(('Y-m-d'));
 
+
         $streakTweets = Streak::where('url_slug', $urlSlug)
             ->with(['streakTweets' => function ($query) use ($startDate, $endDate) {
-                $query->whereBetween('created_at', [$startDate, $endDate])
-                    ->orderByRaw("ABS(TIMESTAMPDIFF(SECOND, '$startDate', created_at))")
-                    ->orderByRaw("ABS(TIMESTAMPDIFF(SECOND, '$endDate', created_at))");
-            }])->first();
+                $query->select('*')
+                    ->whereDate('created_at', '>=', $startDate)
+                    ->whereDate('created_at', '<=', $endDate)
+                    ->addSelect(DB::raw("ABS(DATEDIFF(created_at, '$startDate')) AS date_difference"))
+                    ->orderBy('date_difference')
+                    ->orderBy('created_at');
+            }])
+            ->first();
 
         return $streakTweets;
     }
