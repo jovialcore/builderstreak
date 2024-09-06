@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -80,13 +81,6 @@ class StreakService
         $timeline = $this->getTimeline($createdAt, $streak->end_date);
 
 
-        if ($this->timelineTweetRequested($request)) {
-
-            $streakTweets = $this->timelineTweet($request, $streak);
-        }
-
-
-
         return compact('streak', 'streakTweets', 'timeline');
     }
 
@@ -121,11 +115,18 @@ class StreakService
     }
 
 
-    public function timelineTweet($request, Streak $streak): LengthAwarePaginator
+    public function generateStoryTimeline($urlSlug, $startDate, $endDate): array
     {
 
-        $startDate =  Carbon::parse($request['start_date'])->format('Y-m-d');
-        $endDate = Carbon::parse($request['end_date'])->format(('Y-m-d'));
+        $streak = Streak::where('url_slug', $urlSlug)->where('user_id', Auth::id())->first();
+
+        $startDate =  Carbon::parse($startDate)->format('Y-m-d');
+
+        $endDate = Carbon::parse($endDate)->format(('Y-m-d'));
+
+
+
+        $timeline = $this->getTimeline($startDate , $streak->end_date);
 
 
         $streakTweets = $streak->streakTweets()
@@ -135,10 +136,9 @@ class StreakService
             ->addSelect(DB::raw("ABS(DATEDIFF(created_at, '$startDate')) AS date_difference"))
             ->orderBy('date_difference')
             ->orderBy('created_at')
-            ->paginate(8);
+            ->paginate(4);
 
-
-        return  $streakTweets;
+        return  compact('streakTweets', 'streak', 'timeline');
     }
 
 

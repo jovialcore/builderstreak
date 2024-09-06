@@ -16,9 +16,12 @@
     <div class="row">
         <div class="col">
 
-        
 
-            <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i> {{ \App\Helper\story_annoucement($streak) }}
+
+            <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>
+                {{ \App\Helper\story_annoucement($streak) }}
+
+
             </h5>
 
 
@@ -32,10 +35,10 @@
                                 <ul class="list-unstyled align-items-center">
 
                                     @foreach ($timeline as $timelinePerWeek)
-                                        <a href="{{ route('streak.generate-story', [
+                                        <a href="{{ route('streak.generate-story-timeline', [
                                             'urlSlug' => $streak->url_slug,
-                                            'start_date' => $timelinePerWeek[0],
-                                            'end_date' => $timelinePerWeek[1],
+                                            'startDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek[0]),
+                                            'endDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek[1]),
                                         ]) }}"
                                             class="text-secondary">
                                             <li class="align-bottom mb-4 ">
@@ -84,6 +87,14 @@
                             </div>
                         </div>
                     @endforeach
+
+
+                    <div class="m-4">
+
+
+                        {{ $streakTweets->links() }}
+
+                    </div>
                 </div>
 
             </div>
