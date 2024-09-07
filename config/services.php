@@ -31,4 +31,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'social_data' => [
+        'key' => env('SOCIAL_DATA_API_KEY')
+    ]
+
 ];

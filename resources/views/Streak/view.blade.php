@@ -6,84 +6,84 @@
             <div class="alert alert-secondary " id="alert">
                 <h6 class="alert-heading mb-1" id="time-note">You are in time 🥳</h6>
                 <p class="mb-0" id="timing">Time remaining: </p>
-                <a class="btn btn-secondary btn-sm mt-3 disabled" id="tool-tipp" href="{{ route('streak.generate-story', $streak->url_slug) }}"
-                    style="color: white" ">Generate Streak Story 🤌
-                                                                    </a>
-                                                                    <span style="vertical-align: bottom; cursor:pointer;" data-bs-toggle="tooltip" data-bs-offset="0,4" data-bs-placement="top" data-bs-html="true"
-                                                                    title="<i class='bx bx-bell bx-xs' ></i> <span>Generates an animated story for your current streak. When your streak is complete, this button will be active </span>">❓ </span>
-                                                                   
-                                                                </div>
+                <a class="btn btn-secondary btn-sm mt-3 disabled" id="tool-tipp"
+                    href="{{ route('streak.fetcher') }}" style="color: white" ">Generate Streak Story 🤌
+                                                                        </a>
+                                                                        <span style="vertical-align: bottom; cursor:pointer;" data-bs-toggle="tooltip" data-bs-offset="0,4" data-bs-placement="top" data-bs-html="true"
+                                                                        title="<i class='bx bx-bell bx-xs' ></i> <span>Generates an animated story for your current streak. When your streak is complete, this button will be active </span>">❓ </span>
+                                                                       
+                                                                    </div>
 
-                                                                <div class="card mb-4">
-                                                                    <h5 class="card-header">All time recorded stats of engagments for this Streak, '{{ $streak->name }}'
-                                                                    </h5>
-                                                                    <div class="card-body">
-                                                                        <div class="row gy-3">
-                                                                            <div class="col-xl-3 col-4">
-                                                                                <h6 class="text-light">Days</h6>
+                                                                    <div class="card mb-4">
+                                                                        <h5 class="card-header">All time recorded stats of engagments for this Streak, '{{ $streak->name }}'
+                                                                        </h5>
+                                                                        <div class="card-body">
+                                                                            <div class="row gy-3">
+                                                                                <div class="col-xl-3 col-4">
+                                                                                    <h6 class="text-light">Days</h6>
 
-                                                                                <h3 class="card-title text-nowrap mb-1">{{ $overview['days'] }}</h3>
+                                                                                    <h3 class="card-title text-nowrap mb-1">{{ $overview['days'] }}</h3>
 
+                                                                                </div>
+                                                                                <div class="col-xl-3 col-4">
+                                                                                    <h6 class="text-light">Tweets   </h6>
+
+                                                                                    <h3 class="card-title text-nowrap mb-1"> {{ $streak->streak_tweets_count }} </h3>
+
+                                                                                </div>
+                                                                                <div class="col-xl-3 col-4">
+                                                                                    <h6 class="text-light">Retweets </h6>
+
+                                                                                    <h3 class="card-title text-nowrap mb-1">{{ $overview['retweets'] }}</h3>
+
+                                                                                </div>
+                                                                                <div class="col-xl-3 col-4">
+                                                                                    <h6 class="text-light">Comments</h6>
+
+                                                                                    <h3 class="card-title text-nowrap mb-1">{{ $overview['comments'] }}</h3>
+
+                                                                                </div>
+
+                                                                                <div class="col-xl-3 col-4">
+                                                                                    <h6 class="text-light"> Quotes </h6>
+
+                                                                                    <h3 class="card-title text-nowrap mb-1">{{ $overview['quotes'] }}</h3>
+                                                                                </div>
+
+                                                                                <div class="col-xl-3 col-4">
+                                                                                    <h6 class="text-light">Impressions </h6>
+
+                                                                                    <h3 class="card-title text-nowrap mb-1">{{ Number::abbreviate($overview['impressions']) }}</h3>
+                                                                                </div>
+
+                                                                
                                                                             </div>
-                                                                            <div class="col-xl-3 col-4">
-                                                                                <h6 class="text-light">Tweets   </h6>
-
-                                                                                <h3 class="card-title text-nowrap mb-1"> {{ $streak->streak_tweets_count }} </h3>
-
-                                                                            </div>
-                                                                            <div class="col-xl-3 col-4">
-                                                                                <h6 class="text-light">Retweets </h6>
-
-                                                                                <h3 class="card-title text-nowrap mb-1">{{ $overview['retweets'] }}</h3>
-
-                                                                            </div>
-                                                                            <div class="col-xl-3 col-4">
-                                                                                <h6 class="text-light">Comments</h6>
-
-                                                                                <h3 class="card-title text-nowrap mb-1">{{ $overview['comments'] }}</h3>
-
-                                                                            </div>
-
-                                                                            <div class="col-xl-3 col-4">
-                                                                                <h6 class="text-light"> Quotes </h6>
-
-                                                                                <h3 class="card-title text-nowrap mb-1">{{ $overview['quotes'] }}</h3>
-                                                                            </div>
-
-                                                                            <div class="col-xl-3 col-4">
-                                                                                <h6 class="text-light">Impressions </h6>
-
-                                                                                <h3 class="card-title text-nowrap mb-1">{{ Number::abbreviate($overview['impressions']) }}</h3>
-                                                                            </div>
-
-                                                            
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
 
-                                                        <!-- Top Tweets -->
-                                                        <div class="card">
+                                                            <!-- Top Tweets -->
+                                                            <div class="card">
 
-                                                             {{-- ordered by highest no of impressions --}}
-                                                             <h5 class="card-header">Highlights of individual tweets from this streak 👨‍🍳:  </h5>
+                                                                 {{-- ordered by highest no of impressions --}}
+                                                                 <h5 class="card-header">Highlights of individual tweets from this streak 👨‍🍳:  </h5>
 
-                                                                    <div class="table-responsive text-nowrap">
-                                                                        <table class="table table-borderless">
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>Project</th>
-                                                                                    <th>Comments</th>
-                                                                                    <th> Likes </th>
-                                                                                    <th> Quotes </th>
-                                                                                    <th>Retweets</th>
-                                                                                    <th>The tweet </th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
+                                                                        <div class="table-responsive text-nowrap">
+                                                                            <table class="table table-borderless">
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        <th>Project</th>
+                                                                                        <th>Comments</th>
+                                                                                        <th> Likes </th>
+                                                                                        <th> Quotes </th>
+                                                                                        <th>Retweets</th>
+                                                                                        <th>The tweet </th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
 
-                           @foreach ($streakTweets as $streakTweat)
+                                @foreach ($streakTweets as $streakTweat)
                     <tr>
                         <td>
                             <i class="bx bxl-twitter bx-sm text-dark me-3"></i>
@@ -115,12 +115,12 @@
 
 
                         {{ $streakTweets->links() }}
-        
-        
+
+
                     </div>
             </div>
 
-            
+
         </div>
 
         <!--/ Borderless Table -->
