@@ -35,6 +35,10 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
     Route::post('/store', [App\Http\Controllers\StreakController::class, 'store'])->name('store');
 
+
+    Route::get('/fetch/all/tweet/http', [App\Http\Controllers\StreakController::class, 'fetcher'])->name('fetcher');
+
+
     Route::get('/generate-story/{urlSlug}', [App\Http\Controllers\StreakController::class, 'generateStory'])->name('generate-story');
 
     Route::get('/generate-story/timeline/{urlSlug}/{startDate}/{endDate}', [App\Http\Controllers\StreakController::class, 'generateStoryTimeline'])->name('generate-story-timeline');

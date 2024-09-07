@@ -16,8 +16,6 @@
     <div class="row">
         <div class="col">
 
-
-
             <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>
                 {{ \App\Helper\story_annoucement($streak) }}
 
