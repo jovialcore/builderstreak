@@ -23,7 +23,7 @@ class StreakService
             ->with('streakTweets')
             ->withCount('streakTweets')->first();
 
-        $streakTweets = $streak->streakTweets()->paginate(19);
+        $streakTweets = $streak->streakTweets()->paginate(15);
 
 
     

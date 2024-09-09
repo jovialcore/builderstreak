@@ -74,6 +74,7 @@ trait FetchTweetTrait
 
             $streakTweet->tweet_id = $tweet['id'];
 
+            $streakTweet->twitter_username = 'jovial_core';
             $streakTweet->tweet_id_str = $tweet['id_str'];
 
             $streakTweet->tweet_created_at = Carbon::parse($tweet['tweet_created_at']);

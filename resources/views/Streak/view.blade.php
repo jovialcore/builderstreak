@@ -88,22 +88,22 @@
                         <td>
                             <i class="bx bxl-twitter bx-sm text-dark me-3"></i>
                             <span class="fw-medium"">
-                                {{ Str::limit($streakTweat->content, 50, '...') }}</span>
+                                {{ Str::limit($streakTweat->full_text, 50, '...') }}</span>
                         </td>
                         <td>
-                            {{ $streakTweat->no_of_replies }}
+                            {{ $streakTweat->reply_count }}
                         </td>
                         <td>
-                            {{ $streakTweat->no_of_likes }}
+                            {{ $streakTweat->like_count }}
                         </td>
                         <td>
-                            {{ $streakTweat->no_of_quotes }}
+                            {{ $streakTweat->quote_count }}
                         </td>
                         <td>
-                            {{ $streakTweat->no_of_retweets }}
+                            {{ $streakTweat->retweet_count }}
                         </td>
                         <td><a target="_blank"
-                                href="//x.com/{{ $streakTweat->tweeter_username }}/status/{{ $streakTweat->tweet_id }}"><span
+                                href="//x.com/{{ $streakTweat->twitter_username }}/status/{{ $streakTweat->tweet_id }}"><span
                                     class="badge bg-label-primary me-1">View on X</span></a></td>
                     </tr>
                     @endforeach

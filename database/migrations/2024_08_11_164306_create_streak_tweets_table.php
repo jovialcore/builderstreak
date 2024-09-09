@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('tweet_id');
             $table->string('tweet_id_str');
             $table->unsignedBigInteger('streak_id');
+            $table->string('twitter_username');
             $table->text('full_text')->nullable();
             $table->integer('quote_count')->default(0);
             $table->integer('reply_count')->default(0);
