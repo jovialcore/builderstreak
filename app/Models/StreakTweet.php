@@ -9,9 +9,9 @@ class StreakTweet extends Model
 {
     use HasFactory;
 
-
-
     protected $casts  = [
-        'tweet_meida' => 'array',
+        'tweet_media' => 'array',
+        'quoted_status' => 'array',
+        'threads' => 'array'
     ];
 }
