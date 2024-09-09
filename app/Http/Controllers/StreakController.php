@@ -68,6 +68,6 @@ class StreakController extends Controller
     public function fetcher()
     {
 
-        dd($this->searchResults());
+        return $this->searchResults();
     }
 }
