@@ -6,7 +6,7 @@
             <div class="alert alert-secondary " id="alert">
                 <h6 class="alert-heading mb-1" id="time-note">You are in time 🥳</h6>
                 <p class="mb-0" id="timing">Time remaining: </p>
-                <a class="btn btn-secondary btn-sm mt-3 disabled" id="tool-tipp" href="{{ route('generate-story', $streak->url_slug) }}"
+                <a class="btn btn-secondary btn-sm mt-3 disabled" id="tool-tipp" href="{{ route('streak.generate-story', $streak->url_slug) }}"
                     style="color: white" ">Generate Streak Story 🤌
                                                                             </a>
                                                                             <span style="vertical-align: bottom; cursor:pointer;" data-bs-toggle="tooltip" data-bs-offset="0,4" data-bs-placement="top" data-bs-html="true"
@@ -34,26 +34,26 @@
                                                                                     <div class="col-xl-3 col-4">
                                                                                         <h6 class="text-light">Retweets </h6>
 
-                                                                                        <h3 class="card-title text-nowrap mb-1">{{ $overview['retweets'] ?? '--' }}</h3>
+                                                                                        <h3 class="card-title text-nowrap mb-1">{{ $overview['retweet_count'] ?? '--' }}</h3>
 
                                                                                     </div>
                                                                                     <div class="col-xl-3 col-4">
-                                                                                        <h6 class="text-light">Comments</h6>
+                                                                                        <h6 class="text-light">Total Comments</h6>
 
-                                                                                        <h3 class="card-title text-nowrap mb-1">{{ $overview['comments'] ?? '--' }}</h3>
+                                                                                        <h3 class="card-title text-nowrap mb-1">{{ $overview['reply_count'] ?? '--' }}</h3>
 
                                                                                     </div>
 
                                                                                     <div class="col-xl-3 col-4">
-                                                                                        <h6 class="text-light"> Quotes </h6>
+                                                                                        <h6 class="text-light"> Total Quotes </h6>
 
-                                                                                        <h3 class="card-title text-nowrap mb-1">{{ $overview['quotes'] ?? '--' }}</h3>
+                                                                                        <h3 class="card-title text-nowrap mb-1">{{ $overview['quote_count'] ?? '--' }}</h3>
                                                                                     </div>
 
                                                                                     <div class="col-xl-3 col-4">
-                                                                                        <h6 class="text-light">Impressions </h6>
+                                                                                        <h6 class="text-light">Total Impressions </h6>
 
-                                                                                        <h3 class="card-title text-nowrap mb-1">{{ isset($overview['impressions']) ? Number::abbreviate($overview['impressions']) : '--'}}</h3>
+                                                                                        <h3 class="card-title text-nowrap mb-1">{{ isset($overview['views_count']) ? Number::abbreviate($overview['views_count']) : '--'}}</h3>
                                                                                     </div>
 
                                                                     

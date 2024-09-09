@@ -3,17 +3,11 @@
 namespace App\Services;
 
 use App\Models\Streak;
-use App\Models\StreakTweet;
 use App\Services\Traits\StreakGeneratorTrait;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Number;
 use Ramsey\Uuid\Uuid;
 
 class StreakService
@@ -26,21 +20,27 @@ class StreakService
 
         $streak = Streak::where('user_id', Auth::id())
             ->where('url_slug', $urlSlug)
+            ->with('streakTweets')
             ->withCount('streakTweets')->first();
 
-        $streakTweets = $streak->streakTweets()->paginate(15);
+        $streakTweets = $streak->streakTweets()->paginate(19);
 
+
+    
+ 
         $overview = array_reduce($streak->streakTweets->toArray(), function ($carry, $item) use ($streak) {
 
             $carry['id'] = $item['id'];
             $carry['days'] = (int) floor(Carbon::createFromFormat('Y-m-d H:i:s', $streak['created_at'])->diffInDays(Carbon::createFromFormat('Y-m-d', $streak['end_date'])));
-            $carry['comments'] = ($carry['comments'] ?? 0) + $item['no_of_replies'];
-            $carry['retweets'] = ($carry['retweets'] ?? 0) + $item['no_of_retweets'];
-            $carry['quotes'] = ($carry['quotes'] ?? 0) + $item['no_of_quotes'];
-            $carry['impressions'] = ($carry['impressions'] ?? 0) + (is_numeric($item['no_of_impressions']) ? $item['no_of_impressions'] : 0);
+            $carry['reply_count'] = ($carry['reply_count'] ?? 0) + $item['reply_count'];
+            $carry['retweet_count'] = ($carry['retweet_count'] ?? 0) + $item['retweet_count'];
+            $carry['quote_count'] = ($carry['quote_count'] ?? 0) + $item['quote_count'];
+            $carry['views_count'] = ($carry['views_count'] ?? 0) + (is_numeric($item['views_count']) ? $item['views_count'] : 0);
 
             return $carry;
         }, []);
+
+  
 
 
         return compact('overview', 'streak', 'streakTweets');
@@ -126,7 +126,7 @@ class StreakService
 
 
 
-        $timeline = $this->getTimeline($startDate , $streak->end_date);
+        $timeline = $this->getTimeline($startDate, $streak->end_date);
 
 
         $streakTweets = $streak->streakTweets()
