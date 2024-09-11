@@ -10,6 +10,63 @@
                 z-index: 1000;
                 /* Optional: keeps it above other content */
             }
+
+            .image-grid {
+                display: grid;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+
+            .image-grid.single {
+                grid-template-columns: 1fr;
+            }
+
+            .image-grid.double {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .image-grid.triple {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .image-grid.triple .image-item:last-child {
+                grid-column: span 2;
+            }
+
+            .image-grid.quad {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .image-item {
+                aspect-ratio: 16 / 9;
+                overflow: hidden;
+                border-radius: 8px;
+            }
+
+            .image-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            @media (max-width: 576px) {
+                .image-grid {
+                    gap: 5px;
+                }
+
+                .image-item {
+                    aspect-ratio: 4 / 3;
+                }
+            }
+
+            .quoted-tweet {
+                border: 1px solid #e1e8ed;
+                border-radius: 12px;
+                margin-top: 10px;
+                margin-bottom: 10px;
+                padding: 10px;
+                background-color: rgba(0, 0, 0, 0.02);
+            }
         </style>
     @endpush
 
@@ -17,6 +74,8 @@
         <div class="col">
 
             <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>
+
+
                 {{ \App\Helper\story_annoucement($streak) }}
 
 
@@ -55,35 +114,7 @@
 
                 <div class="col-md-9  col-12 mx-auto mx-sm-auto">
                     @foreach ($streakTweets as $tweet)
-                        <div class="card mb-4 most-engaged-tweet mt-4">
-                            <div class="card-body ">
-                                <div class="row ">
-
-                                    <div class="col-10" style="border-left:1px solid rgba(124, 116, 116, 0.568);">
-
-                                        <h5 class="">
-                                            {{ $tweet->created_at->format('jS M, Y') }}
-                                        </h5>
-                                        <p>
-                                            {{ $tweet->content }}
-
-                                        </p>
-
-                                        <div class="row">
-
-                                            @foreach (\App\Helper\prepare_tweet_media($tweet->tweet_meida) as $media)
-                                                <div class="col-6">
-                                                    <img src="{{ $media . '?format=jpg&name=900x900' }}"
-                                                        class="img-thumbnail rounded " width="" height="20px">
-
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
+                        @include('Streak.tweet.main')
                     @endforeach
 
 
@@ -150,4 +181,35 @@
 
 
     </div>
+
+    @push('scripts')
+        <script>
+            function expandImage(src) {
+                const modal = document.createElement('div');
+                modal.style.position = 'fixed';
+                modal.style.top = '0';
+                modal.style.left = '0';
+                modal.style.width = '100%';
+                modal.style.height = '100%';
+                modal.style.backgroundColor = 'rgba(0,0,0,0.8)';
+                modal.style.display = 'flex';
+                modal.style.justifyContent = 'center';
+                modal.style.alignItems = 'center';
+                modal.style.zIndex = '1050';
+
+                const img = document.createElement('img');
+                img.src = src;
+                img.style.maxWidth = '90%';
+                img.style.maxHeight = '90%';
+                img.style.objectFit = 'contain';
+
+                modal.appendChild(img);
+                document.body.appendChild(modal);
+
+                modal.onclick = function() {
+                    document.body.removeChild(modal);
+                };
+            }
+        </script>
+    @endpush
 @endsection

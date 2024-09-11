@@ -25,9 +25,6 @@ class StreakService
 
         $streakTweets = $streak->streakTweets()->paginate(15);
 
-
-    
- 
         $overview = array_reduce($streak->streakTweets->toArray(), function ($carry, $item) use ($streak) {
 
             $carry['id'] = $item['id'];
@@ -40,7 +37,7 @@ class StreakService
             return $carry;
         }, []);
 
-  
+
 
 
         return compact('overview', 'streak', 'streakTweets');
@@ -72,8 +69,12 @@ class StreakService
 
         $streakTweets = $streak->streakTweets(function ($queryBuilder) {
             return $queryBuilder->orderBy('created_at', 'asc');
-        })->paginate(8);
+        })->paginate(9);
 
+    
+        // passed by reference so no need for a variable or something 
+        $this->prepareQuotes($streakTweets);
+        
 
         $createdAt = Carbon::parse($streak->created_at)->format('Y-m-d');
 
@@ -92,8 +93,6 @@ class StreakService
         $endDate = Carbon::parse($endDate);
 
         $periods = CarbonPeriod::create($startDate, '1 week', $endDate);
-
-
 
         $weekHolder = [];
 
