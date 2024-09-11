@@ -101,6 +101,9 @@
     </div>
     <!-- / Layout wrapper -->
 
+
+    @stack('scripts')
+
     <!-- Core JS -->
     <!-- build:js assets/vendor/js/core.js -->
 

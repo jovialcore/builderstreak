@@ -11,7 +11,9 @@ class StreakTweet extends Model
 
     protected $casts  = [
         'tweet_media' => 'array',
+        'threads' => 'array',
+        'entities' => 'array',
         'quoted_status' => 'array',
-        'threads' => 'array'
     ];
+
 }

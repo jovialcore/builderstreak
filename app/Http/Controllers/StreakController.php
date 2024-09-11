@@ -50,7 +50,6 @@ class StreakController extends Controller
 
     public function generateStory($urlSlug, Request $request)
     {
-
         $streakStory = $this->streakService->generateStory($urlSlug, $request);
 
         return view('Streak.generate', $streakStory);
