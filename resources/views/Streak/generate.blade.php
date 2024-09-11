@@ -12,35 +12,17 @@
             }
 
             .image-grid {
-                display: grid;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
                 gap: 10px;
                 margin-bottom: 15px;
             }
 
-            .image-grid.single {
-                grid-template-columns: 1fr;
-            }
-
-            .image-grid.double {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .image-grid.triple {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .image-grid.triple .image-item:last-child {
-                grid-column: span 2;
-            }
-
-            .image-grid.quad {
-                grid-template-columns: 1fr 1fr;
-            }
-
             .image-item {
-                aspect-ratio: 16 / 9;
                 overflow: hidden;
                 border-radius: 8px;
+                flex: 0 0 auto;
             }
 
             .image-item img {
@@ -49,23 +31,58 @@
                 object-fit: cover;
             }
 
+            .quoted-tweet {
+                border-left: 1px solid #0d0f1121;
+                margin-left: 50px;
+                margin-top: 10px;
+                margin-bottom: 10px;
+                padding: 10px;
+            }
+
+            @media (min-width: 577px) {
+                .image-grid {
+                    flex-wrap: nowrap;
+                    overflow-x: auto;
+                }
+
+                .image-grid.single .image-item {
+                    width: 100%;
+                    height: 300px;
+                }
+
+                .image-grid.double .image-item,
+                .image-grid.triple .image-item {
+                    flex: 1;
+                    height: 300px;
+                }
+
+                .image-grid.quad .image-item {
+                    width: calc(25% - 7.5px);
+                    aspect-ratio: 16 / 9;
+                }
+            }
+
             @media (max-width: 576px) {
+                .quoted-tweet {
+                    margin-left: 35px;
+                }
+
                 .image-grid {
                     gap: 5px;
                 }
 
                 .image-item {
+                    width: calc(50% - 5px);
                     aspect-ratio: 4 / 3;
                 }
-            }
 
-            .quoted-tweet {
-                border: 1px solid #e1e8ed;
-                border-radius: 12px;
-                margin-top: 10px;
-                margin-bottom: 10px;
-                padding: 10px;
-                background-color: rgba(0, 0, 0, 0.02);
+                .image-grid.single .image-item {
+                    width: 100%;
+                }
+
+                .image-grid.triple .image-item:last-child {
+                    width: 100%;
+                }
             }
         </style>
     @endpush
