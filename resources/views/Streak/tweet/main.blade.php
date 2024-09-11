@@ -1,7 +1,7 @@
 <div class="card most-engaged-tweet mt-3">
     <div class="card-body pb-0">
         <div class="row">
-            <div class="col-12" style="border-left:1px solid rgba(124, 116, 116, 0.568);">
+            <div class="col-12">
                 <h5 class="">
                     {{ \Carbon\Carbon::parse($tweet->tweet_created_at)->format('jS M, Y') }}
                 </h5>
