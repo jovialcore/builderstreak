@@ -6,7 +6,7 @@
                     {{ \Carbon\Carbon::parse($tweet->tweet_created_at)->format('jS M, Y') }}
                 </h5>
                 <p>
-                    {{ $tweet->full_text }}
+                    {!! $tweet->full_text !!}
                 </p>
                 @php
                     $mediaCount = isset($tweet->entities['media']) ? count($tweet->entities['media']) : 0;
@@ -27,4 +27,9 @@
     @if (isset($tweet['quoted_user_status']) && $tweet['quoted_user_status'] === 'from_user')
         @include('Streak.tweet.quote', ['tweet' => $tweet])
     @endif
+
+    @if (isset($tweet['threads']))
+        @include('Streak.tweet.thread', ['thread' => $tweet['threads']])
+    @endif
+
 </div>

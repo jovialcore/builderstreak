@@ -32,11 +32,23 @@
             }
 
             .quoted-tweet {
-                border-left: 1px solid #0d0f1121;
+                border-left: 1px solid #ADD8E6;
                 margin-left: 50px;
                 margin-top: 10px;
                 margin-bottom: 10px;
                 padding: 10px;
+            }
+
+            /* thread */
+
+            .thread-tweet {
+
+                border-left: 1px solid #0d0f1121;
+                margin-left: 20px;
+                margin-top: 10px;
+                margin-bottom: 10px;
+                padding: 10px;
+
             }
 
             @media (min-width: 577px) {

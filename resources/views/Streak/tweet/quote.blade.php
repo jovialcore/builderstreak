@@ -5,7 +5,7 @@
 <div class="quoted-tweet">
     <h6 class="mb-2">Quoted Tweet</h6>
     <p>
-        {{ $quotedStatus['full_text'] }}
+        {!! $quotedStatus['full_text'] !!}
     </p>
     <div class="image-grid {{ ['', 'single', 'double', 'triple', 'quad'][$mediaCount] ?? 'quad' }}">
         @if ($mediaCount > 0)
