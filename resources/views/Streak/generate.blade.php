@@ -120,17 +120,20 @@
                             <div class="" style="border-right: 1px solid blck">
                                 <ul class="list-unstyled align-items-center">
 
+
                                     @foreach ($timeline as $timelinePerWeek)
+
+                              
                                         <a href="{{ route('streak.generate-story-timeline', [
                                             'urlSlug' => $streak->url_slug,
-                                            'startDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek[0]),
-                                            'endDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek[1]),
+                                            'startDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['start_date']),
+                                            'endDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['end_date']),
                                         ]) }}"
                                             class="text-secondary">
                                             <li class="align-bottom mb-4 ">
-                                                {{ $timelinePerWeek[0] }}
+                                                {{ $timelinePerWeek['start_date'] }}
                                                 <i class="bx bx-right-arrow-alt"> </i>
-                                                {{ $timelinePerWeek[1] }}
+                                                {{ $timelinePerWeek['end_date'] }}
                                             </li>
                                         </a>
                                     @endforeach

@@ -65,82 +65,83 @@ class StreakService
 
     public function generateStory($urlSlug, $request): array
     {
-        $streak = Streak::where('url_slug', $urlSlug)->where('user_id', Auth::id())->first();
+        $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
+            $queryBuilder->orderBy('tweet_created_at');
+        })->where('user_id', Auth::id())->first();
 
         $streakTweets = $streak->streakTweets(function ($queryBuilder) {
             return $queryBuilder->orderBy('created_at', 'asc');
         })->paginate(9);
 
-    
+
         // passed by reference so no need for a variable or something 
         $this->prepareQuotes($streakTweets);
-        
-
-        $createdAt = Carbon::parse($streak->created_at)->format('Y-m-d');
 
 
-        $timeline = $this->getTimeline($createdAt, $streak->end_date);
+      $timeline =  $this->getTimeline($streak->streakTweets->pluck('tweet_created_at')->toArray());
 
 
         return compact('streak', 'streakTweets', 'timeline');
     }
 
 
-    private function getTimeline($startDate, $endDate): array
+    private  function getTimeline(array $dates, int $maxDays = 14)
     {
-        $startDate = Carbon::parse($startDate);
-
-        $endDate = Carbon::parse($endDate);
-
-        $periods = CarbonPeriod::create($startDate, '1 week', $endDate);
-
         $weekHolder = [];
+        $startDate = null;
 
-        foreach ($periods as $index => $date) {
-            $weekEndDate  = $date->copy()->addWeek()->subDay();
+        foreach ($dates as $index => $date) {
 
-            if ($weekEndDate > $endDate) {
+            if ($startDate === null) {
 
-                $weekEndDate = $endDate;
+                $startDate = $date;
             }
-            $weekHolder['week ' . $index + 1] = explode('-', $date->format('d M, Y') . '-' . $weekEndDate->format('d M, Y'));
 
-            if ($weekEndDate->eq($endDate)) {
-                break;
+            $diff = $startDate->diffInDays($date);
+
+            if ($diff >= $maxDays || $index == count($dates) - 1) {
+                $weekHolder[] = [
+                    'start_date' =>  $startDate->format('d M Y'),
+                    'end_date' => $date->format('d M Y'),
+
+                ];
             }
-        }
+
+            $startDate = $date;
+        };
 
         return $weekHolder;
     }
 
 
-    public function generateStoryTimeline($urlSlug, $startDate, $endDate): array
+    public function generateStoryTimeline($urlSlug, $startDate, $endDate)
     {
+        $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
 
-        $streak = Streak::where('url_slug', $urlSlug)->where('user_id', Auth::id())->first();
+            $queryBuilder->orderBy('tweet_created_at');
 
-        $startDate =  Carbon::parse($startDate)->format('Y-m-d');
+        })->where('user_id', Auth::id())->firstOrFail();
 
-        $endDate = Carbon::parse($endDate)->format(('Y-m-d'));
+        // Parse and format the dates
+        $startDate = Carbon::parse($startDate)->startOfDay();
+        $endDate = Carbon::parse($endDate)->endOfDay();
 
+        // Ensure the end date is not later than the streak's end date
+        $streakEndDate = Carbon::parse($streak->end_date)->endOfDay();
+        $endDate = $endDate->min($streakEndDate);
 
+        $timeline = $this->getTimeline($streak->streakTweets->pluck('tweet_created_at')->toArray());
 
-        $timeline = $this->getTimeline($startDate, $streak->end_date);
 
 
         $streakTweets = $streak->streakTweets()
             ->select('*')
-            ->whereDate('created_at', '>=', $startDate)
-            ->whereDate('created_at', '<=', $endDate)
-            ->addSelect(DB::raw("ABS(DATEDIFF(created_at, '$startDate')) AS date_difference"))
-            ->orderBy('date_difference')
-            ->orderBy('created_at')
+            ->whereBetween('tweet_created_at', [$startDate, $endDate])
+            ->latest()
             ->paginate(4);
 
-        return  compact('streakTweets', 'streak', 'timeline');
+        return compact('streakTweets', 'streak', 'timeline');
     }
-
-
 
     private function timelineTweetRequested($request)
     {

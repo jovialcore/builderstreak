@@ -14,6 +14,7 @@ class StreakTweet extends Model
         'threads' => 'array',
         'entities' => 'array',
         'quoted_status' => 'array',
+         'tweet_created_at' => 'date'
     ];
 
 }
