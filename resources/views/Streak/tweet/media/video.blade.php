@@ -1,5 +1,5 @@
 <div class="video-item">
-    <video controls class="video-fluid" onclick="expandVideo(this)">
+    <video controls class="video-fluid">
 
         <source src="{{ $media['video_info']['variants'][2]['url'] }}" type="video/mp4">
 
@@ -7,7 +7,10 @@
 
     </video>
 
-    <div class="video-overlay">
+    <div class="video-overlay" onclick="modalForVideo('{{ $media['video_info']['variants'][2]['url'] }}')">
         <div class="play-icon"> </div>
     </div>
+
+
+
 </div>
