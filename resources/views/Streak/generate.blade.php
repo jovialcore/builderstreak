@@ -79,6 +79,10 @@
                 padding: 10px;
             }
 
+            .video-fluid {
+                object-fit: cover;
+            }
+
             /* Tablet and Desktop */
             @media (min-width: 577px) {
                 .image-grid {
@@ -305,17 +309,38 @@
             }
 
 
-            function expandVideo(VideoElement) {
-                if (VideoElement.requestFullscreen) {
-                    VideoElement.requestFullscreen()
-                } else if (videoElement.mozRequestFullScreen) {
-                    videoElement.mozRequestFullScreen();
-                } else if (videoElement.webkitRequestFullscreen) {
-                    videoElement.webkitRequestFullscreen();
-                } else if (videoElement.msRequestFullscreen) {
-                    videoElement.msRequestFullscreen();
-                }
+            function modalForVideo(src) {
+        
+                const modal = document.createElement('div');
+                modal.style.position = 'fixed';
+                modal.style.top = '0';
+                modal.style.left = '0';
+                modal.style.width = '100%';
+                modal.style.height = '100%';
+                modal.style.backgroundColor = 'rgba(0,0,0,0.8)';
+                modal.style.display = 'flex';
+                modal.style.justifyContent = 'center';
+                modal.style.alignItems = 'center';
+                modal.style.zIndex = '1050';
+
+                const video = document.createElement('video');
+                video.src = src;
+                video.controls = true; 
+                video.autoplay = true; 
+                video.style.maxWidth = '90%';
+                video.style.maxHeight = '90%';
+
+                // Append the video to the modal
+                modal.appendChild(video);
+
+                // Append the modal to the document body
+                document.body.appendChild(modal);
+
+                modal.onclick = function() {
+                    document.body.removeChild(modal);
+                };
             }
+
         </script>
     @endpush
 @endsection
