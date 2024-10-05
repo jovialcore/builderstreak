@@ -3,12 +3,9 @@
     @push('custom-style')
         <style>
             .sticky-top {
-
-                /* For Safari */
                 position: sticky;
                 top: 0;
                 z-index: 1000;
-                /* Optional: keeps it above other content */
             }
 
             .image-grid {
@@ -19,16 +16,51 @@
                 margin-bottom: 15px;
             }
 
-            .image-item {
+            .image-item,
+            .video-item {
                 overflow: hidden;
                 border-radius: 8px;
                 flex: 0 0 auto;
+                position: relative;
             }
 
-            .image-item img {
+            .image-item img,
+            .video-item video {
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
+            }
+
+            .video-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.3);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .play-icon {
+                width: 50px;
+                height: 50px;
+                background-color: rgba(255, 255, 255, 0.8);
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .play-icon::before {
+                content: '';
+                width: 0;
+                height: 0;
+                border-top: 10px solid transparent;
+                border-bottom: 10px solid transparent;
+                border-left: 15px solid #000;
+                margin-left: 5px;
             }
 
             .quoted-tweet {
@@ -39,41 +71,43 @@
                 padding: 10px;
             }
 
-            /* thread */
-
             .thread-tweet {
-
                 border-left: 1px solid #0d0f1121;
                 margin-left: 20px;
                 margin-top: 10px;
                 margin-bottom: 10px;
                 padding: 10px;
-
             }
 
+            /* Tablet and Desktop */
             @media (min-width: 577px) {
                 .image-grid {
                     flex-wrap: nowrap;
                     overflow-x: auto;
                 }
 
-                .image-grid.single .image-item {
+                .image-grid.single .image-item,
+                .image-grid.single .video-item {
                     width: 100%;
                     height: 300px;
                 }
 
                 .image-grid.double .image-item,
-                .image-grid.triple .image-item {
+                .image-grid.double .video-item,
+                .image-grid.triple .image-item,
+                .image-grid.triple .video-item {
                     flex: 1;
                     height: 300px;
                 }
 
-                .image-grid.quad .image-item {
+                .image-grid.quad .image-item,
+                .image-grid.quad .video-item {
                     width: calc(25% - 7.5px);
                     aspect-ratio: 16 / 9;
                 }
             }
 
+            /* Mobile */
             @media (max-width: 576px) {
                 .quoted-tweet {
                     margin-left: 35px;
@@ -83,17 +117,44 @@
                     gap: 5px;
                 }
 
-                .image-item {
+                .image-item,
+                .video-item {
                     width: calc(50% - 5px);
                     aspect-ratio: 4 / 3;
                 }
 
-                .image-grid.single .image-item {
+                .image-grid.single .image-item,
+                .image-grid.single .video-item {
                     width: 100%;
                 }
 
-                .image-grid.triple .image-item:last-child {
+                .image-grid.triple .image-item:last-child,
+                .image-grid.triple .video-item:last-child {
                     width: 100%;
+                }
+
+                .video-item {
+                    max-width: 100%;
+                    height: auto;
+                }
+
+                .play-icon {
+                    width: 40px;
+                    height: 40px;
+                }
+
+                .play-icon::before {
+                    border-top: 8px solid transparent;
+                    border-bottom: 8px solid transparent;
+                    border-left: 12px solid #000;
+                }
+            }
+
+            /* Tablet */
+            @media (min-width: 577px) and (max-width: 992px) {
+                .video-item {
+                    max-width: 70%;
+                    height: auto;
                 }
             }
         </style>
@@ -122,8 +183,6 @@
 
 
                                     @foreach ($timeline as $timelinePerWeek)
-
-                              
                                         <a href="{{ route('streak.generate-story-timeline', [
                                             'urlSlug' => $streak->url_slug,
                                             'startDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['start_date']),
@@ -145,6 +204,8 @@
                 </div>
 
                 <div class="col-md-9  col-12 mx-auto mx-sm-auto">
+
+
                     @foreach ($streakTweets as $tweet)
                         @include('Streak.tweet.main')
                     @endforeach
@@ -241,6 +302,19 @@
                 modal.onclick = function() {
                     document.body.removeChild(modal);
                 };
+            }
+
+
+            function expandVideo(VideoElement) {
+                if (VideoElement.requestFullscreen) {
+                    VideoElement.requestFullscreen()
+                } else if (videoElement.mozRequestFullScreen) {
+                    videoElement.mozRequestFullScreen();
+                } else if (videoElement.webkitRequestFullscreen) {
+                    videoElement.webkitRequestFullscreen();
+                } else if (videoElement.msRequestFullscreen) {
+                    videoElement.msRequestFullscreen();
+                }
             }
         </script>
     @endpush
