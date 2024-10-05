@@ -165,16 +165,21 @@
     @endpush
 
     <div class="row">
-        <div class="col">
+        <div class="col float">
 
+            <div class="d-inline-block float-end">
+                <form action="{{ route('streak.account') }}" method="post">
+                    @csrf
+
+                    <input type="hidden" name="link" value="{{ request()->urlSlug }}">
+                    <button class="btn btn-secondary px-3" role="button"> <i class=" me-2 bx bx-lock"></i> share </button>
+                </form>
+            </div>
             <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>
-
 
                 {{ \App\Helper\story_annoucement($streak) }}
 
-
             </h5>
-
 
             <div class="row">
                 <div class="col-3 d-noe">
@@ -310,7 +315,7 @@
 
 
             function modalForVideo(src) {
-        
+
                 const modal = document.createElement('div');
                 modal.style.position = 'fixed';
                 modal.style.top = '0';
@@ -325,8 +330,8 @@
 
                 const video = document.createElement('video');
                 video.src = src;
-                video.controls = true; 
-                video.autoplay = true; 
+                video.controls = true;
+                video.autoplay = true;
                 video.style.maxWidth = '90%';
                 video.style.maxHeight = '90%';
 
@@ -340,7 +345,6 @@
                     document.body.removeChild(modal);
                 };
             }
-
         </script>
     @endpush
 @endsection
