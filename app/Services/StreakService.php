@@ -38,8 +38,6 @@ class StreakService
         }, []);
 
 
-
-
         return compact('overview', 'streak', 'streakTweets');
     }
 
@@ -73,12 +71,12 @@ class StreakService
             return $queryBuilder->orderBy('created_at', 'asc');
         })->paginate(9);
 
-
+        
         // passed by reference so no need for a variable or something 
         $this->prepareQuotes($streakTweets);
 
 
-      $timeline =  $this->getTimeline($streak->streakTweets->pluck('tweet_created_at')->toArray());
+        $timeline =  $this->getTimeline($streak->streakTweets->pluck('tweet_created_at')->toArray());
 
 
         return compact('streak', 'streakTweets', 'timeline');
@@ -119,7 +117,6 @@ class StreakService
         $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
 
             $queryBuilder->orderBy('tweet_created_at');
-
         })->where('user_id', Auth::id())->firstOrFail();
 
         // Parse and format the dates
@@ -131,7 +128,6 @@ class StreakService
         $endDate = $endDate->min($streakEndDate);
 
         $timeline = $this->getTimeline($streak->streakTweets->pluck('tweet_created_at')->toArray());
-
 
 
         $streakTweets = $streak->streakTweets()

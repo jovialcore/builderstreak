@@ -60,6 +60,8 @@ trait FetchTweetTrait
 
     public function saveToDb(array $tweetData): bool
     {
+
+
         foreach ($tweetData['tweets'] as $tweet) {
 
             $streakTweet = new StreakTweet();

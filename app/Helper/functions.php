@@ -22,8 +22,7 @@ if (!function_exists('generate_job_url_slug')) {
 if (!function_exists('prepare_tweet_media')) {
 
     function prepare_tweet_media(array $tweets): null|array
-    {
-
+    {        
         if (isset($tweets['media']) && count($tweets['media']) > 0) {
 
             return $tweets['media'];
