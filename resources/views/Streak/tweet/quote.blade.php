@@ -10,9 +10,11 @@
     <div class="image-grid {{ ['', 'single', 'double', 'triple', 'quad'][$mediaCount] ?? 'quad' }}">
         @if ($mediaCount > 0)
             @foreach ($quotedStatus['entities']['media'] as $media)
-                <div class="image-item">
-                    <img src="{{ $media['media_url_https'] }}" class="img-fluid" onclick="expandImage(this.src)">
-                </div>
+                @if ($media['type'] == 'video')
+                    @include('Streak.tweet.media.video')
+                @else
+                    @include('Streak.tweet.media.image')
+                @endif
             @endforeach
         @endif
     </div>
