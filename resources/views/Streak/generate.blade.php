@@ -168,10 +168,10 @@
         <div class="col float">
 
             <div class="d-inline-block float-end">
-                <form action="{{ route('streak.account') }}" method="post">
+                <form action="{{ route('streak.make-sharable') }}" method="post">
                     @csrf
 
-                    <input type="hidden" name="link" value="{{ request()->urlSlug }}">
+                    <input type="hidden" name="urlSlug" value="{{ request()->urlSlug }}">
                     <button class="btn btn-secondary px-3" role="button"> <i class=" me-2 bx bx-lock"></i> share </button>
                 </form>
             </div>

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Http\Traits\StreakTrait;
 use App\Models\Streak;
 use App\Services\Traits\StreakGeneratorTrait;
 use Carbon\Carbon;
@@ -13,32 +14,17 @@ use Ramsey\Uuid\Uuid;
 class StreakService
 {
 
-    use StreakGeneratorTrait;
+    use StreakGeneratorTrait, StreakTrait;
+
 
     public function viewStreak($urlSlug)
     {
 
-        $streak = Streak::where('user_id', Auth::id())
-            ->where('url_slug', $urlSlug)
-            ->with('streakTweets')
-            ->withCount('streakTweets')->first();
-
-        $streakTweets = $streak->streakTweets()->paginate(15);
-
-        $overview = array_reduce($streak->streakTweets->toArray(), function ($carry, $item) use ($streak) {
-
-            $carry['id'] = $item['id'];
-            $carry['days'] = (int) floor(Carbon::createFromFormat('Y-m-d H:i:s', $streak['created_at'])->diffInDays(Carbon::createFromFormat('Y-m-d', $streak['end_date'])));
-            $carry['reply_count'] = ($carry['reply_count'] ?? 0) + $item['reply_count'];
-            $carry['retweet_count'] = ($carry['retweet_count'] ?? 0) + $item['retweet_count'];
-            $carry['quote_count'] = ($carry['quote_count'] ?? 0) + $item['quote_count'];
-            $carry['views_count'] = ($carry['views_count'] ?? 0) + (is_numeric($item['views_count']) ? $item['views_count'] : 0);
-
-            return $carry;
-        }, []);
-
-
-        return compact('overview', 'streak', 'streakTweets');
+        if (Auth::check()) {
+            return $this->viewStreakForAuth($urlSlug);
+        } else {
+            return $this->viewStreakForGuest($urlSlug);
+        }
     }
 
     public function saveStreak($request)
@@ -71,7 +57,7 @@ class StreakService
             return $queryBuilder->orderBy('created_at', 'asc');
         })->paginate(9);
 
-        
+
         // passed by reference so no need for a variable or something 
         $this->prepareQuotes($streakTweets);
 
