@@ -21,8 +21,11 @@ class StreakService
     {
 
         if (Auth::check()) {
+            
             return $this->viewStreakForAuth($urlSlug);
         } else {
+        
+        
             return $this->viewStreakForGuest($urlSlug);
         }
     }

@@ -13,21 +13,22 @@ trait StreakTrait
 
     public function viewStreakForAuth($urlSlug)
     {
+     
 
-        return $this->viewStreak($urlSlug, Auth::id());
+        return $this->getStreak($urlSlug, Auth::id());
     }
 
 
     public function viewStreakForGuest($urlSlug)
     {
 
-
-        return $this->viewStreak($urlSlug);
+       
+        return $this->getStreak($urlSlug);
     }
 
 
 
-    public function viewStreak($urlSlug, $authId = null)
+    public function getStreak($urlSlug, $authId = null)
     {
 
         $streakQuery = new Streak();

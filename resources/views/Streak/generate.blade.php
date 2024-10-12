@@ -167,14 +167,8 @@
     <div class="row">
         <div class="col float">
 
-            <div class="d-inline-block float-end">
-                <form action="{{ route('streak.make-sharable') }}" method="post">
-                    @csrf
+            @include('Streak. miscellaneous.share')
 
-                    <input type="hidden" name="urlSlug" value="{{ request()->urlSlug }}">
-                    <button class="btn btn-secondary px-3" role="button"> <i class=" me-2 bx bx-lock"></i> share </button>
-                </form>
-            </div>
             <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>
 
                 {{ \App\Helper\story_annoucement($streak) }}
