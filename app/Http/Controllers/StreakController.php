@@ -23,7 +23,7 @@ class StreakController extends Controller
         ['overview' => $overview, 'streak' => $streak, 'streakTweets' => $streakTweets] = $this->streakService->viewStreak($urlSlug);
 
 
-        return view('Streak.view.auth-view', compact('overview', 'streak', 'streakTweets'));
+        return view('Streak.View.auth-view', compact('overview', 'streak', 'streakTweets'));
     }
 
 
