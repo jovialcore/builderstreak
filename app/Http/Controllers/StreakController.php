@@ -22,10 +22,21 @@ class StreakController extends Controller
 
         ['overview' => $overview, 'streak' => $streak, 'streakTweets' => $streakTweets] = $this->streakService->viewStreak($urlSlug);
 
-        // I just enjoyed using list here. 
 
-        return view('Streak.view', compact('overview', 'streak', 'streakTweets'));
+        return view('Streak.view.auth-view', compact('overview', 'streak', 'streakTweets'));
     }
+
+
+
+    public function viewStreakForGuest(Request $request)
+    {
+
+        ['overview' => $overview, 'streak' => $streak, 'streakTweets' => $streakTweets] = $this->streakService->viewStreak($urlSlug);
+
+        
+        return view('Streak.View.auth-guest', compact('overview', 'streak', 'streakTweets'));
+    }
+
 
     public function createStreak()
     {

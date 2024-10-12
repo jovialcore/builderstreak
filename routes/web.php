@@ -44,7 +44,7 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
     Route::get('/generate-story/timeline/{urlSlug}/{startDate}/{endDate}', [App\Http\Controllers\StreakController::class, 'generateStoryTimeline'])->name('generate-story-timeline');
 
-    Route::post('/generate-story/{urlSlug}', [App\Http\Controllers\StreakController::class, 'generateStory'])->name('generate-story');
+    Route::post('/make-sharable', [App\Http\Controllers\ShareController::class, 'toggleSharable'])->name('toggle-sharable');
 
 
 

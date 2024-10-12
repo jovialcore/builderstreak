@@ -9,6 +9,11 @@ class Streak extends Model
 {
 
     const ACTIVE = 1;
+    
+    const IS_SHARABLE = 1;
+
+    const IS_NOT_SHARABLE = 0;
+
     use HasFactory;
 
     protected $fillable = ['social_media_platform', 'description', 'name', 'end_date'];
