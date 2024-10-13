@@ -22,18 +22,15 @@ class ShareService
             $streak->sharable = Streak::IS_SHARABLE;
 
             $streak->sharable_activity_timestamp = Carbon::now();
-
-            return $streak->save();
-        }
-
-        if ($streak->sharable == Streak::IS_SHARABLE) {
+            
+        } elseif ($streak->sharable == Streak::IS_SHARABLE) {
 
             $streak->sharable = Streak::IS_NOT_SHARABLE;
 
             $streak->sharable_activity_timestamp = Carbon::now();
-
-            return $streak->save();
         }
+
+        return $streak->save();
     }
 
 
@@ -65,3 +62,4 @@ class ShareService
         return $this->viewStreakForGuest($request->urlSlug);
     }
 }
+

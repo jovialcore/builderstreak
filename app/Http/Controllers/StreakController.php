@@ -7,6 +7,7 @@ use App\Models\Streak;
 use App\Services\StreakService;
 use App\Http\Traits\FetchTweetTrait;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class StreakController extends Controller
 {
@@ -33,7 +34,7 @@ class StreakController extends Controller
 
         ['overview' => $overview, 'streak' => $streak, 'streakTweets' => $streakTweets] = $this->streakService->viewStreak($urlSlug);
 
-        
+
         return view('Streak.View.auth-guest', compact('overview', 'streak', 'streakTweets'));
     }
 
@@ -79,5 +80,14 @@ class StreakController extends Controller
     {
 
         return $this->searchResults();
+    }
+
+
+
+
+    public function privateStreakView(): View
+    {
+
+        return view('Streak.Error.not-public');
     }
 }
