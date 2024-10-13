@@ -30,7 +30,12 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Route::prefix('/streak')->name('streak.')->group(function () {
 
-    Route::get('/view/{urlSlug}', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
+    Route::middleware(['private-streak'])->group(function () {
+
+        Route::get('/view/{urlSlug}', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
+        
+    });
+
     Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create');
 
     Route::post('/store', [App\Http\Controllers\StreakController::class, 'store'])->name('store');
