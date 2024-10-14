@@ -167,7 +167,11 @@
     <div class="row">
         <div class="col float">
 
-            @include('Streak. miscellaneous.share')
+            @auth
+                @include('Streak. miscellaneous.share')
+
+            @endauth
+
 
             <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>
 

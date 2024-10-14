@@ -21,11 +21,12 @@ class StreakService
     {
 
         if (Auth::check()) {
-            
+
+
             return $this->viewStreakForAuth($urlSlug);
         } else {
-        
-        
+
+
             return $this->viewStreakForGuest($urlSlug);
         }
     }
@@ -50,11 +51,42 @@ class StreakService
     }
 
 
-    public function generateStory($urlSlug, $request): array
+
+
+    public function streakStory($urlSlug)
     {
-        $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
+
+        if (Auth::check()) {
+
+            return $this->generateStory($urlSlug, Auth::id());
+
+        } else {
+
+
+            return  $this->generateStory($urlSlug);
+        }
+    }
+
+
+
+    private function generateStory($urlSlug, $authId = null): array
+    {
+
+
+        $streakQuery = new Streak();
+
+        if ($authId) {
+
+            $streakQuery = $streakQuery->where('user_id', $authId);
+        } else {
+
+            $streakQuery = $streakQuery->where('sharable', Streak::IS_SHARABLE)->whereNotNull('sharable_activity_timestamp');
+        }
+
+
+        $streak = $streakQuery->where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
             $queryBuilder->orderBy('tweet_created_at');
-        })->where('user_id', Auth::id())->first();
+        })->first();
 
         $streakTweets = $streak->streakTweets(function ($queryBuilder) {
             return $queryBuilder->orderBy('created_at', 'asc');
