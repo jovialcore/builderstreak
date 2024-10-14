@@ -13,7 +13,7 @@
     <meta name="description" content="" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,32 +44,39 @@
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
 
+
+    @stack('custom-style')
+
     @viteReactRefresh
     @vite('resources/js/app.jsx')
     {{-- <script src="assets/js/config.jsx"></script> --}}
-     
+
 </head>
 
 <body>
     <!-- Layout wrapper -->
     <div class="layout-wrapper layout-content-navbar">
-        <div  class="layout-container">
+        <div class="layout-container">
             <!-- Menu -->
 
-            @include('layouts.menu')
+            @auth
+                @include('layouts.menu')
+            @endauth
 
             <!-- / Menu -->
 
             <!-- Layout container -->
             <div class="layout-page">
                 <!-- Navbar -->
-                
-                @include('layouts.navbar')
+                @auth
+                    @include('layouts.navbar')
+                @endauth
+
 
                 <!-- / Navbar -->
 
                 <!-- Content wrapper -->
-                <div   class="content-wrapper">
+                <div class="content-wrapper">
                     <!-- Content -->
                     <div class="container-xxl flex-grow-1 container-p-y">
                         <!-- display all content -->
@@ -94,12 +101,14 @@
     </div>
     <!-- / Layout wrapper -->
 
+
+    @stack('scripts')
+
     <!-- Core JS -->
     <!-- build:js assets/vendor/js/core.js -->
 
     <script src="{{ asset('assets/vendor/libs/jquery/jquery.js') }}"></script>
     <script src=" {{ asset('assets/vendor/libs/popper/popper.js') }}"></script>
-    <script src="{{ asset('assets/vendor/js/bootstrap.js') }}"></script>
     <script src="{{ asset('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
     <script src=" {{ asset('assets/vendor/js/menu.js') }}"></script>
 

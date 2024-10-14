@@ -20,6 +20,8 @@ return new class extends Migration
             $table->longText('description');
             $table->tinyText('url_slug');
             $table->integer('status')->default(1);
+            $table->integer('sharable')->default(0);
+            $table->datetime('sharable_activity_timestamp')->nullable();
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

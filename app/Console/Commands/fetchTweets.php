@@ -14,25 +14,22 @@ class fetchTweets extends Command
      *
      * @var string
      */
-    protected $signature = 'streak:fetch-tweets';
+    protected $signature = 'app:fetch-nodejsdata';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Fetch all tweets';
+    protected $description = 'Fetch all data';
 
     /**
      * Execute the console command.
      */
     public function handle()
     {
-        //  $searchTerm = $this->argument('searchTerm');
 
-        //  $escapedSearchTerm = escapeshellarg($searchTerm);
-
-        $output  = shell_exec("node TweetScript/TweetSrcipt.js");
+        $output  = shell_exec("node NodeJsFolder/NodeSrcipt.js");
 
 
         if ($output == null) {
@@ -44,10 +41,9 @@ class fetchTweets extends Command
         $data = json_decode($output, true);
 
 
-
         Log::info($data);
 
-    
+
 
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->error("Failed to parse JSON output");
