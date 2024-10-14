@@ -28,32 +28,35 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
+
 Route::prefix('/streak')->name('streak.')->group(function () {
 
     Route::middleware(['private-streak'])->group(function () {
 
+        Route::get('/streak-story/{urlSlug}', [App\Http\Controllers\StreakController::class, 'streakStory'])->name('generate-story');
+
         Route::get('/view/{urlSlug}', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
-        
     });
 
-    Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create');
 
-    Route::post('/store', [App\Http\Controllers\StreakController::class, 'store'])->name('store');
+    Route::middleware('auth')->group(function () {
 
+        Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create');
 
-    Route::get('/fetch/all/tweet/http', [App\Http\Controllers\StreakController::class, 'fetcher'])->name('fetcher');
-
-
-    Route::get('/generate-story/{urlSlug}', [App\Http\Controllers\StreakController::class, 'generateStory'])->name('generate-story');
+        Route::post('/store', [App\Http\Controllers\StreakController::class, 'store'])->name('store');
 
 
-    Route::get('/generate-story/timeline/{urlSlug}/{startDate}/{endDate}', [App\Http\Controllers\StreakController::class, 'generateStoryTimeline'])->name('generate-story-timeline');
-
-    Route::post('/make-sharable', [App\Http\Controllers\ShareController::class, 'toggleSharable'])->name('toggle-sharable');
+        Route::get('/fetch/all/tweet/http', [App\Http\Controllers\StreakController::class, 'fetcher'])->name('fetcher');
 
 
+        Route::get('/generate-story/timeline/{urlSlug}/{startDate}/{endDate}', [App\Http\Controllers\StreakController::class, 'generateStoryTimeline'])->name('generate-story-timeline');
 
-    Route::get('/account', [App\Http\Controllers\ProfileController::class, 'index'])->name('account');
+        Route::post('/make-sharable', [App\Http\Controllers\ShareController::class, 'toggleSharable'])->name('toggle-sharable');
 
-    Route::get('/billing', [App\Http\Controllers\ProfileController::class, 'billing'])->name('billing');
+
+
+        Route::get('/account', [App\Http\Controllers\ProfileController::class, 'index'])->name('account');
+
+        Route::get('/billing', [App\Http\Controllers\ProfileController::class, 'billing'])->name('billing');
+    });
 });

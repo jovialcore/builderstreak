@@ -13,11 +13,9 @@ class ShareController extends Controller
 
     public function __construct(protected ShareService $shareService) {}
 
-
+    
     public function toggleSharable(Request $request)
     {
-
-
         try {
 
             $this->shareService->toggleSharable($request);
