@@ -8,4 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class StreakTweet extends Model
 {
     use HasFactory;
+
+    protected $casts  = [
+        'tweet_media' => 'array',
+        'threads' => 'array',
+        'entities' => 'array',
+        'quoted_status' => 'array',
+         'tweet_created_at' => 'date'
+    ];
+
 }

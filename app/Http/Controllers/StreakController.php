@@ -5,11 +5,15 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StreakFormRequest;
 use App\Models\Streak;
 use App\Services\StreakService;
+use App\Http\Traits\FetchTweetTrait;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class StreakController extends Controller
 {
 
+
+    use FetchTweetTrait;
 
     public function __construct(protected StreakService $streakService) {}
 
@@ -19,10 +23,13 @@ class StreakController extends Controller
 
         ['overview' => $overview, 'streak' => $streak, 'streakTweets' => $streakTweets] = $this->streakService->viewStreak($urlSlug);
 
-        // I just enjoyed using list here. 
 
-        return view('Streak.view', compact('overview', 'streak', 'streakTweets'));
+        return view('Streak.View.auth-view', compact('overview', 'streak', 'streakTweets'));
     }
+
+
+
+
 
     public function createStreak()
     {
@@ -45,9 +52,34 @@ class StreakController extends Controller
         }
     }
 
-    public function generateStory()
+    public function streakStory($urlSlug, Request $request)
+    {
+        $streakStory = $this->streakService->streakStory($urlSlug, $request);
+
+        return view('Streak.generate', $streakStory);
+    }
+
+
+    public function generateStoryTimeline($urlSlug, $endDate, $startDate)
     {
 
-        return view('Streak.generate');
+        $streakStory = $this->streakService->generateStoryTimeline($urlSlug,  $endDate, $startDate);
+
+        return view('Streak.generate', $streakStory);
+    }
+
+    public function fetcher()
+    {
+
+        return $this->searchResults();
+    }
+
+
+
+
+    public function privateStreakView(): View
+    {
+
+        return view('Streak.Error.not-public');
     }
 }

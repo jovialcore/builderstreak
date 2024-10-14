@@ -7,7 +7,7 @@
                 <div class="d-flex align-items-end row">
                     <div class="col-sm-7">
                         <div class="card-body">
-                            <h5 class="card-title text-primary">Welcome back Chidi. 👋</h5>
+                            <h5 class="card-title text-primary">Welcome back, {{auth()->user()->name}} 👋</h5>
                             <p class="mb-4">
                                 You have completed <span class="fw-medium">72%</span> of your active streak.
                             </p>
@@ -128,9 +128,11 @@
                                 <i class="bx bxl-angular bx-sm text-danger me-3"></i>
                                 <span class="fw-medium">{{ $topStreak->name }}</span>
                             </td>
-                            <td> {{ $topStreak->created_at->diffForHumans()}}</td>
+                            <td> -- </td>
                             <td>
-                                <ul class="list-unstyled users-list m-0 avatar-group d-flex align-items-center">
+
+                                ---
+                                {{-- <ul class="list-unstyled users-list m-0 avatar-group d-flex align-items-center">
                                     <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top"
                                         class="avatar avatar-xs pull-up" title="Lilian Fuller">
                                         <img src="../assets/img/avatars/5.png" alt="Avatar" class="rounded-circle" />
@@ -143,7 +145,7 @@
                                         class="avatar avatar-xs pull-up" title="Christina Parker">
                                         <img src="../assets/img/avatars/7.png" alt="Avatar" class="rounded-circle" />
                                     </li>
-                                </ul>
+                                </ul> --}}
                             </td>
                             <td>
                                 <div class="dropdown">

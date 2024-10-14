@@ -1,29 +1,23 @@
 import { Rettiwt, TweetFilter } from 'rettiwt-api';
 
-const apikey = "YXV0aF90b2tlbj0zNDc1MDgzZTI5Y2RmYWZkMzNkZjcwM2JmZTc4M2JhNjg4Njc4YjdkO2N0MD05ZDJkYzY3YWE0ZTU3OWUyZDE4YzUzMTg4MGNlYWI2NTlhMGY5M2FiZmMxMGY0ZjdmNDJmOGZjY2Q0MWI3ZDQ2MGQ1MDMwMDM3NTBhZTVkNGZlZDQyNDRjY2FiNDNjZDQwOGFjYWIyY2YwYmI0ZDZkMDJmNTQ5NmJiYTNiNTNiNDg3ODdjODNhZGM4ZjFjODVjNDRkZGZjN2M2YWJmYWM1O2tkdD1PSDF1UnY1N2FKdk5ySU40WjJqTjhoOEZwVXR6MlFVTXRmUFJnSjRRO3R3aWQ9dSUzRDc3OTAwOTc4OTc0MTM5MTg3Mg";
+const apikey = "" ; // api key will be provided  
 
 
 const rettiwt = new Rettiwt({ apiKey: apikey});
 
-
-
 rettiwt.tweet.search({
     fromUsers: ["jovial_core"],
-    hashtags: ['buildInPublic'],
+    hashtags: ['100daysofcode'],
+  
 })
     .then(data => {
-
         // prepare the tweet to be sent to be
 
         // oldest to newest 
 
         data.list.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
 
-
-        // console.log(data.list)
-
         data = data.list.map(function (tweet) {
-
 
             return {
            
