@@ -35,7 +35,8 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
         Route::get('/streak-story/{urlSlug}', [App\Http\Controllers\StreakController::class, 'streakStory'])->name('generate-story');
 
-        Route::get('/view/{urlSlug}', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
+
+        Route::get('/generate-story/timeline/{urlSlug}/{startDate}/{endDate}', [App\Http\Controllers\StreakController::class, 'generateStoryTimeline'])->name('generate-story-timeline');
     });
 
 
@@ -49,7 +50,10 @@ Route::prefix('/streak')->name('streak.')->group(function () {
         Route::get('/fetch/all/tweet/http', [App\Http\Controllers\StreakController::class, 'fetcher'])->name('fetcher');
 
 
-        Route::get('/generate-story/timeline/{urlSlug}/{startDate}/{endDate}', [App\Http\Controllers\StreakController::class, 'generateStoryTimeline'])->name('generate-story-timeline');
+
+
+        Route::get('/view/{urlSlug}', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
+
 
         Route::post('/make-sharable', [App\Http\Controllers\ShareController::class, 'toggleSharable'])->name('toggle-sharable');
 
