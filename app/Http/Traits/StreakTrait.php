@@ -13,7 +13,7 @@ trait StreakTrait
 
     public function viewStreakForAuth($urlSlug)
     {
-     
+
 
         return $this->getStreak($urlSlug, Auth::id());
     }
@@ -22,7 +22,7 @@ trait StreakTrait
     public function viewStreakForGuest($urlSlug)
     {
 
-       
+
         return $this->getStreak($urlSlug);
     }
 
@@ -39,7 +39,6 @@ trait StreakTrait
         } else {
 
             $streakQuery = $streakQuery->where('sharable', Streak::IS_SHARABLE)->whereNotNull('sharable_activity_timestamp');
-
         }
 
         $streak = $streakQuery->where('url_slug', $urlSlug)
@@ -62,5 +61,19 @@ trait StreakTrait
 
 
         return compact('overview', 'streak', 'streakTweets');
+    }
+
+    private function establishQueryForStreakStory(): \illuminate\Database\Eloquent\Builder
+    {
+
+        $streakQuery = new Streak();
+
+        if (Auth::id()) {
+
+            return $streakQuery->where('user_id', Auth::id());
+        } else {
+
+            return $streakQuery->where('sharable', Streak::IS_SHARABLE)->whereNotNull('sharable_activity_timestamp');
+        }
     }
 }
