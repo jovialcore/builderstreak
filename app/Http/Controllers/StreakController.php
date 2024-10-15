@@ -62,9 +62,9 @@ class StreakController extends Controller
 
     public function generateStoryTimeline($urlSlug, $endDate, $startDate)
     {
-
+     
         $streakStory = $this->streakService->generateStoryTimeline($urlSlug,  $endDate, $startDate);
-
+     
         return view('Streak.generate', $streakStory);
     }
 
