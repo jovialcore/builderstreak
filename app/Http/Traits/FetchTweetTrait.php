@@ -18,6 +18,8 @@ trait FetchTweetTrait
 
     const SEARCH_TWEET_URL = 'https://api.socialdata.tools/twitter/search?query=from%3A';
 
+    const MAX_TWEET_PER_FETCH =  16;
+
     private function request(): PendingRequest
     {
 
@@ -48,39 +50,31 @@ trait FetchTweetTrait
     }
 
 
-    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest'): string|null
+    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest', $since = '2024-10-04'): string|null
     {
-        $originalTweetsUrl = self::SEARCH_TWEET_URL . $username . '+' . $search_term . '+-filter%3Areplies&type=' . $type;
 
-        $tweetData = [];
+        $until = date('Y-m-d');
 
-        $originalTweetsResponse = $this->searchTweet($originalTweetsUrl);
+        $originalTweetsUrl =
+            self::SEARCH_TWEET_URL . $username
+            . '+' . $search_term
+            . '+since%3A' . $since
+            . '+until%3A' . $until
+            . '+-filter%3Areplies&type=' . $type;
+
+        $allTweets = [];
+        $cursor = null;
+
+        do {
+            $response = $this->searchTweet($cursor ? $this->getUrlForCursoredTweets($originalTweetsUrl, $cursor) : $originalTweetsUrl);
+
+            $allTweets = array_merge($allTweets, $response['tweets']);
+
+            $cursor = $this->isCursorable($response);
+        } while ($cursor);
 
 
-        if (isset($originalTweetsResponse['tweets'])) {
-
-            $tweetData[] = $originalTweetsResponse['tweets'];
-
-            if ($cursor = $this->isCursored($originalTweetsResponse)) {
-
-                do {
-                    $url = $this->getUrlForCursoredTweets($originalTweetsUrl, $cursor);
-
-                    $cursoredResults = $this->searchTweet($url);
-
-                    if (isset($cursoredResults['tweets'])) {
-
-                        $tweetData[] = $cursoredResults['tweets'];
-
-                        $cursor = $this->isCursored($cursoredResults);
-                    } else {
-                        $cursor = null;
-                    }
-                } while ($cursor);
-            }
-        }
-
-        dd($tweetData);
+        dd($allTweets);
 
 
         return $this->saveToDb($originalTweetsResponse) ? 'let him cook 👨‍🍳' : 'pheww ';
@@ -161,14 +155,6 @@ trait FetchTweetTrait
     }
 
 
-    private function fetchForCursoredTweets(string $originalTweetsUrl, string $cursor): string
-    {
-        $url  = $originalTweetsUrl . '&cursor=' . $cursor;
-        return $url;
-    }
-
-
-
     private function getUrlForCursoredTweets(string $originalTweetsUrl, string $cursor): string
     {
         $url  = $originalTweetsUrl . "&cursor=" . $cursor;
@@ -177,13 +163,14 @@ trait FetchTweetTrait
     }
 
 
-    private function isCursored(array $tweet): string|bool
+    private function isCursorable(array $tweet): string|bool
     {
 
         if (
-            isset($tweet['next_cursor']) &&
-            is_string($tweet['next_cursor'])
+            count($tweet['tweets']) == self::MAX_TWEET_PER_FETCH
         ) {
+
+
             return $tweet['next_cursor'];
         }
 
