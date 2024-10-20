@@ -14,7 +14,9 @@ trait FetchTweetTrait
 {
 
 
-    const SEARCH_TWEET_URL = 'https://api.socialdata.tools/twitter/search?query=from%3Ajovial_core+buildInPublic+-filter%3Areplies&type=Latest';
+    // const SEARCH_TWEET_URL = 'https://api.socialdata.tools/twitter/search?query=from%3Ajovial_core+buildInPublic+-filter%3Areplies&type=Latest';
+
+    const SEARCH_TWEET_URL = 'https://api.socialdata.tools/twitter/search?query=from%3A';
 
     private function request(): PendingRequest
     {
@@ -27,7 +29,6 @@ trait FetchTweetTrait
 
         return $this->request()->get($url)->json();
     }
-
 
     private function getThreads(string $url): null|array
     {
@@ -47,42 +48,48 @@ trait FetchTweetTrait
     }
 
 
-    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest', int $maxResults = 1000): string|null
-{
-    $baseUrl = 'https://api.socialdata.tools/twitter/search?query=from%3A' . urlencode($username) . '+' . urlencode($search_term) . '+-filter%3Areplies&type=' . urlencode($type);
-    $allTweets = [];
-    $maxId = null;
+    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest'): string|null
+    {
+        $originalTweetsUrl = self::SEARCH_TWEET_URL . $username . '+' . $search_term . '+-filter%3Areplies&type=' . $type;
 
-    while (count($allTweets) < $maxResults) {
-        $url = $baseUrl;
-        if ($maxId !== null) {
-            $url .= '&max_id=' . $maxId;
-        }
+        $tweetData = [];
 
-        $tweets = $this->searchTweet($url);
+        $originalTweetsResponse = $this->searchTweet($originalTweetsUrl);
 
-        if (empty($tweets) || !is_array($tweets)) {
-            break;
-        }
 
-        foreach ($tweets as $tweet) {
-            $allTweets[] = $tweet;
-            if (count($allTweets) >= $maxResults) {
-                break 2;  // Break both foreach and while loops
+        if (isset($originalTweetsResponse['tweets'])) {
+
+            $tweetData[] = $originalTweetsResponse['tweets'];
+
+            if ($cursor = $this->isCursored($originalTweetsResponse)) {
+
+                do {
+                    $url = $this->getUrlForCursoredTweets($originalTweetsUrl, $cursor);
+
+                    $cursoredResults = $this->searchTweet($url);
+
+                    if (isset($cursoredResults['tweets'])) {
+
+                        $tweetData[] = $cursoredResults['tweets'];
+
+                        $cursor = $this->isCursored($cursoredResults);
+                    } else {
+                        $cursor = null;
+                    }
+                } while ($cursor);
             }
         }
 
-        if (count($tweets) > 0) {
-            $maxId = end($tweets)['id'] - 1;
-        } else {
-            break;  // No more tweets to fetch
-        }
+        dd($tweetData);
 
-        dd($allTweets);
+
+        return $this->saveToDb($originalTweetsResponse) ? 'let him cook 👨‍🍳' : 'pheww ';
     }
 
-    return $this->saveToDb($allTweets) ? 'let him cook 👨‍🍳' : 'pheww ';
-}
+
+
+
+
     public function saveToDb(array $tweetData): bool
     {
 
@@ -150,17 +157,37 @@ trait FetchTweetTrait
             $status = $streakTweet->save();
         };
 
-
         return $status;
     }
 
 
-    private function isCursored(string $cursor)
+    private function fetchForCursoredTweets(string $originalTweetsUrl, string $cursor): string
+    {
+        $url  = $originalTweetsUrl . '&cursor=' . $cursor;
+        return $url;
+    }
+
+
+
+    private function getUrlForCursoredTweets(string $originalTweetsUrl, string $cursor): string
+    {
+        $url  = $originalTweetsUrl . "&cursor=" . $cursor;
+
+        return $url;
+    }
+
+
+    private function isCursored(array $tweet): string|bool
     {
 
-        if (isset($cursor)) {
-            
+        if (
+            isset($tweet['next_cursor']) &&
+            is_string($tweet['next_cursor'])
+        ) {
+            return $tweet['next_cursor'];
         }
+
+        return false;
     }
 
     public function processActiveStreaks()
