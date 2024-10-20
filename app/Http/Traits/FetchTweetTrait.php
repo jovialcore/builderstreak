@@ -47,17 +47,42 @@ trait FetchTweetTrait
     }
 
 
-    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest'): string|null
-    {
-        $originalTweetsUrl = 'https://api.socialdata.tools/twitter/search?query=from%3A' . $username . '+' . $search_term . '+-filter%3Areplies&type=' . $type;
+    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest', int $maxResults = 1000): string|null
+{
+    $baseUrl = 'https://api.socialdata.tools/twitter/search?query=from%3A' . urlencode($username) . '+' . urlencode($search_term) . '+-filter%3Areplies&type=' . urlencode($type);
+    $allTweets = [];
+    $maxId = null;
 
-        $originalTweetsResponse = $this->searchTweet($originalTweetsUrl);
+    while (count($allTweets) < $maxResults) {
+        $url = $baseUrl;
+        if ($maxId !== null) {
+            $url .= '&max_id=' . $maxId;
+        }
 
-        return $this->saveToDb($originalTweetsResponse) ? 'let him cook 👨‍🍳' : 'pheww ';
+        $tweets = $this->searchTweet($url);
+
+        if (empty($tweets) || !is_array($tweets)) {
+            break;
+        }
+
+        foreach ($tweets as $tweet) {
+            $allTweets[] = $tweet;
+            if (count($allTweets) >= $maxResults) {
+                break 2;  // Break both foreach and while loops
+            }
+        }
+
+        if (count($tweets) > 0) {
+            $maxId = end($tweets)['id'] - 1;
+        } else {
+            break;  // No more tweets to fetch
+        }
+
+        dd($allTweets);
     }
 
-
-
+    return $this->saveToDb($allTweets) ? 'let him cook 👨‍🍳' : 'pheww ';
+}
     public function saveToDb(array $tweetData): bool
     {
 
@@ -73,6 +98,7 @@ trait FetchTweetTrait
 
                 $streakTweet->threads = json_encode($this->getThreads($tweetConversationUrl));
             }
+
 
             $streakTweet->tweet_id = $tweet['id'];
 
@@ -124,7 +150,17 @@ trait FetchTweetTrait
             $status = $streakTweet->save();
         };
 
+
         return $status;
+    }
+
+
+    private function isCursored(string $cursor)
+    {
+
+        if (isset($cursor)) {
+            
+        }
     }
 
     public function processActiveStreaks()
