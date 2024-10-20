@@ -50,34 +50,37 @@ trait FetchTweetTrait
     }
 
 
-    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest', $since = '2024-10-04'): string|null
+    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest', $since = '2022-10-04'): string|null
     {
 
         $until = date('Y-m-d');
 
-        $originalTweetsUrl =
+        $url =
             self::SEARCH_TWEET_URL . $username
             . '+' . $search_term
             . '+since%3A' . $since
             . '+until%3A' . $until
             . '+-filter%3Areplies&type=' . $type;
 
-        $allTweets = [];
+        $tweetData = [];
+
         $cursor = null;
 
         do {
-            $response = $this->searchTweet($cursor ? $this->getUrlForCursoredTweets($originalTweetsUrl, $cursor) : $originalTweetsUrl);
+            // cursor is our switch 💡. it is null by default so this part will definitely not run at first--even though it is the first 
+            if ($cursor) {
+                $url =  $this->getUrlForCursoredTweets($url, $cursor);
+            }
 
-            $allTweets = array_merge($allTweets, $response['tweets']);
+            $response = $this->searchTweet($url);
+
+            $tweetData = array_merge($tweetData, $response['tweets']);
 
             $cursor = $this->isCursorable($response);
         } while ($cursor);
 
 
-        dd($allTweets);
-
-
-        return $this->saveToDb($originalTweetsResponse) ? 'let him cook 👨‍🍳' : 'pheww ';
+        return $this->saveToDb($tweetData) ? 'let him cook 👨‍🍳' : 'pheww ';
     }
 
 
@@ -87,8 +90,7 @@ trait FetchTweetTrait
     public function saveToDb(array $tweetData): bool
     {
 
-
-        foreach ($tweetData['tweets'] as $tweet) {
+        foreach ($tweetData as $tweet) {
 
             $streakTweet = new StreakTweet();
 
@@ -153,6 +155,14 @@ trait FetchTweetTrait
 
         return $status;
     }
+
+
+    private function fetchForCursoredTweets(string $originalTweetsUrl, string $cursor): string
+    {
+        $url  = $originalTweetsUrl . '&cursor=' . $cursor;
+        return $url;
+    }
+
 
 
     private function getUrlForCursoredTweets(string $originalTweetsUrl, string $cursor): string
