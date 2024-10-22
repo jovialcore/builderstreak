@@ -48,9 +48,14 @@ class FetchTweetService
 
     private function getUserDetails(): Collection
     {
-        return User::withWhereHas('streaks', function ($query) {
-            $query->where('status', Streak::ACTIVE)->whereDate('created_at', '<=', Carbon::now()->format('Y-m-d'));
+        $date =  Carbon::now()->format('Y-m-d');
+
+        return User::withWhereHas('streaks', function ($query) use ($date) {
+            $query->where('status', Streak::ACTIVE)
+                ->whereDate('created_at', '<=', $date)
+                ->whereDate('end_date', '>', $date);
         })->get();
+
     }
 
     private function usersNeedsTweets()
