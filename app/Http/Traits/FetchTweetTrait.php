@@ -4,10 +4,12 @@ namespace App\Http\Traits;
 
 use App\Models\Streak;
 use App\Models\StreakTweet;
+use App\Models\TweetFetcherLogger;
 use Carbon\Carbon;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
 trait FetchTweetTrait
@@ -50,15 +52,15 @@ trait FetchTweetTrait
     }
 
 
-    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest', $since = '2022-10-04'): string|null
+    public function searchResults(Streak $streak, string $type = 'Latest'): string|null
     {
 
         $until = date('Y-m-d');
 
         $url =
-            self::SEARCH_TWEET_URL . $username
-            . '+' . $search_term
-            . '+since%3A' . $since
+            self::SEARCH_TWEET_URL . $streak->username
+            . '+' . $streak->search_term
+            . '+since%3A' . $streak->created_at // start date
             . '+until%3A' . $until
             . '+-filter%3Areplies&type=' . $type;
 
@@ -80,14 +82,12 @@ trait FetchTweetTrait
         } while ($cursor);
 
 
-        return $this->saveToDb($tweetData) ? 'let him cook 👨‍🍳' : 'pheww ';
+        return $this->saveToDb($tweetData, $streak->search_term) ? 'let him cook 👨‍🍳' : 'pheww ';
     }
 
 
 
-
-
-    public function saveToDb(array $tweetData): bool
+    public function saveToDb(array $tweetData, string $search_term): bool
     {
 
         foreach ($tweetData as $tweet) {
@@ -148,19 +148,14 @@ trait FetchTweetTrait
 
             $streakTweet->last_time_tweet_was_fetched = Carbon::now();
 
-            $streakTweet->search_term = 'buildInPublic';
+            $streakTweet->search_term = $search_term;
 
             $status = $streakTweet->save();
         };
 
+        $this->log($streakTweet->id, Carbon::now()->format('Y-m-d H:i:s'));
+
         return $status;
-    }
-
-
-    private function fetchForCursoredTweets(string $originalTweetsUrl, string $cursor): string
-    {
-        $url  = $originalTweetsUrl . '&cursor=' . $cursor;
-        return $url;
     }
 
 
@@ -185,6 +180,15 @@ trait FetchTweetTrait
         }
 
         return false;
+    }
+
+
+    public function log(int $streak_id, string $date): void
+    {
+        $logger = new TweetFetcherLogger;
+        $logger->streak_id = $streak_id;
+        $logger->last_fetched = $date;
+        $logger->save();
     }
 
     public function processActiveStreaks()

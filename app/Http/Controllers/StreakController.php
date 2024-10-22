@@ -6,16 +6,14 @@ use App\Http\Requests\StreakFormRequest;
 use App\Models\Streak;
 use App\Services\StreakService;
 use App\Http\Traits\FetchTweetTrait;
+use App\Services\FetchTweet\FetchTweetService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class StreakController extends Controller
 {
 
-
-    use FetchTweetTrait;
-
-    public function __construct(protected StreakService $streakService) {}
+    public function __construct(protected StreakService $streakService, protected FetchTweetService $fetchTweetService) {}
 
 
     public function viewStreak($urlSlug)
@@ -62,16 +60,16 @@ class StreakController extends Controller
 
     public function generateStoryTimeline($urlSlug, $endDate, $startDate)
     {
-     
+
         $streakStory = $this->streakService->generateStoryTimeline($urlSlug,  $endDate, $startDate);
-     
+
         return view('Streak.generate', $streakStory);
     }
 
     public function fetcher()
     {
 
-        return $this->searchResults();
+        return $this->fetchTweetService->fetchTweets();
     }
 
 
