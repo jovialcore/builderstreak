@@ -37,11 +37,13 @@ class StreakService
         $data = $request->all();
 
         $data['user_id'] = Auth::id();
+     
 
         $streak = new Streak;
-
+     
         $streak->user_id = Auth::id();
         $streak->name = $request->name;
+
         $streak->social_media_platform = $request->social_media_platform;
         $streak->end_date = $request->end_date;
         $streak->description = $request->description;
