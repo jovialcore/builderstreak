@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+
+
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -9,14 +12,27 @@ class Streak extends Model
 {
 
     const ACTIVE = 1;
-    
+
     const IS_SHARABLE = 1;
 
     const IS_NOT_SHARABLE = 0;
 
     use HasFactory;
 
-    protected $fillable = ['social_media_platform', 'description', 'name', 'end_date'];
+    protected $fillable = ['social_media_platform', 'description', 'name', 'end_date', 'hashtags'];
+
+    protected $attributes  = [
+        'hashtags' => '["buildInPublic"]'
+    ];
+
+    protected function hashtags(): Attribute
+
+    {
+        return Attribute::make(
+            get: fn($value) => json_decode($value, true),
+            set: fn($value) => json_encode($value)
+        );
+    }
 
 
 
