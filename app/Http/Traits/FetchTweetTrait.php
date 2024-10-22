@@ -22,6 +22,8 @@ trait FetchTweetTrait
 
     const MAX_TWEET_PER_FETCH =  16;
 
+    const DEFAULT_HASHTAG = 'buildInPublic';
+
     private function request(): PendingRequest
     {
 
@@ -52,17 +54,12 @@ trait FetchTweetTrait
     }
 
 
-    public function searchResults(Streak $streak, string $type = 'Latest'): string|null
+
+
+    public function searchResults(Streak $streak): string|null
     {
 
-        $until = date('Y-m-d');
-
-        $url =
-            self::SEARCH_TWEET_URL . $streak->username
-            . '+' . $streak->search_term
-            . '+since%3A' . $streak->created_at // start date
-            . '+until%3A' . $until
-            . '+-filter%3Areplies&type=' . $type;
+        $url = $this->buildTweetSearchUrl($streak);
 
         $tweetData = [];
 
@@ -82,7 +79,7 @@ trait FetchTweetTrait
         } while ($cursor);
 
 
-        return $this->saveToDb($tweetData, $streak->search_term) ? 'let him cook 👨‍🍳' : 'pheww ';
+        return $this->saveToDb($tweetData, $streak->hashtags[self::DEFAULT_HASHTAG]) ? 'let him cook 👨‍🍳' : 'pheww ';
     }
 
 
@@ -190,6 +187,38 @@ trait FetchTweetTrait
         $logger->last_fetched = $date;
         $logger->save();
     }
+
+
+    private function buildTweetSearchUrl(Streak $streak,  string $type = 'Latest'): string
+    {
+
+        return self::SEARCH_TWEET_URL . $streak->username
+            . '+' . $streak->hashtags[self::DEFAULT_HASHTAG]
+            . '+since%3A' . $streak->created_at // start date
+            . '+until%3A' . $this->getLastFetchDateForStreak($streak) // end_date range for search 
+            . '+-filter%3Areplies&type=' . $type;
+    }
+
+
+    public function getLastFetchDateForStreak(Streak $streak): string
+    {
+        $logger = TweetFetcherLogger::where('streak_id', $streak->id)
+            ->latest('last_fetched')
+            ->first();
+
+        if (!$logger) {
+            return Carbon::now()->format('Y-m-d');
+        }
+
+        return Carbon::parse($logger->last_fetched)->addDay()->format('Y-m-d');
+    }
+
+     
+    public function streakHasEnded() {
+        Streak::where('end_date', '>')
+    }
+
+
 
     public function processActiveStreaks()
     {

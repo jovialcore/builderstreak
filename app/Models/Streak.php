@@ -22,7 +22,7 @@ class Streak extends Model
     protected $fillable = ['social_media_platform', 'description', 'name', 'end_date', 'hashtags'];
 
     protected $attributes  = [
-        'hashtags' => '["buildInPublic"]'
+        'hashtags' => '["buildInPublic", "bds"]'
     ];
 
     protected function hashtags(): Attribute
