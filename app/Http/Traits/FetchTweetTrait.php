@@ -22,7 +22,7 @@ trait FetchTweetTrait
 
     const MAX_TWEET_PER_FETCH =  16;
 
-    const DEFAULT_HASHTAG = 'buildInPublic';
+    const BUILD_IN_PUBLIC = 0;
 
     private function request(): PendingRequest
     {
@@ -61,6 +61,7 @@ trait FetchTweetTrait
 
         $url = $this->buildTweetSearchUrl($streak);
 
+
         $tweetData = [];
 
         $cursor = null;
@@ -79,20 +80,22 @@ trait FetchTweetTrait
         } while ($cursor);
 
 
-        return $this->saveToDb($tweetData, $streak->hashtags[self::DEFAULT_HASHTAG]) ? 'let him cook 👨‍🍳' : 'pheww ';
+
+        return $this->saveToDb($tweetData, $streak) ? 'let him cook 👨‍🍳' : 'pheww ';
     }
 
 
 
-    public function saveToDb(array $tweetData, string $search_term): bool
+    public function saveToDb(array $tweetData, Streak $streak): bool
     {
+
+        $streakTweet = new StreakTweet();
+
+        $status = 0;
 
         foreach ($tweetData as $tweet) {
 
-            $streakTweet = new StreakTweet();
-
             $tweetConversationUrl = 'https://api.socialdata.tools/twitter/thread/' . $tweet['id'];
-
 
             if ($this->getThreads($tweetConversationUrl) != []) {
 
@@ -141,16 +144,19 @@ trait FetchTweetTrait
                 $streakTweet->quoted_status = json_encode($tweet['quoted_status']);
             }
 
-            $streakTweet->streak_id = 1;
+            $streakTweet->streak_id = $streak->id;
 
             $streakTweet->last_time_tweet_was_fetched = Carbon::now();
 
-            $streakTweet->search_term = $search_term;
+            $streakTweet->search_term = $streak->hashtags[self::BUILD_IN_PUBLIC];
 
             $status = $streakTweet->save();
         };
 
-        $this->log($streakTweet->id, Carbon::now()->format('Y-m-d H:i:s'));
+
+
+        // send an email or trigger
+        $this->log($streak->id, Carbon::now()->format('Y-m-d H:i:s'));
 
         return $status;
     }
@@ -193,7 +199,7 @@ trait FetchTweetTrait
     {
 
         return self::SEARCH_TWEET_URL . $streak->username
-            . '+' . $streak->hashtags[self::DEFAULT_HASHTAG]
+            . '+' . $streak->hashtags[self::BUILD_IN_PUBLIC]
             . '+since%3A' . $streak->created_at // start date
             . '+until%3A' . $this->getLastFetchDateForStreak($streak) // end_date range for search 
             . '+-filter%3Areplies&type=' . $type;
@@ -207,17 +213,12 @@ trait FetchTweetTrait
             ->first();
 
         if (!$logger) {
+
             return Carbon::now()->format('Y-m-d');
         }
 
         return Carbon::parse($logger->last_fetched)->addDay()->format('Y-m-d');
     }
-
-     
-    public function streakHasEnded() {
-        Streak::where('end_date', '>')
-    }
-
 
 
     public function processActiveStreaks()

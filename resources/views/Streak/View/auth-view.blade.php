@@ -10,7 +10,7 @@
                     href="{{ route('streak.generate-story', $streak->url_slug) }}" style="color: white" ">Generate Streak Story 🤌
                 </a> --}}
 
-                <a class="btn btn-secondary btn-sm mt-3 disabled" id="tool-tipp"
+                <a class="btn btn-secondary btn-sm mt-3 disable" id="tool-tipp"
                             href="{{ route('streak.fetcher') }}" style="color: white" ">Generate Streak Story 🤌
                 </a>
                 <span style="vertical-align: bottom; cursor:pointer;" data-bs-toggle="tooltip" data-bs-offset="0,4"
