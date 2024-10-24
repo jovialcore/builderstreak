@@ -168,6 +168,7 @@
         <div class="col float">
 
             @auth
+            
                 @include('Streak. miscellaneous.share')
 
             @endauth
@@ -214,6 +215,7 @@
 
 
                     @foreach ($streakTweets as $tweet)
+
                         @include('Streak.tweet.main')
                     @endforeach
 

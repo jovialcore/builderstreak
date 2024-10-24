@@ -7,13 +7,16 @@
                 <div class="d-flex align-items-end row">
                     <div class="col-sm-7">
                         <div class="card-body">
-                            <h5 class="card-title text-primary">Welcome back, {{auth()->user()->name}} 👋</h5>
+                            <h5 class="card-title text-primary">Welcome back, {{ auth()->user()->name }} 👋</h5>
                             <p class="mb-4">
                                 You have completed <span class="fw-medium">72%</span> of your active streak.
                             </p>
 
-                            <a href="{{ route('streak.view', $activeStreakUrl) }}"
-                                class="btn btn-sm btn-outline-primary">View Streak</a>
+                            @if ($activeStreakUrl)
+                                <a href="{{ route('streak.view', $activeStreakUrl) }}"
+                                    class="btn btn-sm btn-outline-primary">View Streak</a>
+                            @endif
+
 
                             <a href="{{ route('streak.create') }}" class="btn btn-sm btn-primary">Create a streak 💪</a>
                         </div>
@@ -156,8 +159,7 @@
                                     <div class="dropdown-menu">
                                         <a class="dropdown-item" href="javascript:void(0);"><i
                                                 class="bx bx-edit-alt me-1"></i> Edit</a>
-                                        <a class="dropdown-item" href="javascript:void(0);"><i
-                                                class="bx bx-trash me-1"></i>
+                                        <a class="dropdown-item" href="javascript:void(0);"><i class="bx bx-trash me-1"></i>
                                             Delete</a>
                                     </div>
                                 </div>

@@ -59,7 +59,7 @@
                         <div class="app-brand justify-content-center">
                             <a href="index.html" class="app-brand-link gap-2">
                                 <span class="app-brand-logo demo">
-                                 👨‍🍳
+                                    👨‍🍳
                                 </span>
                                 <span class="app-brand-text demo text-body fw-bold">Builder streak</span>
                             </a>
@@ -72,10 +72,10 @@
 
                             @csrf
                             <div class="mb-3">
-                                <label for="name" class="form-label">Username</label>
+                                <label for="name" class="form-label">Fullname</label>
                                 <input type="name" class="form-control @error('name') is_invalid @enderror"
-                                    id="username" name="name" value="{{old('name')}}" required placeholder="Enter your username"
-                                    autofocus="name" />
+                                    id="username" name="name" value="{{ old('name') }}" required
+                                    placeholder="Enter your name" autofocus="name" />
 
                                 @error('name')
                                     <span class="invalid-feedback" role="alert">
@@ -83,13 +83,27 @@
                                     </span>
                                 @enderror
                             </div>
+
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Twitter Username</label>
+                                <input type="username" class="form-control @error('username') is_invalid @enderror"
+                                    id="username" name="username" value="{{ old('username') }}" required
+                                    placeholder="Enter your username" autofocus="username" />
+
+                                @error('username')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+
                             <div class="mb-3">
                                 <label for="email" class="form-label">Email</label>
 
                                 <input type="email" class="form-control @error('email') is_invalid @enderror"
-                                    id="email" name="email" placeholder="Enter your email"
-                                    autocomplete="email" value="{{ old('email') }}" />
-                                    
+                                    id="email" name="email" placeholder="Enter your email" autocomplete="email"
+                                    value="{{ old('email') }}" />
+
                                 @error('email')
                                     <span class="invalid-feedbck" role="alert">
                                         <strong>{{ $message }}</strong>
@@ -142,7 +156,7 @@
 
                         <p class="text-center">
                             <span>Already have an account?</span>
-                            <a href="{{route('login')}}">
+                            <a href="{{ route('login') }}">
                                 <span>Sign in instead</span>
                             </a>
                         </p>
@@ -176,4 +190,3 @@
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
-

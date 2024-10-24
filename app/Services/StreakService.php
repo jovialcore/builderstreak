@@ -37,11 +37,13 @@ class StreakService
         $data = $request->all();
 
         $data['user_id'] = Auth::id();
+     
 
         $streak = new Streak;
-
+     
         $streak->user_id = Auth::id();
         $streak->name = $request->name;
+
         $streak->social_media_platform = $request->social_media_platform;
         $streak->end_date = $request->end_date;
         $streak->description = $request->description;
@@ -52,37 +54,10 @@ class StreakService
 
 
 
-
-    public function streakStory($urlSlug)
+    public function streakStory($urlSlug): array
     {
 
-        if (Auth::check()) {
-
-            return $this->generateStory($urlSlug, Auth::id());
-
-        } else {
-
-
-            return  $this->generateStory($urlSlug);
-        }
-    }
-
-
-
-    private function generateStory($urlSlug, $authId = null): array
-    {
-
-
-        $streakQuery = new Streak();
-
-        if ($authId) {
-
-            $streakQuery = $streakQuery->where('user_id', $authId);
-        } else {
-
-            $streakQuery = $streakQuery->where('sharable', Streak::IS_SHARABLE)->whereNotNull('sharable_activity_timestamp');
-        }
-
+        $streakQuery = $this->establishQueryForStreakStory();
 
         $streak = $streakQuery->where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
             $queryBuilder->orderBy('tweet_created_at');
@@ -102,6 +77,7 @@ class StreakService
 
         return compact('streak', 'streakTweets', 'timeline');
     }
+
 
 
     private  function getTimeline(array $dates, int $maxDays = 14)
@@ -133,12 +109,17 @@ class StreakService
     }
 
 
+
+
     public function generateStoryTimeline($urlSlug, $startDate, $endDate)
     {
-        $streak = Streak::where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
+
+        $streakQuery = $this->establishQueryForStreakStory();
+
+        $streak =  $streakQuery->where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
 
             $queryBuilder->orderBy('tweet_created_at');
-        })->where('user_id', Auth::id())->firstOrFail();
+        })->firstOrFail();
 
         // Parse and format the dates
         $startDate = Carbon::parse($startDate)->startOfDay();
@@ -156,6 +137,7 @@ class StreakService
             ->whereBetween('tweet_created_at', [$startDate, $endDate])
             ->latest()
             ->paginate(4);
+
 
         return compact('streakTweets', 'streak', 'timeline');
     }

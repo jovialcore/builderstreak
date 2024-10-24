@@ -24,13 +24,13 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $activeStreakUrl = Streak::where('status', Streak::ACTIVE)->first()->url_slug;
-        $topStreaks = Streak::limit(10)->get();
+        $activeStreakUrl = Streak::where('status', Streak::ACTIVE)->first()->url_slug ?? [];
+        $topStreaks = Streak::limit(10)->get() ?? [];
 
         return view('Dashboard.home', [
 
             'activeStreakUrl' => $activeStreakUrl,
-            'topStreaks' => $topStreaks
+            'topStreaks' => $topStreaks 
 
         ]);
     }

@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -21,6 +22,9 @@ return new class extends Migration
             $table->tinyText('url_slug');
             $table->integer('status')->default(1);
             $table->integer('sharable')->default(0);
+
+            $table->json('hashtags'); // default hastag to monitor
+
             $table->datetime('sharable_activity_timestamp')->nullable();
             $table->timestamps();
 
