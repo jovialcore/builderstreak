@@ -4,17 +4,25 @@ namespace App\Http\Traits;
 
 use App\Models\Streak;
 use App\Models\StreakTweet;
+use App\Models\TweetFetcherLogger;
 use Carbon\Carbon;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
 trait FetchTweetTrait
 {
 
 
-    const SEARCH_TWEET_URL = 'https://api.socialdata.tools/twitter/search?query=from%3Ajovial_core+buildInPublic+-filter%3Areplies&type=Latest';
+    // const SEARCH_TWEET_URL = 'https://api.socialdata.tools/twitter/search?query=from%3Ajovial_core+buildInPublic+-filter%3Areplies&type=Latest';
+
+    const SEARCH_TWEET_URL = 'https://api.socialdata.tools/twitter/search?query=from%3A';
+
+    const MAX_TWEET_PER_FETCH =  16;
+
+    const BUILD_IN_PUBLIC = 0;
 
     private function request(): PendingRequest
     {
@@ -28,7 +36,6 @@ trait FetchTweetTrait
         return $this->request()->get($url)->json();
     }
 
-
     private function getThreads(string $url): null|array
     {
 
@@ -40,6 +47,7 @@ trait FetchTweetTrait
 
         if (count($threads) > 0) {
 
+
             return $threads;
         }
 
@@ -47,22 +55,60 @@ trait FetchTweetTrait
     }
 
 
-    public function searchResults(string $username = 'jovial_core', string $search_term = 'buildInPublic', string $type = 'Latest'): string|null
+
+
+    private function buildTweetSearchUrl(Streak $streak, $username,  string $type = 'Latest'): string
     {
-        $originalTweetsUrl = 'https://api.socialdata.tools/twitter/search?query=from%3A' . $username . '+' . $search_term . '+-filter%3Areplies&type=' . $type;
 
-        $originalTweetsResponse = $this->searchTweet($originalTweetsUrl);
-
-        return $this->saveToDb($originalTweetsResponse) ? 'let him cook 👨‍🍳' : 'pheww ';
+        return self::SEARCH_TWEET_URL . $username
+            . '+' . $streak->hashtags[self::BUILD_IN_PUBLIC]
+            . '+since%3A' . $streak->created_at->format('Y-m-d') // start date
+            . '+until%3A' . $this->getLastFetchDateForStreak($streak) // end_date range for search 
+            . '+-filter%3Areplies&type=' . $type;
     }
 
 
 
-    public function saveToDb(array $tweetData): bool
+    public function searchResults(Streak $streak, string $username): string|null
+    {
+
+        $url = $this->buildTweetSearchUrl($streak, $username);
+
+
+        $tweetData = [];
+
+        $cursor = null;
+
+        do {
+            // cursor is our switch 💡. it is null by default so this part will definitely not run at first--even though it is the first 
+            if ($cursor) {
+                $url =  $this->getUrlForCursoredTweets($url, $cursor);
+            }
+
+            $response = $this->searchTweet($url);
+
+            $tweetData = array_merge($tweetData, $response['tweets']);
+
+            $cursor = $this->isCursorable($response);
+        } while ($cursor);
+
+
+
+        return $this->saveToDb($tweetData, $streak) ? 'let him cook 👨‍🍳' : 'pheww ';
+    }
+
+
+
+
+
+    public function saveToDb(array $tweetData, Streak $streak)
     {
 
 
-        foreach ($tweetData['tweets'] as $tweet) {
+
+
+        foreach ($tweetData as $tweet) {
+
 
             $streakTweet = new StreakTweet();
 
@@ -73,6 +119,7 @@ trait FetchTweetTrait
 
                 $streakTweet->threads = json_encode($this->getThreads($tweetConversationUrl));
             }
+
 
             $streakTweet->tweet_id = $tweet['id'];
 
@@ -115,17 +162,70 @@ trait FetchTweetTrait
                 $streakTweet->quoted_status = json_encode($tweet['quoted_status']);
             }
 
-            $streakTweet->streak_id = 1;
+            $streakTweet->streak_id = $streak->id;
 
             $streakTweet->last_time_tweet_was_fetched = Carbon::now();
 
-            $streakTweet->search_term = 'buildInPublic';
+            $streakTweet->search_term = $streak->hashtags[self::BUILD_IN_PUBLIC];
 
-            $status = $streakTweet->save();
+            $streakTweet->save();
         };
 
-        return $status;
+
+
+        // send an email or trigger
+        $this->log($streak->id, Carbon::now()->format('Y-m-d H:i:s'));
     }
+
+
+
+    private function getUrlForCursoredTweets(string $originalTweetsUrl, string $cursor): string
+    {
+        $url  = $originalTweetsUrl . "&cursor=" . $cursor;
+
+        return $url;
+    }
+
+
+    private function isCursorable(array $tweet): string|bool
+    {
+
+        if (
+            count($tweet['tweets']) == self::MAX_TWEET_PER_FETCH
+        ) {
+
+
+            return $tweet['next_cursor'];
+        }
+
+        return false;
+    }
+
+
+    public function log(int $streak_id, string $date): void
+    {
+        $logger = new TweetFetcherLogger;
+        $logger->streak_id = $streak_id;
+        $logger->last_fetched = $date;
+        $logger->save();
+    }
+
+
+
+    public function getLastFetchDateForStreak(Streak $streak): string
+    {
+        $logger = TweetFetcherLogger::where('streak_id', $streak->id)
+            ->latest('last_fetched')
+            ->first();
+
+        if (!$logger) {
+
+            return Carbon::now()->format('Y-m-d');
+        }
+
+        return Carbon::parse($logger->last_fetched)->addDay()->format('Y-m-d');
+    }
+
 
     public function processActiveStreaks()
     {
