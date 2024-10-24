@@ -22,7 +22,7 @@ class FetchTweetService
 
             foreach ($users as $user) {
 
-                return $this->searchResults(streak: $user->streaks[0]);
+                return $this->searchResults(streak: $user->streaks[0], username: $user->username);
 
                 // somethings to consider...I need to know the tweet I stopped at last. so I don't have to fetch all tweets all over again
 
@@ -55,7 +55,6 @@ class FetchTweetService
                 ->whereDate('created_at', '<=', $date)
                 ->whereDate('end_date', '>', $date);
         })->get();
-
     }
 
     private function usersNeedsTweets()

@@ -47,6 +47,7 @@ trait FetchTweetTrait
 
         if (count($threads) > 0) {
 
+
             return $threads;
         }
 
@@ -56,10 +57,22 @@ trait FetchTweetTrait
 
 
 
-    public function searchResults(Streak $streak): string|null
+    private function buildTweetSearchUrl(Streak $streak, $username,  string $type = 'Latest'): string
     {
 
-        $url = $this->buildTweetSearchUrl($streak);
+        return self::SEARCH_TWEET_URL . $username
+            . '+' . $streak->hashtags[self::BUILD_IN_PUBLIC]
+            . '+since%3A' . $streak->created_at->format('Y-m-d') // start date
+            . '+until%3A' . $this->getLastFetchDateForStreak($streak) // end_date range for search 
+            . '+-filter%3Areplies&type=' . $type;
+    }
+
+
+
+    public function searchResults(Streak $streak, string $username): string|null
+    {
+
+        $url = $this->buildTweetSearchUrl($streak, $username);
 
 
         $tweetData = [];
@@ -86,16 +99,21 @@ trait FetchTweetTrait
 
 
 
-    public function saveToDb(array $tweetData, Streak $streak): bool
+
+
+    public function saveToDb(array $tweetData, Streak $streak)
     {
 
-        $streakTweet = new StreakTweet();
 
-        $status = 0;
+
 
         foreach ($tweetData as $tweet) {
 
+
+            $streakTweet = new StreakTweet();
+
             $tweetConversationUrl = 'https://api.socialdata.tools/twitter/thread/' . $tweet['id'];
+
 
             if ($this->getThreads($tweetConversationUrl) != []) {
 
@@ -150,15 +168,13 @@ trait FetchTweetTrait
 
             $streakTweet->search_term = $streak->hashtags[self::BUILD_IN_PUBLIC];
 
-            $status = $streakTweet->save();
+            $streakTweet->save();
         };
 
 
 
         // send an email or trigger
         $this->log($streak->id, Carbon::now()->format('Y-m-d H:i:s'));
-
-        return $status;
     }
 
 
@@ -194,16 +210,6 @@ trait FetchTweetTrait
         $logger->save();
     }
 
-
-    private function buildTweetSearchUrl(Streak $streak,  string $type = 'Latest'): string
-    {
-
-        return self::SEARCH_TWEET_URL . $streak->username
-            . '+' . $streak->hashtags[self::BUILD_IN_PUBLIC]
-            . '+since%3A' . $streak->created_at // start date
-            . '+until%3A' . $this->getLastFetchDateForStreak($streak) // end_date range for search 
-            . '+-filter%3Areplies&type=' . $type;
-    }
 
 
     public function getLastFetchDateForStreak(Streak $streak): string
