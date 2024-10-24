@@ -37,6 +37,7 @@ trait StreakGeneratorTrait
     private function prepareQuotes(LengthAwarePaginator $streakTweets): Collection
     {
 
+        
         return $streakTweets->transform(function ($tweet) {
 
             if ((gettype($tweet->quoted_status) ==   'string')  && !is_null($tweet->quoted_status)) {
@@ -51,7 +52,7 @@ trait StreakGeneratorTrait
 
                 } else {
 
-                    $tweet['quoted_user_status'] = 'not_from_user';
+                    $tweet['quoted_user_status'] = 'from_user'; // fallback 
                 }
             }
 

@@ -1,3 +1,10 @@
+@php
+
+// I shouldn't be doing this here. should be done from the model ...
+    $media = json_decode($tweet->entities, true);
+    $mediaCount = isset($media['media']) ? count($media['media']) : 0;
+@endphp
+
 <div class="card most-engaged-tweet mt-3">
     <div class="card-body pb-0">
         <div class="row">
@@ -8,13 +15,12 @@
                 <p>
                     {!! $tweet->full_text !!}
                 </p>
-                @php
-                    $mediaCount = isset($tweet->entities['media']) ? count($tweet->entities['media']) : 0;
-                @endphp
+
                 <div class="image-grid {{ ['', 'single', 'double', 'triple', 'quad'][$mediaCount] ?? 'quad' }}">
+
                     @if ($mediaCount > 0)
 
-                        @foreach (\App\Helper\prepare_tweet_media($tweet->entities) as $media)
+                        @foreach (\App\Helper\prepare_tweet_media($media) as $media)
                             @if ($media['type'] == 'video')
                                 @include('Streak.tweet.media.video')
                             @else
