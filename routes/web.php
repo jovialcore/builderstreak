@@ -50,8 +50,6 @@ Route::prefix('/streak')->name('streak.')->group(function () {
         Route::get('/fetch/all/tweet/http', [App\Http\Controllers\StreakController::class, 'fetcher'])->name('fetcher');
 
 
-
-
         Route::get('/view/{urlSlug}', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
 
 
