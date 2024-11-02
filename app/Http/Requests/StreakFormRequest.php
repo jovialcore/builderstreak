@@ -26,7 +26,7 @@ class StreakFormRequest extends FormRequest
             'name' => 'required|string|max:100',
             'social_media_platform' => 'string|required',
             'end_date' => 'date|required',
-            'description' => 'sometimes|string|max:400'
+            'description' => 'nullable|string|max:400'
             //
         ];
     }

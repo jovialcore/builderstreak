@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('social_media_platform');
             $table->date('start_date');
             $table->date('end_date');
-            $table->longText('description');
+            $table->longText('description')->nullable();
             $table->tinyText('url_slug');
             $table->integer('status')->default(1);
             $table->integer('sharable')->default(0);
