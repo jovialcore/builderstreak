@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Services\FetchTweet\FetchTweetService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -25,6 +26,6 @@ class ProcessFetchingTweets implements ShouldQueue
      */
     public function handle(): void
     {
-        //
+        (new FetchTweetService)->fetchTweets();
     }
 }

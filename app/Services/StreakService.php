@@ -45,8 +45,10 @@ class StreakService
         $streak->name = $request->name;
 
         $streak->social_media_platform = $request->social_media_platform;
+        $streak->start_date= $request->start_date;
         $streak->end_date = $request->end_date;
         $streak->description = $request->description;
+        $streak->hashtags= ltrim($request->hashtags, '#');
         $streak->url_slug = (string) Uuid::uuid4();
 
         return $streak->save();

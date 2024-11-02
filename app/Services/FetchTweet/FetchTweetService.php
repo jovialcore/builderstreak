@@ -23,28 +23,12 @@ class FetchTweetService
             foreach ($users as $user) {
 
                 return $this->searchResults(streak: $user->streaks[0], username: $user->username);
-
-                // somethings to consider...I need to know the tweet I stopped at last. so I don't have to fetch all tweets all over again
-
-                // I can have tweet fetch logger-- I will use this to go back to the track from the last time I fetched
-
             }
         } else {
 
-            dd('no streaks to be searched for');
+            return false;
         }
     }
-
-    public function prepareUsers(Collection  $users)
-    {
-        foreach ($users as $key => $user) {
-
-            dd($user);
-
-            // return $this->searchResults(username: $user->use);
-        }
-    }
-
 
     private function getUserDetails(): Collection
     {
@@ -52,7 +36,7 @@ class FetchTweetService
 
         return User::withWhereHas('streaks', function ($query) use ($date) {
             $query->where('status', Streak::ACTIVE)
-                ->whereDate('created_at', '<=', $date)
+                ->whereDate('start_date', '<=', $date)
                 ->whereDate('end_date', '>', $date);
         })->get();
     }

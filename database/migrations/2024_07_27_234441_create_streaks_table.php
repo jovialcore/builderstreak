@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->unsignedBigInteger('user_id');
             $table->string('social_media_platform');
+            $table->date('start_date');
             $table->date('end_date');
             $table->longText('description');
             $table->tinyText('url_slug');
