@@ -40,7 +40,7 @@
                             <label class="col-sm-2 col-form-label" for="basic-default-name">Streak Name</label>
                             <div class="col-sm-10">
                                 <input type="text" class="form-control" id="basic-default-name"
-                                    placeholder="Build a payment platform" name="name" value="{{ old('name') }}" />
+                                    placeholder="Build a payment platform" name="name" value="{{ old('name') }}" required/>
                                 <div class="form-text text-secondary">Your Streak name should be as short as possible. <span
                                         class="text-danger">Max no of characters is 15 </span></div>
                             </div>
@@ -73,7 +73,7 @@
                                 <div class="input-group input-group-merge">
                                     <div class="col-md-12">
                                         <input class="form-control" type="date" id="start-date" name="start_date"
-                                            value="{{ old('start_date') }}" />
+                                            value="{{ old('start_date') }}" required/>
                                     </div>
                                 </div>
                                 <div class="form-text text-secondary">Let's get you started
@@ -87,7 +87,7 @@
                                 <div class="input-group input-group-merge">
                                     <div class="col-md-12">
                                         <input class="form-control" type="date" id="end-date" name="end_date"
-                                            value="{{ old('end_date') }}" />
+                                            value="{{ old('end_date') }}" required/>
                                     </div>
                                 </div>
                                 <div class="form-text text-secondary">Select the date you plan to end the streak from today.
@@ -133,10 +133,12 @@
         </div>
     </div>
 
+    @include('Streak.tweet.modal.create')
 
 
     @push('scripts')
         <script>
+            dayjs.extend(window.dayjs_plugin_relativeTime)
             // Set minimum date to today
             const today = new Date();
             const formattedToday = today.toISOString().split('T')[0];
@@ -178,11 +180,41 @@
                 }
             });
 
-        
+
             // I want to add a modal with little discription in boostrap 5 that should pop before the form is finally submiited 
+
+            const form = document.getElementById('streakForm')
+
+            const modal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+
+            form.addEventListener('submit', function(e) {
+
+                e.preventDefault()
+
+                const startDate = dayjs(document.getElementById('start-date').value)
+                const endDate = dayjs(document.getElementById('end-date').value)
+
+                const formattedStartDate = startDate.format('MMMM D, YYYY')
+                const formattedEndDate = endDate.format('MMMM D, YYYY')
+
+
+                const durationInText = startDate.from(endDate, true)
+
+                document.getElementById('m-streak-notice-start-date').textContent = formattedStartDate
+
+                document.getElementById('m-streak-notice-end-date').textContent = formattedEndDate
+                document.getElementById('m-streak-duration').textContent = durationInText
+
+                modal.show()
+
+            })
+
+            document.getElementById('confirmSubmission').addEventListener('click', function() {
+
+                modal.hide()
+                form.submit()
+
+            })
         </script>
     @endpush
-
-
-    @include('Streak.tweet.modal.create')
 @endsection
