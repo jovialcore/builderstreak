@@ -33,7 +33,7 @@
                     <h5 class="mb-0">Create a Streak</h5>
                 </div>
                 <div class="card-body ">
-                    <form action="{{ route('streak.store') }}" method="POST" class="">
+                    <form action="{{ route('streak.store') }}" method="POST" class="" id="streakForm">
 
                         @csrf()
                         <div class="row mb-3 ">
@@ -101,18 +101,13 @@
                             <label class="col-sm-2 col-form-label" for="basic-default-company">Hashtag to use</label>
                             <div class="col-sm-10">
                                 <select class="form-select" id="exampleFormControlSelect1"
-                                    aria-label="Default select example" name="social_media_platform"
-                                    value="{{ old('social_media_platform') }}" required>
+                                    aria-label="Default select example" name="hashtags" value="{{ old('hashtags') }}"
+                                    required>
                                     <option selected>Pick one...</option>
-                                    <option value="twitter" selected>X (formerly Twitter )</option>
-                                    <option value="linkedin" disabled style="font-style:italic">Linkedin *coming soon
-                                    </option>y
-                                    <option value="facebook" disabled style="font-style:italic">Facebook *coming soon
-                                    </option>
+                                    <option value="#buildInPublic" selected>#buildInPublic</option>
                                 </select>
-                                <div class="form-text text-secondary">Select the social media app to use. <i>We feature only
-                                        <span class="text-dark">X (fromerly twitter) </span>
-                                        for now</i></div>
+                                <div class="form-text text-secondary">Select the hashtag you want to monitor. <span
+                                        class="text-warning"><i> We adding more hashtags soonest.</i></span></div>
 
                             </div>
                         </div>
@@ -138,46 +133,56 @@
         </div>
     </div>
 
-    <script>
-        // Set minimum date to today
-        const today = new Date();
-        const formattedToday = today.toISOString().split('T')[0];
-        document.getElementById('start-date').setAttribute('min', formattedToday);
 
-        // Get end date input and disable it initially
-        const endDateDiv = document.getElementById('end-date');
-        endDateDiv.disabled = true;
 
-        document.getElementById('start-date').addEventListener('change', function() {
-            const startDate = new Date(this.value);
-            const endDate = new Date(startDate);
-            endDate.setDate(startDate.getDate() + 7);
+    @push('scripts')
+        <script>
+            // Set minimum date to today
+            const today = new Date();
+            const formattedToday = today.toISOString().split('T')[0];
+            document.getElementById('start-date').setAttribute('min', formattedToday);
 
-            // Enable end date input and set its minimum and initial value
-            endDateDiv.disabled = false;
+            // Get end date input and disable it initially
+            const endDateDiv = document.getElementById('end-date');
+            endDateDiv.disabled = true;
 
-            // Format dates for the input
-            const formattedEndDate = endDate.toISOString().split('T')[0];
+            document.getElementById('start-date').addEventListener('change', function() {
+                const startDate = new Date(this.value);
+                const endDate = new Date(startDate);
+                endDate.setDate(startDate.getDate() + 7);
 
-            // Set minimum date for end date input (7 days after start date)
-            endDateDiv.setAttribute('min', formattedEndDate);
+                // Enable end date input and set its minimum and initial value
+                endDateDiv.disabled = false;
 
-            // Set the default value to 7 days after
-            endDateDiv.value = formattedEndDate;
-        });
+                // Format dates for the input
+                const formattedEndDate = endDate.toISOString().split('T')[0];
 
-        // Add validation for end date selection
-        endDateDiv.addEventListener('change', function() {
-            const startDate = new Date(document.getElementById('start-date').value);
-            const selectedEndDate = new Date(this.value);
-            const minEndDate = new Date(startDate);
-            minEndDate.setDate(startDate.getDate() + 7);
+                // Set minimum date for end date input (7 days after start date)
+                endDateDiv.setAttribute('min', formattedEndDate);
 
-            // If selected date is less than 7 days from start date, reset to minimum allowed date
-            if (selectedEndDate < minEndDate) {
-                alert('End date must be at least 7 days after the start date');
-                this.value = minEndDate.toISOString().split('T')[0];
-            }
-        });
-    </script>
+                // Set the default value to 7 days after
+                endDateDiv.value = formattedEndDate;
+            });
+
+            // Add validation for end date selection
+            endDateDiv.addEventListener('change', function() {
+                const startDate = new Date(document.getElementById('start-date').value);
+                const selectedEndDate = new Date(this.value);
+                const minEndDate = new Date(startDate);
+                minEndDate.setDate(startDate.getDate() + 7);
+
+                // If selected date is less than 7 days from start date, reset to minimum allowed date
+                if (selectedEndDate < minEndDate) {
+                    alert('End date must be at least 7 days after the start date');
+                    this.value = minEndDate.toISOString().split('T')[0];
+                }
+            });
+
+        
+            // I want to add a modal with little discription in boostrap 5 that should pop before the form is finally submiited 
+        </script>
+    @endpush
+
+
+    @include('Streak.tweet.modal.create')
 @endsection

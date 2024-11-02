@@ -61,9 +61,9 @@ trait FetchTweetTrait
     {
 
         return self::SEARCH_TWEET_URL . $username
-            . '+' . $streak->hashtags[self::BUILD_IN_PUBLIC]
-            . '+since%3A' . $streak->created_at->format('Y-m-d') // start date
-            . '+until%3A' . $this->getLastFetchDateForStreak($streak) // end_date range for search 
+            . '+' . $streak->hashtags
+            . '+since%3A' .  $this->getLastFetchDateForStreak($streak) // start date $this->getLastFetchDateForStreak($streak)
+            . '+until%3A' . $streak->end_date // end_date range for search 
             . '+-filter%3Areplies&type=' . $type;
     }
 
@@ -73,7 +73,6 @@ trait FetchTweetTrait
     {
 
         $url = $this->buildTweetSearchUrl($streak, $username);
-
 
         $tweetData = [];
 
@@ -92,8 +91,6 @@ trait FetchTweetTrait
             $cursor = $this->isCursorable($response);
         } while ($cursor);
 
-
-
         return $this->saveToDb($tweetData, $streak) ? 'let him cook 👨‍🍳' : 'pheww ';
     }
 
@@ -103,9 +100,6 @@ trait FetchTweetTrait
 
     public function saveToDb(array $tweetData, Streak $streak)
     {
-
-
-
 
         foreach ($tweetData as $tweet) {
 
@@ -220,15 +214,10 @@ trait FetchTweetTrait
 
         if (!$logger) {
 
-            return Carbon::now()->format('Y-m-d');
+            return $streak->start_date;
         }
 
         return Carbon::parse($logger->last_fetched)->addDay()->format('Y-m-d');
     }
 
-
-    public function processActiveStreaks()
-    {
-        return Streak::where('active', STREAK::ACTIVE)->get();
-    }
 }
