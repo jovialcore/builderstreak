@@ -45,6 +45,10 @@
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
 
 
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.10/dayjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.10/plugin/relativeTime.min.js"></script>
+
+    
     @stack('custom-style')
 
     @viteReactRefresh
@@ -102,10 +106,11 @@
     <!-- / Layout wrapper -->
 
 
- 
+
 
     <!-- Core JS -->
     <!-- assets/vendor/js/core.js -->
+
 
 
     <script src="{{ asset('assets/vendor/js/bootstrap.js') }}"></script>
