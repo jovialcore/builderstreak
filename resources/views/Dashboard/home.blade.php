@@ -9,11 +9,13 @@
                         <div class="card-body">
                             <h5 class="card-title text-primary">Welcome back, {{ auth()->user()->name }} 👋</h5>
                             <p class="mb-4">
-                                You have completed <span class="fw-medium">72%</span> of your active streak.
+                                You have completed <span
+                                    class="fw-medium"><b>{{ $details['percentageLeft'] . '%' }}</b></span> of your active
+                                streak.
                             </p>
 
-                            @if ($activeStreakUrl)
-                                <a href="{{ route('streak.view', $activeStreakUrl) }}"
+                            @if ($details['streakTiny'])
+                                <a href="{{ route('streak.view', $details['streakTiny']->url_slug ) }}"
                                     class="btn btn-sm btn-outline-primary">View Streak</a>
                             @else
                                 <a href="{{ route('streak.create') }}" class="btn btn-sm btn-primary">Create a streak 💪</a>
@@ -51,9 +53,10 @@
                                     </div>
                                 </div>
                             </div>
-                            <span class="fw-medium d-block mb-1">No of Streak Days</span>
-                            <h3 class="card-title mb-2">30</h3>
-                            <small class="text-danger fw-medium"><i class="bx bx-up-arrow-alt"></i> Out of 40 day
+                            <span class="fw-medium d-block mb-1">No of remaining Streak Days </span>
+                            <h3 class="card-title mb-2">{{ $details['remainingDaysLeft'] }}</h3>
+                            <small class="text-danger fw-medium"><i class="bx bx-up-arrow-alt"></i> Out of
+                                {{ $details['totalDays'] }} day
                                 remaining</small>
                         </div>
                     </div>
@@ -77,8 +80,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <span>Total Tweets For Streak</span>
-                            <h3 class="card-title text-nowrap mb-1">33</h3>
+                            <span>Total tweets recoreded so far for this active Streak:</span>
+                            <h3 class="card-title text-nowrap mb-1">{{$details['streakTiny']->streak_tweets_count}}</h3>
                             {{-- <small class="text-success fw-medium"><i class="bx bx-up-arrow-alt"></i> +28.42%</small> --}}
                         </div>
                     </div>
@@ -124,7 +127,7 @@
                 </thead>
                 <tbody class="table-border-bottom-0">
 
-                    @foreach ($topStreaks as $topStreak)
+                    @foreach ($details['topStreaks'] as $topStreak)
                         <tr>
                             <td>
                                 <i class="bx bxl-angular bx-sm text-danger me-3"></i>

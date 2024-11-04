@@ -49,8 +49,9 @@ trait StreakTrait
 
         $overview = array_reduce($streak->streakTweets->toArray(), function ($carry, $item) use ($streak) {
 
+          
             $carry['id'] = $item['id'];
-            $carry['days'] = (int) floor(Carbon::createFromFormat('Y-m-d H:i:s', $streak['created_at'])->diffInDays(Carbon::createFromFormat('Y-m-d', $streak['end_date'])));
+            $carry['days'] = (int) floor(Carbon::createFromFormat('Y-m-d', $streak['start_date'])->diffInDays(Carbon::createFromFormat('Y-m-d', $streak['end_date'])));
             $carry['reply_count'] = ($carry['reply_count'] ?? 0) + $item['reply_count'];
             $carry['retweet_count'] = ($carry['retweet_count'] ?? 0) + $item['retweet_count'];
             $carry['quote_count'] = ($carry['quote_count'] ?? 0) + $item['quote_count'];
@@ -76,4 +77,6 @@ trait StreakTrait
             return $streakQuery->where('sharable', Streak::IS_SHARABLE)->whereNotNull('sharable_activity_timestamp');
         }
     }
+
+
 }
