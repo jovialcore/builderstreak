@@ -18,15 +18,13 @@ class DashbordService
 
         $streak =  Streak::withCount('streakTweets')->where('user_id', Auth::id())->where('status', Streak::ACTIVE)->first();
 
-
         $endDate = Carbon::parse($streak->end_date);
 
         $topStreaks = Streak::limit(10)->get() ?? [];
 
         $activeStreakUrl = $streak->url_slug ?? [];
-        
-        $streakTiny = $streak;
 
+        $streakTiny = $streak;
 
         $totalDays = $this->getTotalDays($streak);
 
