@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Streak;
+use App\Services\DashbordService;
+use App\Services\StreakService;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -12,7 +14,7 @@ class HomeController extends Controller
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(protected DashbordService $dashbordService)
     {
         $this->middleware('auth');
     }
@@ -24,14 +26,15 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $activeStreakUrl = Streak::where('status', Streak::ACTIVE)->first()->url_slug ?? [];
-        $topStreaks = Streak::limit(10)->get() ?? [];
 
         return view('Dashboard.home', [
 
-            'activeStreakUrl' => $activeStreakUrl,
-            'topStreaks' => $topStreaks 
-
+            'details' => $this->dashbordService->getStreakDetails(),
         ]);
+    }
+
+    public function getPercentage()
+    {
+        $this->dashbordService->getStreakDetails();
     }
 }
