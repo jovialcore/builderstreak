@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Http\Traits\StreakTrait;
 use App\Models\Streak;
+use App\Notifications\StreakNotifications;
 use App\Services\Traits\StreakGeneratorTrait;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
@@ -37,21 +38,28 @@ class StreakService
         $data = $request->all();
 
         $data['user_id'] = Auth::id();
-     
+
 
         $streak = new Streak;
-     
+
         $streak->user_id = Auth::id();
         $streak->name = $request->name;
 
         $streak->social_media_platform = $request->social_media_platform;
-        $streak->start_date= $request->start_date;
+        $streak->start_date = $request->start_date;
         $streak->end_date = $request->end_date;
         $streak->description = $request->description;
-        $streak->hashtags= ltrim($request->hashtags, '#');
+        $streak->hashtags = ltrim($request->hashtags, '#');
         $streak->url_slug = (string) Uuid::uuid4();
 
-        return $streak->save();
+
+        if ($streak->save()) {
+            // Queue the notification
+            auth()->user()->notify(new StreakNotifications($streak));
+            return $streak;
+        }
+
+        return false;
     }
 
 

@@ -6,6 +6,7 @@ use App\Models\Streak;
 use App\Services\DashbordService;
 use App\Services\StreakService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
@@ -26,7 +27,10 @@ class HomeController extends Controller
      */
     public function index()
     {
+        
 
+        dd(Auth::id());
+        
         return view('Dashboard.home', [
 
             'details' => $this->dashbordService->getStreakDetails(),

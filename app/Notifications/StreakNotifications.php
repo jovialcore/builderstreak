@@ -13,67 +13,43 @@ class StreakNotifications extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    const STREAK_STREAK_URL = "streak/view/";
+    const STREAK_VIEW_PATH = "streak/view/";
 
-    /**
-     * Create a new notification instance.
-     */
-    public function __construct(protected Streak $streak)
-    {
-        //
-    }
+    public function __construct(protected Streak $streak) {}
 
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @return array<int, string>
-     */
     public function via(object $notifiable): array
     {
         return ['mail', 'database'];
     }
 
-    /**
-     * Get the mail representation of the notification.
-     */
     public function toMail(object $notifiable): MailMessage
     {
-
-        $startDate = $this->formatDateForHumans($this->streak->start_date);
-        $endDate = $this->formatDateForHumans($this->streak->end_date);
+        $startDate = Carbon::parse($this->streak->start_date)->format('F j, Y');
+        $endDate = Carbon::parse($this->streak->end_date)->format('F j, Y');
 
         return (new MailMessage)
-            ->subject('Whoohs! Your created a Streak 🚀')
-            ->line("You set your streak to begin at $startDate. And should end on $endDate. Awesome")
-            ->line('You could see how your streak is performing and manage them here:')
-            ->action('See Streak analysis ', url('/' . $this->getUrlForSreakStats()))
-            ->line('Thank you for using builderstreak');
+            ->subject('🎉 New Streak Created! - BuilderStreak')
+            ->view('Notifications.streak-created', [
+                'notifiable' => $notifiable,
+                'startDate' => $startDate,
+                'endDate' => $endDate,
+                'url' => $this->getStreakViewUrl(),
+            ]);
     }
-
-
-    private  function formatDateForHumans(string $date): string
+    private function getStreakViewUrl(): string
     {
-        return Carbon::parse($date)->diffForHumans();
+        return self::STREAK_VIEW_PATH . $this->streak->url_slug;
     }
 
-    private function getUrlForSreakStats()
-    {
-        return  self::STREAK_STREAK_URL . $this->streak->url_slug;
-    }
-
-    /**
-     * Get the array representation of the notification.
-     *
-     * @return array<string, mixed>
-     */
     public function toArray(object $notifiable): array
     {
-        $startDate = $this->formatDateForHumans($this->streak->start_date);
-        $endDate = $this->formatDateForHumans($this->streak->end_date);
-
         return [
-            'title' => 'New streak created',
-            'body' => "You set your streak to begin at $startDate. And should end on $endDate."
+            'title' => '🎉 New Streak Created!',
+            'body' => sprintf(
+                'New streak scheduled for %s to %s',
+                Carbon::parse($this->streak->start_date)->format('M j'),
+                Carbon::parse($this->streak->end_date)->format('M j')
+            )
         ];
     }
 }

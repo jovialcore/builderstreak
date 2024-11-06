@@ -25,7 +25,6 @@ Route::get('/', function () {
 
 Route::get('/something-went-wrong', function () {
     return view('Errors.500');
-
 })->name('500');
 
 Auth::routes();
@@ -46,7 +45,7 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
     Route::middleware('auth')->group(function () {
 
-        Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create')->middleware('OneStreakAtATime');
+        Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create');
 
         Route::post('/store', [App\Http\Controllers\StreakController::class, 'store'])->name('store');
 

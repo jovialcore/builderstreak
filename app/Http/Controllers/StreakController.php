@@ -8,6 +8,7 @@ use App\Services\StreakService;
 use App\Http\Traits\FetchTweetTrait;
 use App\Services\FetchTweet\FetchTweetService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class StreakController extends Controller
@@ -43,9 +44,15 @@ class StreakController extends Controller
             $streakService = $this->streakService->saveStreak($request);
 
             if ($streakService) {
+
+            
+
+
                 return redirect()->route('home');
             }
         } catch (\Throwable $th) {
+
+            report($th);
             throw $th;
         }
     }
