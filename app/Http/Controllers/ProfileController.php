@@ -2,14 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ProfileService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProfileController extends Controller
 {
 
+
+    public function __construct(protected ProfileService $profileService) {}
     public function index()
     {
-        return view('Profile.account');
+
+        $userDetails =  $this->profileService->getProfileDetails();
+
+        return view('Profile.account', compact('userDetails'));
     }
 
 
@@ -17,8 +24,4 @@ class ProfileController extends Controller
     {
         return view('Profile.billing');
     }
-
-
-
-
 }

@@ -68,7 +68,7 @@
     <div class="container">
         <div class="error-container">
             <h1 class="error-heading">Oops! Something Went Wrong</h1>
-            <p class="error-text">We're having trouble processing your request. Please try again later.</p>
+            <p class="error-text">We're having trouble processing your request. Your request cannot be processed at this time.</p>
             <button class="btn btn-secondary btn-md" onclick="window.history.back()">Go Back</button>
         </div>
     </div>
