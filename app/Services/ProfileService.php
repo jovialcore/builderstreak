@@ -2,19 +2,32 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
-class ProfileService {
+class ProfileService
+{
 
 
-    public function __construct()
+    public function __construct() {}
+
+
+    public function getProfileDetails()
     {
-        
+
+        return auth()->user();
     }
 
+    public function updateDetails($request): void
+    {
 
-    public function getProfileDetails(){
+       // $file = $request->validated()['pfp'];
 
-         return dd(auth()->user());
+        // $storage =  Storage::disk('local')->put(auth()->user()->bds_username, $file);
+
+        $user = auth()->user();
+
+        $user->update($request->validated());
     }
 }

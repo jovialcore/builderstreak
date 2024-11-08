@@ -29,8 +29,6 @@ class HomeController extends Controller
     {
         
 
-        dd(Auth::id());
-        
         return view('Dashboard.home', [
 
             'details' => $this->dashbordService->getStreakDetails(),

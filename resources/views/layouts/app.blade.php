@@ -51,6 +51,9 @@
     
     @stack('custom-style')
 
+
+    
+
     @viteReactRefresh
     @vite('resources/js/app.jsx')
     {{-- <script src="assets/js/config.jsx"></script> --}}
@@ -120,6 +123,7 @@
     <script src=" {{ asset('assets/vendor/js/menu.js') }}"></script>
 
     @stack('scripts')
+
 
     <!-- endbuild -->
 

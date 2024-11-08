@@ -90,13 +90,13 @@
         <li class="menu-header small text-uppercase"><span class="menu-header-text">Profile & Settings</span></li>
         <!-- Cards -->
         <li class="menu-item">
-            <a href="{{route('streak.account')}}" class="menu-link">
+            <a href="{{route('account.index')}}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-collection"></i>
                 <div data-i18n="Basic">Profile</div>
             </a>
         </li>
         <li class="menu-item">
-            <a href="{{route('streak.billing')}}" class="menu-link">
+            <a href="{{route('account.billing')}}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-collection"></i>
                 <div data-i18n="Basic">Billing</div>
             </a>

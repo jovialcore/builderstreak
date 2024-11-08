@@ -41,9 +41,12 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
         Route::get('/generate-story/timeline/{urlSlug}/{startDate}/{endDate}', [App\Http\Controllers\StreakController::class, 'generateStoryTimeline'])->name('generate-story-timeline');
     });
+});
 
 
-    Route::middleware('auth')->group(function () {
+Route::middleware('auth')->group(function () {
+
+    Route::prefix('/streak')->name('streak.')->group(function () {
 
         Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create');
 
@@ -57,10 +60,15 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
 
         Route::post('/make-sharable', [App\Http\Controllers\ShareController::class, 'toggleSharable'])->name('toggle-sharable');
+    });
 
 
+    Route::prefix('/account')->name('account.')->group(function () {
 
-        Route::get('/account', [App\Http\Controllers\ProfileController::class, 'index'])->name('account');
+
+        Route::get('/', [App\Http\Controllers\ProfileController::class, 'index'])->name('index');
+
+        Route::post('/update', [App\Http\Controllers\ProfileController::class, 'update'])->name('update');
 
         Route::get('/billing', [App\Http\Controllers\ProfileController::class, 'billing'])->name('billing');
     });

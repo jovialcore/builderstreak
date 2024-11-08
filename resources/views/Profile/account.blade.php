@@ -2,12 +2,17 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
+
+            @include('Alerts.session-alert')
+
+
             <ul class="nav nav-pills flex-column flex-md-row mb-3">
                 <li class="nav-item">
-                    <a class="nav-link active" href="javascript:void(0);"><i class="bx bx-user me-1"></i> Account</a>
+                    <a class="nav-link btn-secondary text-white" href="javascript:void(0);"><i class="bx bx-user me-1"></i>
+                        Account</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{route('streak.billing')}}"><i class="bx bx-bell me-1"></i>
+                    <a class="nav-link" href="{{ route('account.billing') }}"><i class="bx bx-bell me-1"></i>
                         Billing</a>
                 </li>
 
@@ -15,86 +20,69 @@
             <div class="card mb-4">
                 <h5 class="card-header">Profile Details</h5>
                 <!-- Account -->
-                <div class="card-body">
-                    <div class="d-flex align-items-start align-items-sm-center gap-4">
-                        <img src="{{asset('assets/img/avatars/chiii.jpg')}}" alt="user-avatar" class="d-block rounded" height="100"
-                            width="100" id="uploadedAvatar" />
-                        <div class="button-wrapper">
-                            <label for="upload" class="btn btn-primary me-2 mb-4" tabindex="0">
-                                <span class="d-none d-sm-block">Upload new photo</span>
-                                <i class="bx bx-upload d-block d-sm-none"></i>
-                                <input type="file" id="upload" class="account-file-input" hidden
-                                    accept="image/png, image/jpeg" />
-                            </label>
-                            <p class="text-muted mb-0">Allowed JPG, GIF or PNG. Max size of 800K</p>
-                        </div>
-                    </div>
-                </div>
                 <hr class="my-0" />
                 <div class="card-body">
-                    <form id="formAccountSettings" method="POST" onsubmit="return false">
-                        <div class="row">
-                            <div class="mb-3 col-md-6">
-                                <label for="firstName" class="form-label">First Name</label>
-                                <input class="form-control" type="text" id="firstName" name="firstName" value="John"
-                                    autofocus />
+
+                    <form id="formAccountSettings" method="POST" action="{{ route('account.update') }}"
+                        enctype="multipart/form-data">
+                        @csrf
+                        @method('POST')
+
+                        <div class="d-flex align-items-start align-items-sm-center gap-4">
+                            @if (!isset($userDetails['pfp']))
+                                <canvas id="user-icon" height="100" width="100" class="d-block rounded"></canvas>
+                            @else
+                                <img src="https://ui-avatars.com/api/?name={{ ltrim(auth()->user()->bds_username, '@') }}"
+                                    alt="user-avatar" class="d-block rounded" height="100" width="100"
+                                    id="uploadedAvatar" />
+                            @endif
+
+                            <div class="button-wrapper">
+                                <label for="upload" class="btn btn-secondary btn-sm me-2 mb-4" tabindex="0">
+                                    <span class="d-none d-sm-block">Upload {{ isset($userDetails['pfp']) ? 'new' : 'a' }}
+                                        photo</span>
+                                    <i class="bx bx-upload d-block d-sm-none"></i>
+                                    <input type="file" id="upload" name="pfp" class="account-file-input" hidden
+                                        accept="image/png, image/jpeg, image/webp" />
+                                </label>
+                                <p class="text-muted mb-0">Allowed JPG,WEBP, or PNG. Max size of 5MB</p>
                             </div>
+                        </div>
+
+                        <div class="row mt-3">
                             <div class="mb-3 col-md-6">
-                                <label for="lastName" class="form-label">Last Name</label>
-                                <input class="form-control" type="text" name="lastName" id="lastName" value="Doe" />
-                            </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="email" class="form-label">E-mail</label>
-                                <input class="form-control" type="text" id="email" name="email"
-                                    value="john.doe@example.com" placeholder="chidideveloper@gmail.com" disabled/>
+                                <label for="Name" class="form-label">fullname</label>
+                                <input class="form-control" type="text" id="main-name" name="name"
+                                    value="{{ $userDetails['name'] }}" autofocus />
                             </div>
 
                             <div class="mb-3 col-md-6">
-                                <label for="state" class="form-label">State</label>
-                                <input class="form-control" type="text" id="state" name="state"
-                                    placeholder="California" />
+                                <label for="email" class="form-label">E-mail</label>
+                                <input class="form-control" type="text" id="email" name="email"
+                                    value="{{ $userDetails['email'] }}" placeholder="youremail@email.com" disabled />
                             </div>
-                           
+
+
                             <div class="mb-3 col-md-6">
-                                <label class="form-label" for="country">Country</label>
-                                <select id="country" class="select2 form-select">
-                                    <option value="">Select</option>
-                                    <option value="Australia">Australia</option>
-                                    <option value="Bangladesh">Bangladesh</option>
-                                    <option value="Belarus">Belarus</option>
-                                    <option value="Brazil">Brazil</option>
-                                    <option value="Canada">Canada</option>
-                                    <option value="China">China</option>
-                                    <option value="France">France</option>
-                                    <option value="Germany">Germany</option>
-                                    <option value="India">India</option>
-                                    <option value="Indonesia">Indonesia</option>
-                                    <option value="Israel">Israel</option>
-                                    <option value="Italy">Italy</option>
-                                    <option value="Japan">Japan</option>
-                                    <option value="Korea">Korea, Republic of</option>
-                                    <option value="Mexico">Mexico</option>
-                                    <option value="Philippines">Philippines</option>
-                                    <option value="Russia">Russian Federation</option>
-                                    <option value="South Africa">South Africa</option>
-                                    <option value="Thailand">Thailand</option>
-                                    <option value="Turkey">Turkey</option>
-                                    <option value="Ukraine">Ukraine</option>
-                                    <option value="United Arab Emirates">United Arab Emirates</option>
-                                    <option value="United Kingdom">United Kingdom</option>
-                                    <option value="United States">United States</option>
-                                </select>
-                            </div>  
+                                <label for="Name" class="form-label">Builderstreak tag</label>
+                                <input class="form-control" type="text" id="main-name" name="bds_username"
+                                    value="{{ $userDetails['bds_username'] }}" autofocus />
+                            </div>
+
+                            <div class="mb-3 col-md-6">
+                                <label for="email" class="form-label">X (formerly Twitter ) Username</label>
+                                <input class="form-control" type="text" id="username" name="username"
+                                    value="{{ $userDetails['username'] }}" placeholder="x" disabled />
+                            </div>
                         </div>
                         <div class="mt-2">
-                            <button type="submit" class="btn btn-primary me-2">Save changes</button>
-                            <button type="reset" class="btn btn-outline-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-secondary btn-sm me-2">Save Changes</button>
                         </div>
                     </form>
                 </div>
                 <!-- /Account -->
             </div>
-            <div class="card">
+            {{-- <div class="card">
                 <h5 class="card-header">Delete Account</h5>
                 <div class="card-body">
                     <div class="mb-3 col-12 mb-0">
@@ -110,10 +98,10 @@
                             <label class="form-check-label" for="accountActivation">I confirm my account
                                 deactivation</label>
                         </div>
-                        <button type="submit" class="btn btn-danger deactivate-account">Deactivate Account</button>
+                        <button type="submit" class="btn btn-danger btn-sm deactivate-accoun">Deactivate Account</button>
                     </form>
                 </div>
-            </div>
+            </div> --}}
         </div>
     </div>
 @endsection
