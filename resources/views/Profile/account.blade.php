@@ -12,8 +12,8 @@
                         Account</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('account.billing') }}"><i class="bx bx-bell me-1"></i>
-                        Billing</a>
+                    <a class="nav-link" href="{{ route('account.billing') }}"><i class="bx  bx-wallet me-1"></i>
+                        Subscriptions</a>
                 </li>
 
             </ul>
@@ -32,7 +32,7 @@
                             @if (!isset($userDetails['pfp']))
                                 <canvas id="user-icon" height="100" width="100" class="d-block rounded"></canvas>
                             @else
-                                <img src="https://ui-avatars.com/api/?name={{ ltrim(auth()->user()->bds_username, '@') }}"
+                                <img src="https://ui-avatars.com/api/?name={{ auth()->user()->bds_username }}"
                                     alt="user-avatar" class="d-block rounded" height="100" width="100"
                                     id="uploadedAvatar" />
                             @endif
@@ -66,7 +66,7 @@
                             <div class="mb-3 col-md-6">
                                 <label for="Name" class="form-label">Builderstreak tag</label>
                                 <input class="form-control" type="text" id="main-name" name="bds_username"
-                                    value="{{ $userDetails['bds_username'] }}" autofocus />
+                                    value="{{ '@' . $userDetails['bds_username'] }}" autofocus />
                             </div>
 
                             <div class="mb-3 col-md-6">
@@ -82,26 +82,26 @@
                 </div>
                 <!-- /Account -->
             </div>
-            {{-- <div class="card">
-                <h5 class="card-header">Delete Account</h5>
-                <div class="card-body">
-                    <div class="mb-3 col-12 mb-0">
-                        <div class="alert alert-warning">
-                            <h6 class="alert-heading mb-1">Are you sure you want to delete your account?</h6>
-                            <p class="mb-0">Once you delete your account, there is no going back. Please be certain.</p>
+                {{-- <div class="card">
+                    <h5 class="card-header">Delete Account</h5>
+                    <div class="card-body">
+                        <div class="mb-3 col-12 mb-0">
+                            <div class="alert alert-warning">
+                                <h6 class="alert-heading mb-1">Are you sure you want to delete your account?</h6>
+                                <p class="mb-0">Once you delete your account, there is no going back. Please be certain.</p>
+                            </div>
                         </div>
+                        <form id="formAccountDeactivation" onsubmit="return false">
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" name="accountActivation"
+                                    id="accountActivation" />
+                                <label class="form-check-label" for="accountActivation">I confirm my account
+                                    deactivation</label>
+                            </div>
+                            <button type="submit" class="btn btn-danger btn-sm deactivate-accoun">Deactivate Account</button>
+                        </form>
                     </div>
-                    <form id="formAccountDeactivation" onsubmit="return false">
-                        <div class="form-check mb-3">
-                            <input class="form-check-input" type="checkbox" name="accountActivation"
-                                id="accountActivation" />
-                            <label class="form-check-label" for="accountActivation">I confirm my account
-                                deactivation</label>
-                        </div>
-                        <button type="submit" class="btn btn-danger btn-sm deactivate-accoun">Deactivate Account</button>
-                    </form>
-                </div>
-            </div> --}}
+                </div> --}}
         </div>
     </div>
 @endsection
