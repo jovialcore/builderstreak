@@ -15,6 +15,20 @@ class ProfileFormRequest extends FormRequest
         return true;
     }
 
+
+    /**
+     * Prepare the data for validation.
+     */
+    protected function prepareForValidation()
+    {
+        // Remove any leading '@' symbol from the bds_username
+        if ($this->has('bds_username')) {
+            $this->merge([
+                'bds_username' => ltrim($this->input('bds_username'), '@'),
+            ]);
+        }
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -32,6 +46,7 @@ class ProfileFormRequest extends FormRequest
                 'string',
                 'max:50',
                 'min:3',
+
                 'regex:/^@?[a-zA-Z0-9_]+$/',
                 Rule::unique('users', 'bds_username')->ignore(auth()->id()),
                 Rule::notIn([
@@ -39,10 +54,7 @@ class ProfileFormRequest extends FormRequest
                     'jovial',
                     'builderstreak',
                     'bds',
-                    '@jovialcore',
-                    '@jovial',
-                    '@builderstreak',
-                    '@bds'
+               
                 ]),
             ],
 
