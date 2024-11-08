@@ -24,6 +24,9 @@ class User extends Authenticatable
         'email',
         'username',
         'password',
+        'bds_username',
+        'pfp',
+        'bio'
     ];
 
     /**

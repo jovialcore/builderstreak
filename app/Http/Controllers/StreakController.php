@@ -45,9 +45,6 @@ class StreakController extends Controller
 
             if ($streakService) {
 
-            
-
-
                 return redirect()->route('home');
             }
         } catch (\Throwable $th) {
