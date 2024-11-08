@@ -75,7 +75,7 @@
 
 <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg fixed-top">
+    <nav class="navbar navbar-expand-lg fixed-top" style="background: #f7f7f7">
         <div class="container">
             <a class="navbar-brand fw-bold" href="#">BuilderStreak</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -102,9 +102,9 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
-                    <h1 class="display-4 fw-bold mb-4">Document Your Building Journey</h1>
-                    <p class="lead mb-4">Transform your #BuildInPublic journey into a meaningful story. Track, share,
-                        and reflect on your progress while building in public.</p>
+                    <h1 class="display-4 fw-bold mb-4 text-dark">Document Your Building Journey</h1>
+                    <p class="lead mb-4 text-dark">Track, share, and celebrate your creative progress. Whether you're coding for
+                        100 days or building in public, leave a trail that inspires.</p>
                     <div class="d-flex gap-3">
                         <a href="#signup" class="btn btn-primary">Start Your Journey</a>
                         <a href="#demo" class="btn btn-outline-secondary">See Demo</a>
