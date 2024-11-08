@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use Laravel\Socialite\Facades\Socialite;
 use App\Http\Controllers\UserController;
 
 use App\Http\Controllers\ImageController;
@@ -18,7 +18,7 @@ use App\Http\Controllers\ImageController;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('index');
 });
 
 
@@ -28,6 +28,17 @@ Route::get('/something-went-wrong', function () {
 })->name('500');
 
 Auth::routes();
+
+
+
+Route::prefix('/auth')->name('auth.')->group(function () {
+
+
+    Route::get('/redirect', [App\Http\Controllers\XAuthenticationController::class, 'redirect'])->name('redirect');
+
+
+    Route::get('/callback', [App\Http\Controllers\XAuthenticationController::class, 'callback'])->name('callback');
+});
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
