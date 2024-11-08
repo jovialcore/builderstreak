@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\Streak;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -15,7 +16,7 @@ class StreakNotifications extends Notification implements ShouldQueue
 
     const STREAK_VIEW_PATH = "streak/view/";
 
-    public function __construct(protected Streak $streak) {}
+    public function __construct(protected Streak $streak, protected User $user) {}
 
     public function via(object $notifiable): array
     {
@@ -27,14 +28,16 @@ class StreakNotifications extends Notification implements ShouldQueue
         $startDate = Carbon::parse($this->streak->start_date)->format('F j, Y');
         $endDate = Carbon::parse($this->streak->end_date)->format('F j, Y');
 
+
         return (new MailMessage)
-            ->subject('🎉 New Streak Created! - BuilderStreak')
-            ->view('Notifications.streak-created', [
-                'notifiable' => $notifiable,
-                'startDate' => $startDate,
-                'endDate' => $endDate,
-                'url' => $this->getStreakViewUrl(),
-            ]);
+            ->greeting('Hi, ' . $this->user->name)
+            ->subject('Whoohs! Your created a Streak 🚀')
+            ->line('Your new streak has been successfully created.')
+            ->line("Start Date $startDate")
+            ->line("End Date $endDate")
+            ->line('You can see how your streak is performing and manage them here:')
+            ->action('See Streak analysis ', url('/' . $this->getStreakViewUrl()))
+            ->line('Thank you for using builderstreak');
     }
     private function getStreakViewUrl(): string
     {

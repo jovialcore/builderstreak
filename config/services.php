@@ -33,6 +33,12 @@ return [
 
     'social_data' => [
         'key' => env('SOCIAL_DATA_API_KEY')
-    ]
+    ],
+
+    'x' => [
+        'client_id' => env('X_CLIENT_ID'),
+        'client_secret' => env('X_CLIENT_SECRET'),
+        'redirect' => env(' X_CALLBACK_URL'),
+    ],
 
 ];

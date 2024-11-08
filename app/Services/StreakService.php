@@ -55,7 +55,7 @@ class StreakService
 
         if ($streak->save()) {
             // Queue the notification
-            auth()->user()->notify(new StreakNotifications($streak));
+            auth()->user()->notify(new StreakNotifications($streak, auth()->user()));
             return $streak;
         }
 
