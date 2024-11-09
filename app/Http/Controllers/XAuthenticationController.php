@@ -17,9 +17,20 @@ class XAuthenticationController extends Controller
     }
 
 
-    public function callback(): ContractsUser
+    public function callback()
     {
 
-        return Socialite::driver('x')->user();
+        Socialite::driver('x')->user();
+
+        return view('Profile.account');
+    }
+
+
+
+    public function xAuthorize()
+    {
+
+
+        return view('auth.x-authorize');
     }
 }

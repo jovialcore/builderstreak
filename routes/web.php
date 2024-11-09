@@ -38,6 +38,9 @@ Route::prefix('/auth')->name('auth.')->group(function () {
 
 
     Route::get('/callback', [App\Http\Controllers\XAuthenticationController::class, 'callback'])->name('callback');
+
+    Route::get('/authorize', [App\Http\Controllers\XAuthenticationController::class, 'xAuthorize'])->name('xAuthorize');
+
 });
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
@@ -74,13 +77,15 @@ Route::middleware('auth')->group(function () {
     });
 
 
-    Route::prefix('/account')->name('account.')->group(function () {
+});
 
 
-        Route::get('/', [App\Http\Controllers\ProfileController::class, 'index'])->name('index');
+Route::prefix('/account')->name('account.')->group(function () {
 
-        Route::post('/update', [App\Http\Controllers\ProfileController::class, 'update'])->name('update');
 
-        Route::get('/billing', [App\Http\Controllers\ProfileController::class, 'billing'])->name('billing');
-    });
+    Route::get('/', [App\Http\Controllers\ProfileController::class, 'index'])->name('index');
+
+    Route::post('/update', [App\Http\Controllers\ProfileController::class, 'update'])->name('update');
+
+    Route::get('/billing', [App\Http\Controllers\ProfileController::class, 'billing'])->name('billing');
 });
