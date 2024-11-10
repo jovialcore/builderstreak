@@ -27,12 +27,18 @@ class HomeController extends Controller
      */
     public function index()
     {
-        
 
-        return view('Dashboard.home', [
+        $details = $this->dashbordService->getStreakDetails();
 
-            'details' => $this->dashbordService->getStreakDetails(),
-        ]);
+        if ($details)
+            return view('Dashboard.home', [
+
+                'details' => $this->dashbordService->getStreakDetails(),
+            ]);
+
+            
+
+        return  view('Dashboard.home')->with('msg', 'Dashboard Stats are not availble until you create a streak. Create a streak to begin');
     }
 
     public function getPercentage()
