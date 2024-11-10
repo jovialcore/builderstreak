@@ -29,8 +29,9 @@
                         @method('POST')
 
                         <div class="d-flex align-items-start align-items-sm-center gap-4">
-                            @if (!isset($userDetails['pfp']))
-                                <canvas id="user-icon" height="100" width="100" class="d-block rounded"></canvas>
+                            @if (isset($userDetails['pfp']))
+                                <img src="{{ $userDetails['pfp'] }}" alt="user-avatar" class="d-block rounded"
+                                    height="100" width="100" id="uploadedAvatar" />
                             @else
                                 <img src="https://ui-avatars.com/api/?name={{ auth()->user()->bds_username }}"
                                     alt="user-avatar" class="d-block rounded" height="100" width="100"
@@ -82,7 +83,7 @@
                 </div>
                 <!-- /Account -->
             </div>
-                {{-- <div class="card">
+            {{-- <div class="card">
                     <h5 class="card-header">Delete Account</h5>
                     <div class="card-body">
                         <div class="mb-3 col-12 mb-0">
