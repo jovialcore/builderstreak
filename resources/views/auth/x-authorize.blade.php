@@ -65,9 +65,9 @@
                             </a>
                         </div>
                         <!-- /Logo -->
-                        <h4 class="mb-2">Join or log in to with X (twitter) </h4>
-                        <p class="mb-4"> Use your X account to get started with Builder Streak and begin tracking your
-                            journey</p>
+                        <h4 class="mb-2 text-center">Login  with  Google account </h4>
+                        {{-- <p class="mb-4"> Use your X account to get started with Builder Streak and begin tracking your
+                            journey</p> --}}
 
 
                         <div class="mb-3">
