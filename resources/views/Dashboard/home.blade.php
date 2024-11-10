@@ -9,13 +9,21 @@
                         <div class="card-body">
                             <h5 class="card-title text-primary">Welcome back, {{ auth()->user()->name }} 👋</h5>
                             <p class="mb-4">
-                                You have completed <span
-                                    class="fw-medium"><b>{{ $details['percentageLeft'] . '%' }}</b></span> of your active
-                                streak.
+                                @if (isset($details['percentageLeft']))
+                                    You have completed <span
+                                        class="fw-medium"><b>{{ $details['percentageLeft'] ?? 0 . '%' }}</b></span> of your
+                                    active
+                                    streak.
+                                @else
+                                    You have no active streak.
+                                @endif
+
+
+
                             </p>
 
-                            @if ($details['streakTiny'])
-                                <a href="{{ route('streak.view', $details['streakTiny']->url_slug ) }}"
+                            @if (isset($details['streakTiny']))
+                                <a href="{{ route('streak.view', $details['streakTiny']->url_slug) }}"
                                     class="btn btn-sm btn-outline-primary">View Streak</a>
                             @else
                                 <a href="{{ route('streak.create') }}" class="btn btn-sm btn-primary">Create a streak 💪</a>
@@ -54,9 +62,9 @@
                                 </div>
                             </div>
                             <span class="fw-medium d-block mb-1">No of remaining Streak Days </span>
-                            <h3 class="card-title mb-2">{{ $details['remainingDaysLeft'] }}</h3>
+                            <h3 class="card-title mb-2">{{ $details['remainingDaysLeft'] ?? 0 }}</h3>
                             <small class="text-danger fw-medium"><i class="bx bx-up-arrow-alt"></i> Out of
-                                {{ $details['totalDays'] }} day
+                                {{ $details['totalDays'] ?? 0 }} day
                                 remaining</small>
                         </div>
                     </div>
@@ -81,7 +89,8 @@
                                 </div>
                             </div>
                             <span>Total tweets recoreded so far for this active Streak:</span>
-                            <h3 class="card-title text-nowrap mb-1">{{$details['streakTiny']->streak_tweets_count}}</h3>
+                            <h3 class="card-title text-nowrap mb-1">{{ $details['streakTiny']->streak_tweets_count ?? 0 }}
+                            </h3>
                             {{-- <small class="text-success fw-medium"><i class="bx bx-up-arrow-alt"></i> +28.42%</small> --}}
                         </div>
                     </div>
@@ -125,19 +134,20 @@
                         <th>Actions</th>
                     </tr>
                 </thead>
-                <tbody class="table-border-bottom-0">
+                @if (isset($details['topStreaks']))
+                    <tbody class="table-border-bottom-0">
 
-                    @foreach ($details['topStreaks'] as $topStreak)
-                        <tr>
-                            <td>
-                                <i class="bx bxl-angular bx-sm text-danger me-3"></i>
-                                <span class="fw-medium">{{ $topStreak->name }}</span>
-                            </td>
-                            <td> -- </td>
-                            <td>
+                        @foreach ($details['topStreaks'] as $topStreak)
+                            <tr>
+                                <td>
+                                    <i class="bx bxl-angular bx-sm text-danger me-3"></i>
+                                    <span class="fw-medium">{{ $topStreak->name }}</span>
+                                </td>
+                                <td> -- </td>
+                                <td>
 
-                                ---
-                                {{-- <ul class="list-unstyled users-list m-0 avatar-group d-flex align-items-center">
+                                    ---
+                                    {{-- <ul class="list-unstyled users-list m-0 avatar-group d-flex align-items-center">
                                     <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top"
                                         class="avatar avatar-xs pull-up" title="Lilian Fuller">
                                         <img src="../assets/img/avatars/5.png" alt="Avatar" class="rounded-circle" />
@@ -151,25 +161,27 @@
                                         <img src="../assets/img/avatars/7.png" alt="Avatar" class="rounded-circle" />
                                     </li>
                                 </ul> --}}
-                            </td>
-                            <td>
-                                <div class="dropdown">
-                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow"
-                                        data-bs-toggle="dropdown">
-                                        <i class="bx bx-dots-vertical-rounded"></i>
-                                    </button>
-                                    <div class="dropdown-menu">
-                                        <a class="dropdown-item" href="javascript:void(0);"><i
-                                                class="bx bx-edit-alt me-1"></i> Edit</a>
-                                        <a class="dropdown-item" href="javascript:void(0);"><i class="bx bx-trash me-1"></i>
-                                            Delete</a>
+                                </td>
+                                <td>
+                                    <div class="dropdown">
+                                        <button type="button" class="btn p-0 dropdown-toggle hide-arrow"
+                                            data-bs-toggle="dropdown">
+                                            <i class="bx bx-dots-vertical-rounded"></i>
+                                        </button>
+                                        <div class="dropdown-menu">
+                                            <a class="dropdown-item" href="javascript:void(0);"><i
+                                                    class="bx bx-edit-alt me-1"></i> Edit</a>
+                                            <a class="dropdown-item" href="javascript:void(0);"><i
+                                                    class="bx bx-trash me-1"></i>
+                                                Delete</a>
+                                        </div>
                                     </div>
-                                </div>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
             </table>
+            @endif
         </div>
     </div>
     <!--/ Hoverable Table rows -->

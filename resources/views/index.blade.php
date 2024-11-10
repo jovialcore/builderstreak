@@ -98,15 +98,16 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero-section">
+    <section class="hero-section" style="background:#eceeed">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <h1 class="display-4 fw-bold mb-4 text-dark">Document Your Building Journey</h1>
-                    <p class="lead mb-4 text-dark">Track, share, and celebrate your creative progress. Whether you're coding for
+                    <p class="lead mb-4 text-dark">Track, share, and celebrate your creative progress. Whether you're
+                        coding for
                         100 days or building in public, leave a trail that inspires.</p>
                     <div class="d-flex gap-3">
-                        <a href="#signup" class="btn btn-primary">Start Your Journey</a>
+                        <a href="{{ route('auth.xAuthorize') }}" class="btn btn-primary">Start Your Journey</a>
                         <a href="#demo" class="btn btn-outline-secondary">See Demo</a>
                     </div>
                 </div>
