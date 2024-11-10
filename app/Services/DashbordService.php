@@ -13,14 +13,21 @@ class DashbordService
     public function  __construct() {}
 
 
-    public function getStreakDetails()
+    public function getStreakDetails(): array|bool
     {
 
-        $streak =  Streak::withCount('streakTweets')->where('user_id', Auth::id())->where('status', Streak::ACTIVE)->first();
+
+        $streakQuery = new Streak();
+
+        $streak = $streakQuery->with('streakTweets')->withCount('streakTweets')->where('user_id', Auth::id())->where('status', Streak::ACTIVE)->first();
+
+        if (!$streak) {
+            return false;
+        }
 
         $endDate = Carbon::parse($streak->end_date);
 
-        $topStreaks = Streak::limit(10)->get() ?? [];
+        $topStreaks = $streakQuery->where('user_id', Auth::id())->get() ?? []; // this is bad. fix
 
         $activeStreakUrl = $streak->url_slug ?? [];
 
@@ -30,9 +37,11 @@ class DashbordService
 
         $remainingDaysLeft = (int) floor($this->getRmainingDaysLeft($endDate));
 
-        $percentage = ($remainingDaysLeft / $totalDays) * 100;
+        $percentage = ($totalDays / $remainingDaysLeft) * 100;
 
         $percentageLeft = (int) floor($percentage);
+
+  
 
 
         return compact('percentageLeft', 'remainingDaysLeft', 'totalDays', 'streakTiny', 'topStreaks');
@@ -53,7 +62,7 @@ class DashbordService
     {
         $todayDate = Carbon::now();
         $endDate = Carbon::parse($endDate);
-        $remainingDays =   $endDate->diffInDays($todayDate);
+        $remainingDays =     $todayDate->diffInDays($endDate);
         return $remainingDays;
     }
 }

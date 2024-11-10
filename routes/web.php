@@ -40,7 +40,6 @@ Route::prefix('/auth')->name('auth.')->group(function () {
     Route::get('/callback', [App\Http\Controllers\XAuthenticationController::class, 'callback'])->name('callback');
 
     Route::get('/authorize', [App\Http\Controllers\XAuthenticationController::class, 'xAuthorize'])->name('xAuthorize');
-
 });
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
@@ -75,8 +74,6 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/make-sharable', [App\Http\Controllers\ShareController::class, 'toggleSharable'])->name('toggle-sharable');
     });
-
-
 });
 
 

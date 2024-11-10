@@ -35,10 +35,18 @@ return [
         'key' => env('SOCIAL_DATA_API_KEY')
     ],
 
-    'x' => [
+
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
+
+    'x-oauth-2' => [
         'client_id' => env('X_CLIENT_ID'),
         'client_secret' => env('X_CLIENT_SECRET'),
-        'redirect' => env(' X_CALLBACK_URL'),
+        'redirect' => 'https://a75b-102-88-36-29.ngrok-free.app/auth/callback',
     ],
 
 ];
