@@ -63,7 +63,6 @@
                                     value="{{ $userDetails['email'] }}" placeholder="youremail@email.com" disabled />
                             </div>
 
-
                             <div class="mb-3 col-md-6">
                                 <label for="Name" class="form-label">Builderstreak tag</label>
                                 <input class="form-control" type="text" id="main-name" name="bds_username"
