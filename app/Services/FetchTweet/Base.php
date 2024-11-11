@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\FetchTweet\FetchTweetService;
+namespace App\Services\FetchTweet;
 
 use App\Models\Streak;
 use Carbon\Carbon;
