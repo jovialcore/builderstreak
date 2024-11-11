@@ -46,7 +46,7 @@ return [
     'x-oauth-2' => [
         'client_id' => env('X_CLIENT_ID'),
         'client_secret' => env('X_CLIENT_SECRET'),
-        'redirect' => 'https://a75b-102-88-36-29.ngrok-free.app/auth/callback',
+        'redirect' => 'https://builderstreak.com/auth/callback',
     ],
 
 ];
