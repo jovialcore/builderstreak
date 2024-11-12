@@ -140,7 +140,7 @@
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <img src="{{ asset('images/Landing/banner-figma-image.svg') }}" alt="Builder Journey Dashboard"
+                    <img src="{{ asset('images/Landing/pop.png') }}" alt="Builder Journey Dashboard"
                         class="img-fluid rounded-4 ">
                 </div>
             </div>
