@@ -27,8 +27,37 @@
         }
 
         .hero-section {
-            background: linear-gradient(to bottom, #f8fafc, #ffffff);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(72, 187, 120, 0.2)),
+                linear-gradient(to bottom, rgba(248, 250, 252, 0.8), rgba(255, 255, 255, 0.8));
+            position: relative;
             padding: 120px 0;
+            overflow: hidden;
+        }
+
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("path/to/your/background-icons.svg");
+            background-repeat: no-repeat;
+            background-size: auto 100%;
+            background-position: left center;
+            z-index: -1;
+        }
+
+        @media (max-width: 767px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+
+            .hero-section::before {
+                background-size: 150% auto;
+                background-position: center bottom;
+            }
         }
 
         .feature-card {
@@ -90,7 +119,7 @@
                         <a class="nav-link" href="#pricing">Pricing</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-primary ms-2" href="#signup">Get Started</a>
+                        <a class="btn btn-primary ms-2" href="#signup">Start a free trial</a
                     </li>
                 </ul>
             </div>
@@ -98,7 +127,7 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero-section" style="background:#eceeed">
+    <section class="hero-section"  style="background: #ffffff">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
@@ -107,13 +136,12 @@
                         coding for
                         100 days or building in public, leave a trail that inspires.</p>
                     <div class="d-flex gap-3">
-                        <a href="{{ route('auth.xAuthorize') }}" class="btn btn-primary">Start Your Journey</a>
-                        <a href="#demo" class="btn btn-outline-secondary">See Demo</a>
+                        <a href="{{ route('auth.xAuthorize') }}" class="btn btn-primary">Building ? Start documenting ✍️</a>
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <img src="{{ asset('images/Landing/demo_higlight.png') }}" alt="Builder Journey Dashboard"
-                        class="img-fluid rounded-4 shadow">
+                    <img src="{{ asset('images/Landing/banner-figma-image.svg') }}" alt="Builder Journey Dashboard"
+                        class="img-fluid rounded-4 ">
                 </div>
             </div>
         </div>
