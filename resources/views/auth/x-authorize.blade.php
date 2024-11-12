@@ -65,7 +65,7 @@
                             </a>
                         </div>
                         <!-- /Logo -->
-                        <h4 class="mb-2 text-center">Login  with  Google account </h4>
+                        <h4 class="mb-2 text-center">Continue  with  Google  </h4>
                         {{-- <p class="mb-4"> Use your X account to get started with Builder Streak and begin tracking your
                             journey</p> --}}
 
