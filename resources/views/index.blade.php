@@ -27,8 +27,7 @@
         }
 
         .hero-section {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(72, 187, 120, 0.2)),
-                linear-gradient(to bottom, rgba(248, 250, 252, 0.8), rgba(255, 255, 255, 0.8));
+
             position: relative;
             padding: 120px 0;
             overflow: hidden;
@@ -52,11 +51,22 @@
         @media (max-width: 767px) {
             .hero-section {
                 padding: 80px 0;
+                position: relative;
+                padding: 120px 0px 85px 0px;
+                overflow: hidden;
+
             }
+
 
             .hero-section::before {
                 background-size: 150% auto;
                 background-position: center bottom;
+            }
+        }
+
+        @media(max-width:426px) {
+            .lead {
+                text-align: center;
             }
         }
 
@@ -119,27 +129,29 @@
                         <a class="nav-link" href="#pricing">Pricing</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-primary ms-2" href="#signup">Start a free trial</a
-                    </li>
+                        <a class="btn btn-primary ms-2" href="#signup">Start a free trial</a </li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero-section"  style="background: #ffffff">
+    <section class="hero-section" style="">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
-                    <h1 class="display-4 fw-bold mb-4 text-dark">Document Your Building Journey</h1>
+                    <h1 class="display-1  display-sm-3 fw-bold mb-4 text-dark text-center text-sm-start">Document Your
+                        Building Journey</h1>
                     <p class="lead mb-4 text-dark">Track, share, and celebrate your creative progress. Whether you're
                         coding for
                         100 days or building in public, leave a trail that inspires.</p>
-                    <div class="d-flex gap-3">
-                        <a href="{{ route('auth.xAuthorize') }}" class="btn btn-primary">Building ? Start documenting ✍️</a>
+                    <div class="d-flex gap-3 ">
+                        <a href="{{ route('auth.xAuthorize') }}" class="btn btn-primary mx-auto">Building ? Start
+                            documenting
+                            ✍️</a>
                     </div>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-lg-6 d-none d-md-flex">
                     <img src="{{ asset('images/Landing/pop.png') }}" alt="Builder Journey Dashboard"
                         class="img-fluid rounded-4 ">
                 </div>
@@ -151,7 +163,7 @@
     <section id="features" class="py-5" style="background: #f7f7f7">
         <div class="container">
             <div class="text-center mb-5">
-                <h2 class="fw-bold">Everything You Need to Build in Public</h2>
+                <h2 class="fw-bold display-4 display-sm-2">Everything You Need to Build in Public</h2>
                 <p class="text-muted">Track your progress, engage with your audience, and grow your presence</p>
             </div>
             <div class="row g-4">
