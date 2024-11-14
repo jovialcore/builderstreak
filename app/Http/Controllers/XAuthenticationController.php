@@ -83,7 +83,7 @@ class XAuthenticationController extends Controller
         }
 
 
-        return redirect()->intended('account');
+        return redirect()->intended('home');
     }
 
 
