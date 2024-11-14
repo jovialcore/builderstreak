@@ -35,14 +35,13 @@ class WelcomeNewUserNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Welcome to Builder-Streak!')
-            ->line('Welcome to Builder-Streak!')
-            ->line("We’re thrilled to have you on board as you document your building journey.")
-            ->line("Your username, {$notifiable->username}, has been created.")
+            ->greeting('Hi 👋 , ' . $notifiable->name)
+            ->subject('Welcome to Builder-Streak! 🐾')
+            ->line('Welcome to Builder-Streak! 🐾 and we are excited to see what you create or share.')
             ->line('Now you can start tracking, sharing, and celebrating your creative progress.')
-            ->action('Start Your Streak', url('/your-streak-page'))
-            ->line("If you'd like, you can also change your username [here](your-link-to-change-username).")
-            ->line("Thank you for joining Builder-Streak, and we look forward to seeing the trail you’ll leave!");
+            ->action('Start building', url('/streak/create'))
+            ->line("Your builderStreak (bds) username, {$notifiable->bds_username}, has been created and can be changed from your profile as you wish.")
+            ->line("Thank you for joining Builder-Streak!");
     }
 
 
