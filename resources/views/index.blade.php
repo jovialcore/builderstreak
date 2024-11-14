@@ -62,15 +62,14 @@
             }
 
 
-            .hero-section::before {
-                background-size: 150% auto;
-                background-position: center bottom;
-            }
+          
         }
 
         @media(max-width:426px) {
             .lead {
                 text-align: center;
+            
+               
             }
 
             .hero-section {
@@ -175,7 +174,7 @@
                 <div class="col-lg-6">
                     <h1 class="display-4  display-sm-7 fw-bold mb-4 text-dark text-center text-sm-start">Document Your
                         Building Journey</h1>
-                    <p class="lead mb-4 text-dark">Track, share, and celebrate your creative progress. Whether you're
+                    <p class="lead mb-4 text-dark text-center text-md-start">Track, share, and celebrate your creative progress. Whether you're
                         coding for
                         100 days or building in public, leave a trail that inspires.</p>
                     <div class="d-flex gap-3 ">
@@ -184,7 +183,7 @@
                             ✍️</a>
                     </div>
                 </div>
-                <div class="col-lg-6 d-none d-md-flex">
+                <div class="col-lg-6 d-none d-lg-flex">
                     <img src="{{ asset('images/Landing/pop.png') }}" alt="Builder Journey Dashboard"
                         class="img-fluid rounded-4 ">
                 </div>
