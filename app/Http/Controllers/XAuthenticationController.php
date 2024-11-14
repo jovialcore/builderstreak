@@ -55,16 +55,16 @@ class XAuthenticationController extends Controller
 
 
             $bdUsernameIsAssignable = User::where('bds_username', $bdsUsernameToAssign)->exists();
-            if ($bdUsernameIsAssignable) {
-                do {
-                    $randomNumber = mt_rand(10, 9999);
-                    $bdsUsernameToAssign = $baseUsername . $randomNumber;
-                } while ($bdUsernameIsAssignable);
-            }
+
+            do {
+                $randomNumber = mt_rand(10, 9999);
+                $bdsUsernameToAssign = $baseUsername . $randomNumber;
+            } while (!$bdUsernameIsAssignable);// until it is false, do
+
 
             $user->bds_username = $bdsUsernameToAssign;
         }
-    
+
         $user->name = $userResponse->getName();
         $user->google_id = $userResponse->getId();
         $user->pfp = $userResponse->getAvatar();
@@ -77,6 +77,9 @@ class XAuthenticationController extends Controller
         if ($aNewUser) {
 
             $user->notify(new WelcomeNewUserNotification());
+
+
+            return redirect()->intended('/streak/create');
         }
 
 
