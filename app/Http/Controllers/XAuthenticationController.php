@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Streak;
 use App\Models\User;
+use App\Notifications\WelcomeNewUserNotification;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,27 +39,32 @@ class XAuthenticationController extends Controller
 
         $user = User::where('email', $userResponse->getEmail())->first();
 
+        $aNewUser  = false;
+
         if (!$user) {
+
+            $aNewUser = true;
 
             $user = new User();
             $user->email = $userResponse->getEmail();
-        }
 
-        if (!isset($user->bds_username)) {
+
+
             $baseUsername = explode(" ", $userResponse->getName())[0];
             $bdsUsernameToAssign = $baseUsername;
 
-            if (User::where('bds_username', $bdsUsernameToAssign)->exists()) {
+
+            $bdUsernameIsAssignable = User::where('bds_username', $bdsUsernameToAssign)->exists();
+            if ($bdUsernameIsAssignable) {
                 do {
                     $randomNumber = mt_rand(10, 9999);
                     $bdsUsernameToAssign = $baseUsername . $randomNumber;
-                } while (User::where('bds_username', $bdsUsernameToAssign)->exists());
+                } while ($bdUsernameIsAssignable);
             }
 
             $user->bds_username = $bdsUsernameToAssign;
         }
-
-        // Update user details
+    
         $user->name = $userResponse->getName();
         $user->google_id = $userResponse->getId();
         $user->pfp = $userResponse->getAvatar();
@@ -67,6 +73,12 @@ class XAuthenticationController extends Controller
 
 
         Auth::login($user);
+
+        if ($aNewUser) {
+
+            $user->notify(new WelcomeNewUserNotification());
+        }
+
 
         return redirect()->intended('account');
     }
