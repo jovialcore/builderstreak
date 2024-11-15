@@ -52,9 +52,6 @@
     @stack('custom-style')
 
 
-    
-
-    @viteReactRefresh
     @vite('resources/js/app.jsx')
     {{-- <script src="assets/js/config.jsx"></script> --}}
 

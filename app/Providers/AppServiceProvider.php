@@ -27,7 +27,7 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         if (config('app.env') !== 'local') {
-            // Force HTTPS in non-local environments
+    
             URL::forceScheme('https');
         }
 
