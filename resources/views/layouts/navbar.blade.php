@@ -5,10 +5,20 @@
             <i class="bx bx-menu bx-sm"></i>
         </a>
     </div>
+    
+
     <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-   
+        <!-- Search -->
+        <div class="navbar-nav align-items-center">
+            <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="text" class="form-control border-0 shadow-none ps-1 ps-sm-2" placeholder="Search..."
+                    aria-label="Search..." />
+            </div>
+        </div>
+        <!-- /Search -->
         <ul class="navbar-nav flex-row align-items-center ms-auto">
-            
+
             <!-- User -->
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
@@ -18,7 +28,7 @@
                             <img src="{{ auth()->user()->pfp }}" alt="user-avatar" class="d-block rounded"
                                 height="100" width="100" id="uploadedAvatar" />
                         @else
-                            <img src="https://ui-avatars.com/api/?name={{ auth()->user()->bds_username }}"
+                            <img src="https://ui-avatars.com/api/?name={{ auth()->user()->bds_username ?? '' }}"
                                 alt="user-avatar" class="d-block rounded" height="100" width="100"
                                 id="uploadedAvatar" />
                         @endif
@@ -48,7 +58,7 @@
                         <div class="dropdown-divider"></div>
                     </li>
                     <li>
-                        <a class="dropdown-item" href="{{ route('account.index') }}">
+                        <a class="dropdown-item" href="{{ '' }}">
                             <i class="bx bx-user me-2"></i>
                             <span class="align-middle">My Profile </span>
                         </a>
