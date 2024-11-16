@@ -82,11 +82,17 @@
                     <li>
                         <div class="dropdown-divider"></div>
                     </li>
-                    <li>
-                        <a class="dropdown-item" href="javascript:void(0);">
-                            <i class="bx bx-power-off me-2"></i>
-                            <span class="align-middle">Log Out</span>
+                    <li style="cursor:pointer">
+
+                        <a class="dropdown-item" 
+                            onclick="event.preventDefault(); document.getElementById('logout-form').submit();" >
+                            {{ __('Logout') }}
                         </a>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                            @csrf
+                        </form>
+
+                  
                     </li>
                 </ul>
             </li>
