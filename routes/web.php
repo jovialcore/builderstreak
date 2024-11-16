@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Controllers\UserController;
@@ -73,6 +74,9 @@ Route::middleware('auth')->group(function () {
 
 
         Route::post('/make-sharable', [App\Http\Controllers\ShareController::class, 'toggleSharable'])->name('toggle-sharable');
+
+
+        Route::post('logout', [LoginController::class, 'logout']);
     });
 });
 
