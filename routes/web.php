@@ -65,10 +65,11 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('/streak')->name('streak.')->group(function () {
 
+        Route::get('/x/authorize/redirect', [App\Http\Controllers\xAuthorizerController::class, 'redirect'])->name('x-authorize.redirect');
 
-        Route::get('/x/authorize', [App\Http\Controllers\xAuthorizerController::class, 'callback'])->name('xAuthorize');
 
-        Route::get('/x/authorize/redirect', [App\Http\Controllers\xAuthorizerController::class, 'redirect'])->name('redirect');
+        Route::get('/x/authorize/callback', [App\Http\Controllers\xAuthorizerController::class, 'callback'])->name('x-authorize.callback');
+
 
 
 

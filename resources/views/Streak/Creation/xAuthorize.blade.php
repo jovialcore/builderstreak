@@ -20,7 +20,7 @@
                     Use your X account to get started with Builder Streak and begin tracking your journey.
                 </p>
                 <div class="mb-3">
-                    <a href="{{ route('auth.redirect') }}" class="btn btn-dark d-grid w-100 text-white">Connect</a>
+                    <a href="{{ route('streak.x-authorize.redirect') }}" class="btn btn-dark d-grid w-100 text-white">Connect</a>
                 </div>
             </div>
         </div>

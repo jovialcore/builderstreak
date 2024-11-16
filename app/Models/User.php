@@ -67,7 +67,7 @@ class User extends Authenticatable
     public static function isXAuthorized()
     {
         return self::where('id', auth()->id())
-            ->where('x-authorized', Streak::IS_X_AUTHORIZE)
+            ->where('x_authorized', Streak::IS_X_AUTHORIZE)
             ->exists();
     }
 }

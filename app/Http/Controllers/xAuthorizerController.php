@@ -2,11 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Streak;
-use App\Models\User;
-use App\Services\Auth\XAuthorizerService;
-use Exception;
-use Illuminate\Http\Request;
+
+use App\Services\XAuthorizerService;
 use Illuminate\Http\RedirectResponse;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -34,9 +31,11 @@ class xAuthorizerController extends Controller
     {
         try {
             $this->xAuthorizerService->updateDetails();
+
+            return redirect()->route('streak.create');
         } catch (\Exception $e) {
 
-            return redirect()->route('xAuthorize')->wit('error', $e->getMessage());
+            throw $e;
         }
     }
 }

@@ -46,7 +46,7 @@ return [
     'x-oauth-2' => [
         'client_id' => env('X_CLIENT_ID'),
         'client_secret' => env('X_CLIENT_SECRET'),
-        'redirect' => 'https://builderstreak.com/auth/callback',
+        'redirect' => env('X_CALLBACK_URL')
     ],
 
 ];
