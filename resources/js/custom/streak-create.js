@@ -1,5 +1,5 @@
 // Set minimum date to today
-document.addEventListener('DOMContentLoaded', function () {
+
     const today = new Date();
     const formattedToday = today.toISOString().split('T')[0];
     document.getElementById('start-date').setAttribute('min', formattedToday);
@@ -75,4 +75,3 @@ document.addEventListener('DOMContentLoaded', function () {
         form.submit()
 
     })
-})
