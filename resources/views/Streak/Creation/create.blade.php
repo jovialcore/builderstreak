@@ -135,5 +135,4 @@
     </div>
 
     @include('Streak.tweet.modal.create')
-
 @endsection

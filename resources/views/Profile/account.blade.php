@@ -38,7 +38,7 @@
                                     id="uploadedAvatar" />
                             @endif
 
-                            <div class="button-wrapper">
+                            {{-- <div class="button-wrapper">
                                 <label for="upload" class="btn btn-secondary btn-sm me-2 mb-4" tabindex="0">
                                     <span class="d-none d-sm-block">Upload {{ isset($userDetails['pfp']) ? 'new' : 'a' }}
                                         photo</span>
@@ -47,7 +47,7 @@
                                         accept="image/png, image/jpeg, image/webp" />
                                 </label>
                                 <p class="text-muted mb-0">Allowed JPG,WEBP, or PNG. Max size of 5MB</p>
-                            </div>
+                            </div> --}}
                         </div>
 
                         <div class="row mt-3">
@@ -67,12 +67,15 @@
                                 <label for="Name" class="form-label">Builderstreak tag</label>
                                 <input class="form-control" type="text" id="main-name" name="bds_username"
                                     value="{{ '@' . $userDetails['bds_username'] }}" autofocus />
+                                    <span> <small> username should be a combination of numbers and only the undercore (_) </small> </span>
+
                             </div>
 
                             <div class="mb-3 col-md-6">
                                 <label for="email" class="form-label">X (formerly Twitter ) Username</label>
                                 <input class="form-control" type="text" id="username" name="username"
                                     value="{{ $userDetails['username'] }}" placeholder="x-username will be available when you authorize your X(twitter) account " disabled />
+
                             </div>
                         </div>
                         <div class="mt-2">
