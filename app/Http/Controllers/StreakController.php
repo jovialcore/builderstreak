@@ -6,6 +6,7 @@ use App\Http\Requests\StreakFormRequest;
 use App\Models\Streak;
 use App\Services\StreakService;
 use App\Http\Traits\FetchTweetTrait;
+use App\Models\User;
 use App\Services\FetchTweet\FetchTweetService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,7 +15,10 @@ use Illuminate\View\View;
 class StreakController extends Controller
 {
 
-    public function __construct(protected StreakService $streakService, protected FetchTweetService $fetchTweetService) {}
+    public function __construct(
+        protected StreakService $streakService,
+        protected FetchTweetService $fetchTweetService,
+    ) {}
 
 
     public function viewStreak($urlSlug)
@@ -27,13 +31,10 @@ class StreakController extends Controller
     }
 
 
-
-
-
     public function createStreak()
     {
 
-        return view('Streak.create');
+        return view('Streak.Creation.create');
     }
 
 
@@ -83,5 +84,14 @@ class StreakController extends Controller
     {
 
         return view('Streak.Error.not-public');
+    }
+
+
+    public function XAuthorizerPage()
+    {
+
+
+
+        return view('Streak.Creation.xAuthorize');
     }
 }

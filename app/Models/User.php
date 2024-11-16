@@ -58,4 +58,12 @@ class User extends Authenticatable
         return $this->hasMany(Streak::class);
     }
 
+
+    public static function isXAuthorized()
+    {
+        return self::where('id', auth()->id())
+            ->where('x-authorized', Streak::IS_X_AUTHORIZE)
+            ->exists();
+    }
+
 }
