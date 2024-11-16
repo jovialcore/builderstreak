@@ -14,6 +14,11 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable, SanctumHasApiTokens;
 
+
+    const IS_X_AUTHORIZE = 1;
+
+    const NOT_X_AUTHORIZE = 0;
+
     /**
      * The attributes that are mass assignable.
      *
@@ -22,12 +27,12 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'username',
+        'x_username',
         'password',
         'bds_username',
         'pfp',
         'bio',
-        
+
     ];
 
     /**
@@ -65,5 +70,4 @@ class User extends Authenticatable
             ->where('x-authorized', Streak::IS_X_AUTHORIZE)
             ->exists();
     }
-
 }
