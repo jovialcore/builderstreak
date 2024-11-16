@@ -9,6 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
+
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
@@ -17,11 +18,15 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password')->nullable();
-            $table->string('username')->nullable();
+            $table->string('x_username')->nullable();
+            $table->unsignedBigInteger('x_id')->nullable();
+            $table->text('x_pfp')->nullable();
             $table->string('google_id')->unique();
             $table->string('bds_username')->unique();
             $table->text('pfp')->nullable();
             $table->longText('bio')->nullable();
+            $table->integer('x_authorized')->default(0);
+
             $table->rememberToken();
             $table->timestamps();
         });

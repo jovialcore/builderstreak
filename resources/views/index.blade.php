@@ -62,44 +62,16 @@
             }
 
 
-          
+
         }
 
         @media(max-width:426px) {
             .lead {
                 text-align: center;
-            
-               
+
+
             }
 
-            .hero-section {
-
-                background: beige;
-                /* background-image:
-                    url('{{ asset('images/Landing/roadd.png') }}'),
-                    url('{{ asset('images/Landing/paww.png') }}'),
-                    url('{{ asset('images/Landing/docc.png') }}');
-
-                /* Set individual positions for each image */
-                background-position: 50% 12%, 106% 30%, 10% 70%;
-
-                /* Control size for each image */
-                /* background-size: cover, 150px, 100px; */
-
-                /* Prevents images from repeating */
-                background-repeat: no-repeat;
-
-                /* Ensures background stays behind other content */
-                z-index: -1;
-                /* Adjust as needed */
-
-                /* Set overall size to adjust the layout */
-                min-height: 500px;
-                /* Adjust height as needed */
-                position: relative;
-            }
-
-            */
         }
 
         .feature-card {
@@ -139,7 +111,7 @@
         .footer {
             background: beige;
             padding: 60px 0;
-          
+
         }
     </style>
 </head>
@@ -174,12 +146,14 @@
                 <div class="col-lg-6">
                     <h1 class="display-4  display-sm-7 fw-bold mb-4 text-dark text-center text-sm-start">Document Your
                         Building Journey</h1>
-                    <p class="lead mb-4 text-dark text-center text-md-start">Track, share, and celebrate your creative progress. Whether you're
+                    <p class="lead mb-4 text-dark text-center text-md-start">Track, share, and celebrate your creative
+                        progress. Whether you're
                         coding for
                         100 days or building in public, leave a trail that inspires.</p>
                     <div class="d-flex gap-3 ">
-                        <a href="{{ route('auth.xAuthorize') }}" class="btn btn-primary mx-auto mx-md-0 ms-md-start">Building ? Start
-                            documenting
+                        <a href="{{ route('auth.continueWithGoogle') }}"
+                            class="btn btn-primary mx-auto mx-md-0 ms-md-start"> Start
+                            documenting your journey
                             ✍️</a>
                     </div>
                 </div>
