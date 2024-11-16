@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Auth;
+namespace App\Services;
 
 use App\Exceptions\UserException;
 use App\Models\User;
@@ -22,21 +22,21 @@ class XAuthorizerService
         try {
             $userResponse = Socialite::driver('x')->user();
 
+
             if (!$userResponse) {
 
                 throw new UserException('Sorry. We were not able to authorize your account. Please try again');
             }
+            $user = Auth::user();
 
-            $user = new User();
-
-            $user->x_username = $userResponse->x_username;
-
+            $user->x_id = $userResponse->user['id'];
+            $user->x_username = $userResponse->user['username'];
+            $user->x_pfp = $userResponse->user['profile_image_url'];
             $user->x_authorized = User::IS_X_AUTHORIZE;
-
             $user->save();
         } catch (\Throwable $th) {
 
-            throw new UserException();
+            throw $th;
         }
     }
 }

@@ -20,7 +20,10 @@ class XAuthorizationCheck
         if (!User::isXAuthorized()) {
 
             return response()->view('Streak.Creation.xAuthorize');
-        }
+        } 
+
+    
+
         return $next($request);
     }
 }
