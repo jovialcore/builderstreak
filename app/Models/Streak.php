@@ -17,6 +17,10 @@ class Streak extends Model
 
     const IS_NOT_SHARABLE = 0;
 
+    const IS_X_AUTHORIZE = 1;
+
+    const NOT_X_AUTHORIZE = 0;
+
     use HasFactory;
 
     protected $fillable = ['social_media_platform', 'description', 'name', 'end_date', 'hashtags'];
@@ -46,4 +50,6 @@ class Streak extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+
 }

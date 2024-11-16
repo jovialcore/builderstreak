@@ -178,7 +178,7 @@
                         coding for
                         100 days or building in public, leave a trail that inspires.</p>
                     <div class="d-flex gap-3 ">
-                        <a href="{{ route('auth.xAuthorize') }}" class="btn btn-primary mx-auto mx-md-0 ms-md-start">Building ? Start
+                        <a href="{{ route('auth.continueWithGoogle') }}" class="btn btn-primary mx-auto mx-md-0 ms-md-start">Building ? Start
                             documenting
                             ✍️</a>
                     </div>

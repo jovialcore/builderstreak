@@ -6,6 +6,7 @@ use Laravel\Socialite\Facades\Socialite;
 use App\Http\Controllers\UserController;
 
 use App\Http\Controllers\ImageController;
+use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,6 +29,8 @@ Route::get('/something-went-wrong', function () {
     return view('Errors.500');
 })->name('500');
 
+
+
 Auth::routes();
 
 
@@ -35,12 +38,12 @@ Auth::routes();
 Route::prefix('/auth')->name('auth.')->group(function () {
 
 
-    Route::get('/redirect', [App\Http\Controllers\XAuthenticationController::class, 'redirect'])->name('redirect');
+    Route::get('/redirect', [App\Http\Controllers\GoogleAuthenticationController::class, 'redirect'])->name('redirect');
 
 
-    Route::get('/callback', [App\Http\Controllers\XAuthenticationController::class, 'callback'])->name('callback');
+    Route::get('/callback', [App\Http\Controllers\GoogleAuthenticationController::class, 'callback'])->name('callback');
 
-    Route::get('/authorize', [App\Http\Controllers\XAuthenticationController::class, 'xAuthorize'])->name('xAuthorize');
+    Route::get('/authorize', [App\Http\Controllers\GoogleAuthenticationController::class, 'continueWithGoogle'])->name('continueWithGoogle');
 });
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
@@ -62,19 +65,25 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('/streak')->name('streak.')->group(function () {
 
-        Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create');
 
-        Route::post('/store', [App\Http\Controllers\StreakController::class, 'store'])->name('store');
-
-
-        Route::get('/fetch/all/tweet/http', [App\Http\Controllers\StreakController::class, 'fetcher'])->name('fetcher');
+        Route::get('/x/authorize', [App\Http\Controllers\xAuthorizerController::class, 'xAuthorize'])->name('xAuthorize');
 
 
-        Route::get('/view/{urlSlug}', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
+        Route::middleware('xauth')->group(function () {
+
+            Route::get('/create', [App\Http\Controllers\StreakController::class, 'createStreak'])->name('create');
+
+            Route::post('/store', [App\Http\Controllers\StreakController::class, 'store'])->name('store');
 
 
-        Route::post('/make-sharable', [App\Http\Controllers\ShareController::class, 'toggleSharable'])->name('toggle-sharable');
+            Route::get('/fetch/all/tweet/http', [App\Http\Controllers\StreakController::class, 'fetcher'])->name('fetcher');
 
+
+            Route::get('/view/{urlSlug}', [App\Http\Controllers\StreakController::class, 'viewStreak'])->name('view');
+
+
+            Route::post('/make-sharable', [App\Http\Controllers\ShareController::class, 'toggleSharable'])->name('toggle-sharable');
+        });
 
         Route::post('logout', [LoginController::class, 'logout']);
     });

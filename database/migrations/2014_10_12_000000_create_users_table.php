@@ -9,6 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
+
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
@@ -22,6 +23,7 @@ return new class extends Migration
             $table->string('bds_username')->unique();
             $table->text('pfp')->nullable();
             $table->longText('bio')->nullable();
+            $table->integer('x-authorized')->default(0);
             $table->rememberToken();
             $table->timestamps();
         });
