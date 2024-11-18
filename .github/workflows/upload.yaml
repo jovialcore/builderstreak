@@ -22,20 +22,6 @@ jobs:
       - name: Install PHP Dependencies
         run: composer install --prefer-dist --no-progress
 
-      # Set up Node.js
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      # Install NPM dependencies
-      - name: Install NPM Dependencies
-        run: npm ci
-
-      # Build assets
-      - name: Build Assets
-        run: npm run build
-
       # Verify the build output
       - name: Verify Build Output
         run: ls -R public/build/
