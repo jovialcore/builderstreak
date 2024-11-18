@@ -23,8 +23,8 @@ jobs:
         run: composer install --prefer-dist --no-progress
 
       # Verify the build output
-      - name: Verify Build Output
-        run: ls -R public/build/
+      # - name: Verify Build Output
+      #   run: ls -R public/build/
 
       # Deploy files to the server
       - name: 📂 Deploy Files
