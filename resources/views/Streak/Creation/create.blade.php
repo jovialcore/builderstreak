@@ -72,7 +72,7 @@
                                 ?</label>
                             <div class="col-sm-10">
                                 <div class="input-group input-group-merge">
-                                    <div class="col-md-12">
+                                    <div class="col">
                                         <input class="form-control" type="date" id="start-date" name="start_date"
                                             value="{{ old('start_date') }}" required />
                                     </div>
@@ -86,7 +86,7 @@
                             <label for="end-date" class="col-sm-2 col-form-label">End date ? </label>
                             <div class="col-sm-10">
                                 <div class="input-group input-group-merge">
-                                    <div class="col-md-12">
+                                    <div class="col">
                                         <input class="form-control" type="date" id="end-date" name="end_date"
                                             value="{{ old('end_date') }}" required />
                                     </div>
