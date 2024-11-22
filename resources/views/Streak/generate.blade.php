@@ -216,14 +216,17 @@
 
 
 
-                    <div class="alert alert-secondary  mt-3" id="alert">
+                    @if ($streakTweets->isEmpty())
+                        <div class="alert alert-secondary  mt-3" id="alert">
 
-                        <p>
-                        <h6 class="text-center"> <i class="bx bx-error-circle text-warning"></i> Keep creating publicly, we
-                            will display your first first trail here ! </h6>
+                            <p>
+                            <h6 class="text-center"> <i class="bx bx-error-circle text-warning"></i> Keep creating publicly,
+                                we
+                                will display your first <b>trail</b> here ! </h6>
 
-                        </p>
-                    </div>
+                            </p>
+                        </div>
+                    @endif
 
                     @foreach ($streakTweets as $tweet)
                         @include('Streak.tweet.main')

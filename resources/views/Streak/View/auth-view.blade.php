@@ -7,7 +7,7 @@
 
             @include('Streak.View.Notice.tweet-start-notice')
             <div class="card mb-4">
-                
+
                 <h5 class="card-header">All time recorded stats of engagments for this Streak, '{{ $streak->name }}'
                 </h5>
                 <div class="card-body">
@@ -61,58 +61,64 @@
     <!-- Top Tweets -->
     <div class="card">
 
-        {{-- ordered by highest no of impressions --}}
-        <h5 class="card-header">Highlights of individual tweets from this streak 👨‍🍳: </h5>
+        <div>
+            <h5 class="card-header">Highlights of individual tweets from this streak 👨‍🍳: </h5>
+        </div>
+        <div class="w-100 px-3">
+            <a class="btn btn-secondary btn-sm w-100" id="tool-tipp"
+                href="{{ route('streak.story', $streak->url_slug) }}" style="color: white" ">See Streak Story 🤌
+                            </a>
+                </div>
 
-        <div class="table-responsive text-nowrap">
-            <table class="table table-borderless">
-                <thead>
-                    <tr>
-                        <th>Project</th>
-                        <th>Comments</th>
-                        <th> Likes </th>
-                        <th> Quotes </th>
-                        <th>Retweets</th>
-                        <th>The tweet </th>
-                    </tr>
-                </thead>
-                <tbody>
+                <div class="table-responsive text-nowrap">
+                    <table class="table table-borderless">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Comments</th>
+                                <th> Likes </th>
+                                <th> Quotes </th>
+                                <th>Retweets</th>
+                                <th>The tweet </th>
+                            </tr>
+                        </thead>
+                        <tbody>
 
-                    @foreach ($streakTweets as $streakTweat)
-                        <tr>
-                            <td>
-                                <i class="bx bxl-twitter bx-sm text-dark me-3"></i>
-                                <span class="fw-medium"">
-                                    {{ Str::limit($streakTweat->full_text, 50, '...') }}</span>
-                            </td>
-                            <td>
-                                {{ $streakTweat->reply_count }}
-                            </td>
-                            <td>
-                                {{ $streakTweat->like_count }}
-                            </td>
-                            <td>
-                                {{ $streakTweat->quote_count }}
-                            </td>
-                            <td>
-                                {{ $streakTweat->retweet_count }}
-                            </td>
-                            <td><a target="_blank"
-                                    href="//x.com/{{ $streakTweat->twitter_username }}/status/{{ $streakTweat->tweet_id }}"><span
-                                        class="badge bg-label-primary me-1">View on X</span></a></td>
-                        </tr>
-                    @endforeach
+                              @foreach ($streakTweets as $streakTweat)
+                <tr>
+                    <td>
+                        <i class="bx bxl-twitter bx-sm text-dark me-3"></i>
+                        <span class="fw-medium"">
+                            {{ Str::limit($streakTweat->full_text, 50, '...') }}</span>
+                    </td>
+                    <td>
+                        {{ $streakTweat->reply_count }}
+                    </td>
+                    <td>
+                        {{ $streakTweat->like_count }}
+                    </td>
+                    <td>
+                        {{ $streakTweat->quote_count }}
+                    </td>
+                    <td>
+                        {{ $streakTweat->retweet_count }}
+                    </td>
+                    <td><a target="_blank"
+                            href="//x.com/{{ $streakTweat->twitter_username }}/status/{{ $streakTweat->tweet_id }}"><span
+                                class="badge bg-label-primary me-1">View on X</span></a></td>
+                </tr>
+                @endforeach
 
                 </tbody>
 
-            </table>
-            <div class="m-4">
+                </table>
+                <div class="m-4">
 
 
-                {{ $streakTweets->links() }}
+                    {{ $streakTweets->links() }}
 
 
-            </div>
+                </div>
         </div>
 
 

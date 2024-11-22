@@ -1,13 +1,15 @@
-@if ($streak->start_date < \Carbon\Carbon::now())
+@if ($streak->start_date > \Carbon\Carbon::now())
     <div class="alert alert-secondary " id="alert">
         <p class="mb-0 text-center" id="timin"> <i class="bx bx-error-circle text-warning"></i>
             You set your streak to start on
             {{ "$streak->start_date " . '( ' . \Carbon\Carbon::parse($streak->start_date)->diffForHumans() . ' )' }}.
             During these times, every thing you share with your hashtag, {{ $streak->hashtags }}, will appear here.
             <br>
-            We notify you before your streak starts !
+            We will notify you before your streak starts !
         </p>
 
+
+        <a href="{{ route('streak.fetcher') }}"> Test fetcing  </a>
     </div>
 @else
     <div class="alert alert-secondary " id="alert">
