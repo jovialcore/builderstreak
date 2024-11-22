@@ -166,12 +166,12 @@
 
     <div class="row">
         <div class="col float">
-
+            {{-- 
             @auth
-            
+
                 @include('Streak. miscellaneous.share')
 
-            @endauth
+            @endauth --}}
 
 
             <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>
@@ -181,16 +181,16 @@
             </h5>
 
             <div class="row">
-                <div class="col-3 d-noe">
-                    <div class="card mb-4 most-engaged-tweet mt-4 bg-dar">
+                @foreach ($timeline as $timelinePerWeek)
+                    <div class="col-3 d-noe">
+                        <div class="card mb-4 most-engaged-tweet mt-4 bg-dar">
 
-                        <div class="card-body ">
+                            <div class="card-body ">
 
-                            <div class="" style="border-right: 1px solid blck">
-                                <ul class="list-unstyled align-items-center">
+                                <div class="" style="border-right: 1px solid blck">
+                                    <ul class="list-unstyled align-items-center">
 
 
-                                    @foreach ($timeline as $timelinePerWeek)
                                         <a href="{{ route('streak.generate-story-timeline', [
                                             'urlSlug' => $streak->url_slug,
                                             'startDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['start_date']),
@@ -203,19 +203,32 @@
                                                 {{ $timelinePerWeek['end_date'] }}
                                             </li>
                                         </a>
-                                    @endforeach
-                                </ul>
-                            </div>
 
+                                    </ul>
+                                </div>
+
+                            </div>
                         </div>
                     </div>
-                </div>
-
+                @endforeach
                 <div class="col-md-9  col-12 mx-auto mx-sm-auto">
 
 
-                    @foreach ($streakTweets as $tweet)
 
+
+                    @if ($streakTweets->isEmpty())
+                        <div class="alert alert-secondary  mt-3" id="alert">
+
+                            <p>
+                            <h6 class="text-center"> <i class="bx bx-error-circle text-warning"></i> Keep creating publicly,
+                                we
+                                will display your first <b>trail</b> here ! </h6>
+
+                            </p>
+                        </div>
+                    @endif
+
+                    @foreach ($streakTweets as $tweet)
                         @include('Streak.tweet.main')
                     @endforeach
 
@@ -232,54 +245,6 @@
         </div>
 
         <br />
-        <br />
-
-        {{-- <div class="card mb-4">
-            <h5 class="card-header"> Most Engaged ------
-            </h5>
-            <div class="card-body">
-                <div class="row gy-3">
-                    <div class="col-xl-3 col-4">
-                        <h6 class="text-light">Days</h6>
-
-                        <h3 class="card-title text-nowrap mb-1">--- </h3>
-
-                    </div>
-                    <div class="col-xl-3 col-4">
-                        <h6 class="text-light">Tweets </h6>
-
-                        <h3 class="card-title text-nowrap mb-1"> --- </h3>
-
-                    </div>
-                    <div class="col-xl-3 col-4">
-                        <h6 class="text-light">Retweets </h6>
-
-                        <h3 class="card-title text-nowrap mb-1"> -----------</h3>
-
-                    </div>
-                    <div class="col-xl-3 col-4">
-                        <h6 class="text-light">Comments</h6>
-
-                        <h3 class="card-title text-nowrap mb-1"> ----------------- </h3>
-
-                    </div>
-
-                    <div class="col-xl-3 col-4">
-                        <h6 class="text-light"> Quotes </h6>
-
-                        <h3 class="card-title text-nowrap mb-1"> ---------------- </h3>
-                    </div>
-
-                    <div class="col-xl-3 col-4">
-                        <h6 class="text-light">Impressions </h6>
-
-                        <h3 class="card-title text-nowrap mb-1"> --------------------- </h3>
-                    </div>
-
-
-                </div>
-            </div>
-        </div> --}}
 
 
     </div>

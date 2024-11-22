@@ -24,6 +24,7 @@ class StreakController extends Controller
     public function viewStreak($urlSlug)
     {
 
+    
         ['overview' => $overview, 'streak' => $streak, 'streakTweets' => $streakTweets] = $this->streakService->viewStreak($urlSlug);
 
 
