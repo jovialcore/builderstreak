@@ -1,5 +1,12 @@
 @extends('layouts.app')
 @section('content')
+    @push('custom-style')
+        <style>
+            .card-header {
+                line-height: 23px;
+            }
+        </style>
+    @endpush
     <div class="row">
         <div class="col-12">
 
@@ -65,26 +72,26 @@
             <h5 class="card-header">Highlights of individual tweets from this streak 👨‍🍳: </h5>
         </div>
         <div class="w-100 px-3">
-            <a class="btn btn-secondary btn-sm w-100" id="tool-tipp"
-                href="{{ route('streak.story', $streak->url_slug) }}" style="color: white" ">See Streak Story 🤌
-                            </a>
-                </div>
+            <a class="btn btn-secondary btn-sm w-100" id="tool-tipp" href="{{ route('streak.story', $streak->url_slug) }}"
+                style="color: white" ">See Full Streak Story 👉
+                                    </a>
+                        </div>
 
-                <div class="table-responsive text-nowrap">
-                    <table class="table table-borderless">
-                        <thead>
-                            <tr>
-                                <th>Project</th>
-                                <th>Comments</th>
-                                <th> Likes </th>
-                                <th> Quotes </th>
-                                <th>Retweets</th>
-                                <th>The tweet </th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                        <div class="table-responsive text-nowrap">
+                            <table class="table table-borderless">
+                                <thead>
+                                    <tr>
+                                        <th>Project</th>
+                                        <th>Comments</th>
+                                        <th> Likes </th>
+                                        <th> Quotes </th>
+                                        <th>Retweets</th>
+                                        <th>The tweet </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
 
-                              @foreach ($streakTweets as $streakTweat)
+                                        @foreach ($streakTweets as $streakTweat)
                 <tr>
                     <td>
                         <i class="bx bxl-twitter bx-sm text-dark me-3"></i>
