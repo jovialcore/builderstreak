@@ -53,7 +53,7 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
     Route::middleware(['private-streak'])->group(function () {
 
-        Route::get('/streak-story/{urlSlug}', [App\Http\Controllers\StreakController::class, 'streakStory'])->name('generate-story');
+        Route::get('/streak-story/{urlSlug}', [App\Http\Controllers\StreakController::class, 'streakStory'])->name('story');
 
 
         Route::get('/generate-story/timeline/{urlSlug}/{startDate}/{endDate}', [App\Http\Controllers\StreakController::class, 'generateStoryTimeline'])->name('generate-story-timeline');
