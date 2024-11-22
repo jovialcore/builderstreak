@@ -90,6 +90,7 @@ trait FetchTweetTrait
 
             $cursor = $this->isCursorable($response);
         } while ($cursor);
+        
 
         return $this->saveToDb($tweetData, $streak) ? 'let him cook 👨‍🍳' : 'pheww ';
     }
@@ -219,5 +220,4 @@ trait FetchTweetTrait
 
         return Carbon::parse($logger->last_fetched)->addDay()->format('Y-m-d');
     }
-
 }
