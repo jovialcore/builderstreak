@@ -21,7 +21,10 @@ class StreakService
     public function viewStreak($urlSlug)
     {
 
+
+
         if (Auth::check()) {
+
 
 
             return $this->viewStreakForAuth($urlSlug);

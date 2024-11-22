@@ -8,6 +8,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Collection as SupportCollection;
+use Illuminate\Support\Facades\Auth;
 
 class FetchTweetService
 {
@@ -18,13 +19,18 @@ class FetchTweetService
     public function fetchTweets()
     {
 
+
+
         if ($users = $this->usersNeedsTweets()) {
 
             foreach ($users as $user) {
 
-                return $this->searchResults(streak: $user->streaks[0], username: $user->username);
+          
+
+                return $this->searchResults(streak: $user->streaks[0], username: $user->x_username);
             }
         } else {
+
 
             return false;
         }
@@ -36,12 +42,13 @@ class FetchTweetService
 
         return User::withWhereHas('streaks', function ($query) use ($date) {
             $query->where('status', Streak::ACTIVE)
+                ->where('user_id', Auth::id())
                 ->whereDate('start_date', '<=', $date)
                 ->whereDate('end_date', '>', $date);
-        })->get();
+        })->where('id', Auth::id())->get();
     }
 
-    private function usersNeedsTweets()
+    private function usersNeedsTweets(): Collection|bool
     {
         if ($this->getUserDetails()->isNotempty()) {
 
