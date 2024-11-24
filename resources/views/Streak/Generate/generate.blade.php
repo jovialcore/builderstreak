@@ -161,42 +161,17 @@
                     height: auto;
                 }
             }
-
-
-
-
-            /* Adjust the offcanvas width for mobile */
-            @media (max-width: 992px) {
-                .offcanvas {
-                    width: 300px !important;
-                }
-            }
-
-            /* Style adjustments for the toggle button */
-            .btn-primary.position-fixed {
-                z-index: 1030;
-            }
-
-            /* Optional: Style adjustments for the timeline cards inside offcanvas */
-            .offcanvas .card {
-                border-radius: 8px;
-                margin-bottom: 1rem;
-            }
-
-            .offcanvas .card-body {
-                padding: 1rem;
-            }
         </style>
     @endpush
 
     <div class="row">
         <div class="col float">
-            {{-- 
+
             @auth
 
                 @include('Streak. miscellaneous.share')
 
-            @endauth --}}
+            @endauth
 
 
             <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>
@@ -205,69 +180,16 @@
 
             </h5>
 
-
-            <!-- Add this button just before your main content div -->
-            <button class="btn btn-primary d-lg-none position-fixed start-0 top-0 mt-3 ms-3" type="button"
-                data-bs-toggle="offcanvas" data-bs-target="#timelineOffcanvas" aria-controls="timelineOffcanvas">
-                <i class="bx bx-menu"></i>
-            </button>
-
-            <!-- Add this offcanvas element after the button -->
-            <div class="offcanvas offcanvas-start" tabindex="-1" id="timelineOffcanvas"
-                aria-labelledby="timelineOffcanvasLabel">
-                <div class="offcanvas-header">
-                    <h5 class="offcanvas-title" id="timelineOffcanvasLabel">Timeline</h5>
-                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
-                        aria-label="Close"></button>
-                </div>
-                <div class="offcanvas-body">
-                    @foreach ($timeline as $timelinePerWeek)
-                        <div class="card mb-4 most-engaged-tweet">
-                            <div class="card-body">
-                                <div class="border-end">
-                                    <ul class="list-unstyled align-items-center">
-                                        <a href="{{ route('streak.generate-story-timeline', [
-                                            'urlSlug' => $streak->url_slug,
-                                            'startDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['start_date']),
-                                            'endDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['end_date']),
-                                        ]) }}"
-                                            class="text-secondary">
-                                            <li class="align-bottom mb-4">
-                                                {{ $timelinePerWeek['start_date'] }}
-                                                <i class="bx bx-right-arrow-alt"></i>
-                                                {{ $timelinePerWeek['end_date'] }}
-                                            </li>
-                                        </a>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
-            <!-- Modify your existing timeline column to be hidden on mobile -->
-            <div class="col-3 d-none d-lg-block">
-                <!-- Your existing timeline content -->
-                @foreach ($timeline as $timelinePerWeek)
-                    <div class="card mb-4 most-engaged-tweet mt-4 bg-dar">
-                        <div class="card-body">
-                            <!-- ... rest of your existing timeline content ... -->
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-
             <div class="row">
                 @foreach ($timeline as $timelinePerWeek)
-                    <div class="col-3 d-noe">
-                        <div class="card mb-4 most-engaged-tweet mt-4 bg-dar">
+                    <!-- Start For desktop -->
+                    <div class="col-3 d-md-flex d-none">
+                        <div class="card mb-4 most-engaged-tweet mt-3 bg-dar">
 
                             <div class="card-body ">
 
                                 <div class="" style="border-right: 1px solid blck">
                                     <ul class="list-unstyled align-items-center">
-
 
                                         <a href="{{ route('streak.generate-story-timeline', [
                                             'urlSlug' => $streak->url_slug,
@@ -280,8 +202,6 @@
                                                 <i class="bx bx-right-arrow-alt"> </i>
                                                 {{ $timelinePerWeek['end_date'] }}
                                             </li>
-
-
                                         </a>
 
                                     </ul>
@@ -290,6 +210,43 @@
                             </div>
                         </div>
                     </div>
+                    <!-- End For desktop -->
+
+
+
+                    <!-- Start For mobile -->
+                    <div class="accordion d-md-none mt-3" id="accordionExample">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Streak Journey Timeline
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse shadow-none"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body">
+
+                                    <ul>
+                                        <a href="{{ route('streak.generate-story-timeline', [
+                                            'urlSlug' => $streak->url_slug,
+                                            'startDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['start_date']),
+                                            'endDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['end_date']),
+                                        ]) }}"
+                                            class="text-secondary">
+                                            <li class="align-bottom mb-4 ">
+                                                {{ $timelinePerWeek['start_date'] }}
+                                                <i class="bx bx-right-arrow-alt"> </i>
+                                                {{ $timelinePerWeek['end_date'] }}
+                                            </li>
+                                        </a>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End For mobile -->
                 @endforeach
                 <div class="col-md-9  col-12 mx-auto mx-sm-auto">
 

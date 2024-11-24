@@ -25,8 +25,6 @@ class StreakService
 
         if (Auth::check()) {
 
-
-
             return $this->viewStreakForAuth($urlSlug);
         } else {
 
@@ -70,6 +68,7 @@ class StreakService
     public function streakStory($urlSlug): array
     {
 
+     
         $streakQuery = $this->establishQueryForStreakStory();
 
         $streak = $streakQuery->where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {

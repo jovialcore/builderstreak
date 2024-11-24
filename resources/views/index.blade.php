@@ -4,8 +4,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BuilderStreak - Document Your Building Journey</title>
+    <title>BuilderStreak - Track and Celebrate Your Building Journey</title>
+    <meta name="description"
+        content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BuilderStreak - Track and Celebrate Your Building Journey">
+    <meta property="og:description"
+        content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency.">
+    <meta property="og:url" content="{{ config('app.url') }}">
+    <meta property="og:image" content="https://t4.ftcdn.net/jpg/07/08/47/75/240_F_708477508_DNkzRIsNFgibgCJ6KoTgJjjRZNJD4mb4.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BuilderStreak - Track and Celebrate Your Building Journey">
+    <meta name="twitter:description"
+        content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency.">
+    <meta name="twitter:image" content="https://t4.ftcdn.net/jpg/07/08/47/75/240_F_708477508_DNkzRIsNFgibgCJ6KoTgJjjRZNJD4mb4.jpg">
+
+    <!-- LinkedIn / WhatsApp -->
+    <meta property="og:image:alt"
+        content="A creative and inspiring image symbolizing progress and milestones in the BuilderStreak journey.">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ config('app.url') }}">
+
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
         :root {
             --primary-color: #4a5568;
