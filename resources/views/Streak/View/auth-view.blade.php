@@ -68,110 +68,112 @@
     <!-- Top Tweets -->
     <div class="card">
 
-        <div>
-            <h5 class="card-header">Highlights of individual tweets from this streak 👨‍🍳: </h5>
+        <div class="d-md-flex  justify-content-md-between">
+            <div>
+                <h5 class="card-header">Highlights of individual tweets from this streak 👨‍🍳: </h5>
+            </div>
+            <div class="w-md-50 px-3 mt-md-4 ">
+                <a class="btn btn-secondary btn-sm w-100" id="tool-tipp"
+                    href="{{ route('streak.story', $streak->url_slug) }}" style="color: white" ">See Full Streak Story 👉
+                </a>
+            </div>
+
+            </div>
+                            <div class="table-responsive text-nowrap">
+                                <table class="table table-borderless">
+                                    <thead>
+                                        <tr>
+                                            <th>Project</th>
+                                            <th>Comments</th>
+                                            <th> Likes </th>
+                                            <th> Quotes </th>
+                                            <th>Retweets</th>
+                                            <th>The tweet </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                             @foreach ($streakTweets as $streakTweat)
+                    <tr>
+                        <td>
+                            <i class="bx bxl-twitter bx-sm text-dark me-3"></i>
+                            <span class="fw-medium"">
+                                {{ Str::limit($streakTweat->full_text, 50, '...') }}</span>
+                        </td>
+                        <td>
+                            {{ $streakTweat->reply_count }}
+                        </td>
+                        <td>
+                            {{ $streakTweat->like_count }}
+                        </td>
+                        <td>
+                            {{ $streakTweat->quote_count }}
+                        </td>
+                        <td>
+                            {{ $streakTweat->retweet_count }}
+                        </td>
+                        <td><a target="_blank"
+                                href="//x.com/{{ $streakTweat->twitter_username }}/status/{{ $streakTweat->tweet_id }}"><span
+                                    class="badge bg-label-primary me-1">View on X</span></a></td>
+                    </tr>
+                    @endforeach
+
+                    </tbody>
+
+                    </table>
+                    <div class="m-4">
+
+
+                        {{ $streakTweets->links() }}
+
+
+                    </div>
+            </div>
+
+
         </div>
-        <div class="w-100 px-3">
-            <a class="btn btn-secondary btn-sm w-100" id="tool-tipp" href="{{ route('streak.story', $streak->url_slug) }}"
-                style="color: white" ">See Full Streak Story 👉
-                                    </a>
-                        </div>
-
-                        <div class="table-responsive text-nowrap">
-                            <table class="table table-borderless">
-                                <thead>
-                                    <tr>
-                                        <th>Project</th>
-                                        <th>Comments</th>
-                                        <th> Likes </th>
-                                        <th> Quotes </th>
-                                        <th>Retweets</th>
-                                        <th>The tweet </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                        @foreach ($streakTweets as $streakTweat)
-                <tr>
-                    <td>
-                        <i class="bx bxl-twitter bx-sm text-dark me-3"></i>
-                        <span class="fw-medium"">
-                            {{ Str::limit($streakTweat->full_text, 50, '...') }}</span>
-                    </td>
-                    <td>
-                        {{ $streakTweat->reply_count }}
-                    </td>
-                    <td>
-                        {{ $streakTweat->like_count }}
-                    </td>
-                    <td>
-                        {{ $streakTweat->quote_count }}
-                    </td>
-                    <td>
-                        {{ $streakTweat->retweet_count }}
-                    </td>
-                    <td><a target="_blank"
-                            href="//x.com/{{ $streakTweat->twitter_username }}/status/{{ $streakTweat->tweet_id }}"><span
-                                class="badge bg-label-primary me-1">View on X</span></a></td>
-                </tr>
-                @endforeach
-
-                </tbody>
-
-                </table>
-                <div class="m-4">
 
 
-                    {{ $streakTweets->links() }}
+        <!--/ Borderless Table -->
 
+        <!-- Display the countdown timer in an element -->
 
-                </div>
-        </div>
+        <script>
+            // Set the date we're counting down to
 
+            // var countDownDate = new Date("09/30/2024").getTime();
 
-    </div>
+            var countDownDate = new Date("{{ $streak->end_date }}").getTime();
 
+            // Update the count down every 1 second
+            var x = setInterval(function() {
 
-    <!--/ Borderless Table -->
+                // Get today's date and time
+                var now = new Date().getTime();
 
-    <!-- Display the countdown timer in an element -->
+                // Find the distance between now and the count down date
+                var distance = countDownDate - now;
 
-    <script>
-        // Set the date we're counting down to
+                // Time calculations for days, hours, minutes and seconds
+                var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        // var countDownDate = new Date("09/30/2024").getTime();
+                // Display the result in the element with id="demo"
+                document.getElementById("timing").innerHTML = "Time remaining : " + days + "d " + hours + "h " +
+                    minutes + "m " + seconds + "s ";
 
-        var countDownDate = new Date("{{ $streak->end_date }}").getTime();
+                // If the count down is finished, write some text
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("timing").innerHTML = "Streak Duration Elapsed! 🙂";
+                    document.getElementById('time-note').remove();
+                    document.getElementById('alert').classList.remove('alert-success');
+                    document.getElementById('tool-tipp').classList.remove('disabled');
 
-        // Update the count down every 1 second
-        var x = setInterval(function() {
-
-            // Get today's date and time
-            var now = new Date().getTime();
-
-            // Find the distance between now and the count down date
-            var distance = countDownDate - now;
-
-            // Time calculations for days, hours, minutes and seconds
-            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            // Display the result in the element with id="demo"
-            document.getElementById("timing").innerHTML = "Time remaining : " + days + "d " + hours + "h " +
-                minutes + "m " + seconds + "s ";
-
-            // If the count down is finished, write some text
-            if (distance < 0) {
-                clearInterval(x);
-                document.getElementById("timing").innerHTML = "Streak Duration Elapsed! 🙂";
-                document.getElementById('time-note').remove();
-                document.getElementById('alert').classList.remove('alert-success');
-                document.getElementById('tool-tipp').classList.remove('disabled');
-
-                document.getElementById('alert').classList.add('alert-danger');
-            }
-        }, 1000);
-    </script>
-@endsection
+                    document.getElementById('alert').classList.add('alert-danger');
+                }
+            }, 1000);
+        </script>
+    @endsection

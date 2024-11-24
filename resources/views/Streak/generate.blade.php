@@ -161,6 +161,31 @@
                     height: auto;
                 }
             }
+
+
+
+
+            /* Adjust the offcanvas width for mobile */
+            @media (max-width: 992px) {
+                .offcanvas {
+                    width: 300px !important;
+                }
+            }
+
+            /* Style adjustments for the toggle button */
+            .btn-primary.position-fixed {
+                z-index: 1030;
+            }
+
+            /* Optional: Style adjustments for the timeline cards inside offcanvas */
+            .offcanvas .card {
+                border-radius: 8px;
+                margin-bottom: 1rem;
+            }
+
+            .offcanvas .card-body {
+                padding: 1rem;
+            }
         </style>
     @endpush
 
@@ -179,6 +204,59 @@
                 {{ \App\Helper\story_annoucement($streak) }}
 
             </h5>
+
+
+            <!-- Add this button just before your main content div -->
+            <button class="btn btn-primary d-lg-none position-fixed start-0 top-0 mt-3 ms-3" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#timelineOffcanvas" aria-controls="timelineOffcanvas">
+                <i class="bx bx-menu"></i>
+            </button>
+
+            <!-- Add this offcanvas element after the button -->
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="timelineOffcanvas"
+                aria-labelledby="timelineOffcanvasLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="timelineOffcanvasLabel">Timeline</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    @foreach ($timeline as $timelinePerWeek)
+                        <div class="card mb-4 most-engaged-tweet">
+                            <div class="card-body">
+                                <div class="border-end">
+                                    <ul class="list-unstyled align-items-center">
+                                        <a href="{{ route('streak.generate-story-timeline', [
+                                            'urlSlug' => $streak->url_slug,
+                                            'startDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['start_date']),
+                                            'endDate' => preg_replace('/[\s,]+/', '-', $timelinePerWeek['end_date']),
+                                        ]) }}"
+                                            class="text-secondary">
+                                            <li class="align-bottom mb-4">
+                                                {{ $timelinePerWeek['start_date'] }}
+                                                <i class="bx bx-right-arrow-alt"></i>
+                                                {{ $timelinePerWeek['end_date'] }}
+                                            </li>
+                                        </a>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Modify your existing timeline column to be hidden on mobile -->
+            <div class="col-3 d-none d-lg-block">
+                <!-- Your existing timeline content -->
+                @foreach ($timeline as $timelinePerWeek)
+                    <div class="card mb-4 most-engaged-tweet mt-4 bg-dar">
+                        <div class="card-body">
+                            <!-- ... rest of your existing timeline content ... -->
+                        </div>
+                    </div>
+                @endforeach
+            </div>
 
             <div class="row">
                 @foreach ($timeline as $timelinePerWeek)
@@ -202,6 +280,8 @@
                                                 <i class="bx bx-right-arrow-alt"> </i>
                                                 {{ $timelinePerWeek['end_date'] }}
                                             </li>
+
+
                                         </a>
 
                                     </ul>
