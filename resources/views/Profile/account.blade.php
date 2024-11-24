@@ -74,7 +74,7 @@
                             <div class="mb-3 col-md-6">
                                 <label for="email" class="form-label">X (formerly Twitter ) Username</label>
                                 <input class="form-control" type="text" id="username" name="username"
-                                    value="{{ $userDetails['username'] }}" placeholder="x-username will be available when you authorize your X(twitter) account " disabled />
+                                    value="{{ $userDetails['x_username'] }}" placeholder="x-username will be available when you authorize your X(twitter) account " disabled />
 
                             </div>
                         </div>

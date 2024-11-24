@@ -24,7 +24,7 @@ class StreakController extends Controller
     public function viewStreak($urlSlug)
     {
 
-    
+
         ['overview' => $overview, 'streak' => $streak, 'streakTweets' => $streakTweets] = $this->streakService->viewStreak($urlSlug);
 
 
@@ -60,7 +60,13 @@ class StreakController extends Controller
     {
         $streakStory = $this->streakService->streakStory($urlSlug, $request);
 
-        return view('Streak.generate', $streakStory);
+
+
+        if (Auth::check()) {
+            return view('Streak.Generate.generate', $streakStory);
+        } else {
+            return view('Streak.Generate.guest-generate', $streakStory);
+        }
     }
 
 
