@@ -15,13 +15,13 @@ class Kernel extends ConsoleKernel
         // $schedule->command('inspire')->hourly();
 
 
+        if (config('app.env') == 'prod') {
 
             $schedule->command('queue:work --stop-when-empty')
-            
-                ->everyFiveMinutes()
+                ->everyMinute()
 
                 ->withoutOverlapping();
-        
+        }
     }
 
     /**
