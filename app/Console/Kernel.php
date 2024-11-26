@@ -17,8 +17,7 @@ class Kernel extends ConsoleKernel
 
         if (config('app.env') == 'prod') {
 
-            $schedule->command('queue:restart')
-                ->everyFiveMinutes();
+      
 
             $schedule->command('queue:work --stop-when-empty')
                 ->everyMinute()
