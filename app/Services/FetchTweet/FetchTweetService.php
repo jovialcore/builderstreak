@@ -19,15 +19,11 @@ class FetchTweetService
     public function fetchTweets()
     {
 
-
-
         if ($users = $this->usersNeedsTweets()) {
 
             foreach ($users as $user) {
 
-          
-
-                return $this->searchResults(streak: $user->streaks[0], username: $user->x_username);
+                return $this->searchResults(streak: $user->streaks, username: $user->x_username);
             }
         } else {
 
@@ -45,7 +41,7 @@ class FetchTweetService
                 ->where('user_id', Auth::id())
                 ->whereDate('start_date', '<=', $date)
                 ->whereDate('end_date', '>', $date);
-        })->where('id', Auth::id())->get();
+        })->where('id', Auth::id())->first();
     }
 
     private function usersNeedsTweets(): Collection|bool
