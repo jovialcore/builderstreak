@@ -15,6 +15,8 @@ return new class extends PulseMigration
             return;
         }
 
+        Schema::defaultStringLength(191);
+
         Schema::create('pulse_values', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('timestamp');
