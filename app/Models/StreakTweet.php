@@ -9,12 +9,12 @@ class StreakTweet extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['tweet_id'];
     protected $casts  = [
         'tweet_media' => 'array',
         'threads' => 'array',
         'entities' => 'array',
         'quoted_status' => 'array',
-         'tweet_created_at' => 'date'
+        'tweet_created_at' => 'date'
     ];
-
 }

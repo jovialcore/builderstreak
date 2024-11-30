@@ -22,7 +22,8 @@ return new class extends Migration
             $table->longText('description')->nullable();
             $table->tinyText('url_slug');
             $table->integer('status')->default(1);
-            $table->integer('sharable')->default(0);
+            $table->integer('sharable')->default(1);
+            $table->integer('first_time')->default(0);
 
             $table->json('hashtags'); // default hastag to monitor
 
