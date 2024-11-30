@@ -101,6 +101,7 @@ trait FetchTweetTrait
 
     public function saveToDb(array $tweetData, Streak $streak)
     {
+        
 
         foreach ($tweetData as $tweet) {
 

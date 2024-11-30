@@ -6,8 +6,9 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Schema;
-
-
+use Illuminate\Support\Facades\Gate;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,11 +28,14 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         if (config('app.env') !== 'local') {
-    
+
             URL::forceScheme('https');
         }
 
         Schema::defaultStringLength(191);
 
+        Gate::define('viewPulse', function (User $user) {
+            return $user->email == 'chidideveloper@gmail.com';
+        });
     }
 }

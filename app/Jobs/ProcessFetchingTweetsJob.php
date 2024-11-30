@@ -8,8 +8,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
 
-class ProcessFetchingTweets implements ShouldQueue
+class ProcessFetchingTweetsJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
@@ -26,6 +27,8 @@ class ProcessFetchingTweets implements ShouldQueue
      */
     public function handle(): void
     {
+
+    
         (new FetchTweetService)->fetchTweets();
     }
 }

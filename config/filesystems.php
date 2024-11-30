@@ -44,9 +44,6 @@ return [
             'throw' => false,
         ],
 
-        'links' => [
-            public_path('storage') => storage_path('app/public'),
-        ],
 
         's3' => [
             'driver' => 's3',

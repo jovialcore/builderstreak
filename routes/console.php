@@ -20,7 +20,3 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-
-// shedule tweet fetcher to run every 20 mins
-
-Schedule::job(new ProcessFetchingTweets)->everyMinute();
