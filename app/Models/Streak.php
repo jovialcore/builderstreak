@@ -21,6 +21,10 @@ class Streak extends Model
 
     const NOT_X_AUTHORIZE = 0;
 
+    const FIRST_TIME = 0;
+
+    const NOT_FIRST_TIME = 1;
+
     use HasFactory;
 
     protected $fillable = ['social_media_platform', 'description', 'name', 'end_date', 'hashtags'];

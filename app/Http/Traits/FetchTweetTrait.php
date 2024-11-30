@@ -5,12 +5,14 @@ namespace App\Http\Traits;
 use App\Models\Streak;
 use App\Models\StreakTweet;
 use App\Models\TweetFetcherLogger;
+use App\Notifications\FirstStreakNotification;
 use Carbon\Carbon;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 trait FetchTweetTrait
 {
@@ -55,14 +57,12 @@ trait FetchTweetTrait
     }
 
 
-
-
     private function buildTweetSearchUrl(Streak $streak, $username,  string $type = 'Latest'): string
     {
 
         return self::SEARCH_TWEET_URL . $username
             . '+' . $streak->hashtags
-            . '+since%3A' .  $this->getLastFetchDateForStreak($streak) // start date $this->getLastFetchDateForStreak($streak)
+            . '+since%3A' .  $streak->start_date // start date $this->getLastFetchDateForStreak($streak)
             . '+until%3A' . $streak->end_date // end_date range for search 
             . '+-filter%3Areplies&type=' . $type;
     }
@@ -90,7 +90,7 @@ trait FetchTweetTrait
 
             $cursor = $this->isCursorable($response);
         } while ($cursor);
-        
+
 
         return $this->saveToDb($tweetData, $streak) ? 'let him cook 👨‍🍳' : 'pheww ';
     }
@@ -101,20 +101,27 @@ trait FetchTweetTrait
 
     public function saveToDb(array $tweetData, Streak $streak)
     {
-        
+
 
         foreach ($tweetData as $tweet) {
 
 
-            $streakTweet = new StreakTweet();
+            $streakTweetQuery = new StreakTweet();
 
             $tweetConversationUrl = 'https://api.socialdata.tools/twitter/thread/' . $tweet['id'];
+
+
+            $streakTweet = StreakTweet::firstOrNew(['tweet_id' => $tweet['id']]);
+
 
 
             if ($this->getThreads($tweetConversationUrl) != []) {
 
                 $streakTweet->threads = json_encode($this->getThreads($tweetConversationUrl));
+            } else {
+                $streakTweet->threads = null;
             }
+
 
 
             $streakTweet->tweet_id = $tweet['id'];
@@ -167,11 +174,11 @@ trait FetchTweetTrait
             $streakTweet->save();
         };
 
+        Log::info($streak->first_time);
 
-
-        // send an email or trigger
-        $this->log($streak->id, Carbon::now()->format('Y-m-d H:i:s'));
+        $this->isFirsTimeFetchingTrails($streak);
     }
+
 
 
 
@@ -197,28 +204,20 @@ trait FetchTweetTrait
         return false;
     }
 
-
-    public function log(int $streak_id, string $date): void
+    private function isFirsTimeFetchingTrails(Streak $streak): void
     {
-        $logger = new TweetFetcherLogger;
-        $logger->streak_id = $streak_id;
-        $logger->last_fetched = $date;
-        $logger->save();
-    }
 
+        if ($streak->first_time == Streak::FIRST_TIME) {
 
+            $streak->first_time =  Streak::NOT_FIRST_TIME;
 
-    public function getLastFetchDateForStreak(Streak $streak): string
-    {
-        $logger = TweetFetcherLogger::where('streak_id', $streak->id)
-            ->latest('last_fetched')
-            ->first();
+            $streak->save();
 
-        if (!$logger) {
+            $user = $streak->user;
 
-            return $streak->start_date;
+             Log::info('the user was notified');
+
+            $user->notify(new FirstStreakNotification($streak));
         }
-
-        return Carbon::parse($logger->last_fetched)->addDay()->format('Y-m-d');
     }
 }

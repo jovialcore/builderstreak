@@ -25,6 +25,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+
+
         Paginator::useBootstrapFive();
 
         if (config('app.env') !== 'local') {
@@ -35,7 +37,8 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
 
         Gate::define('viewPulse', function (User $user) {
-            return $user->email == 'chidideveloper@gmail.com';
+
+            return in_array($user->email, ['chidideveloper@gmail.com', 'jollydosky@gmail.com']) ?? false;
         });
     }
 }
