@@ -1,5 +1,7 @@
 <?php
 use function App\Helper\streak_url_slug;
+
+$streakUrl =      streak_url_slug();
 ?>
 
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
@@ -84,7 +86,7 @@ use function App\Helper\streak_url_slug;
 
 
                 </li>
-                @isset(streak_url_slug())
+                @isset($streakUrl)
                     <li class="menu-item">
                         <a href="{{ route('streak.view', streak_url_slug()) }}" class="menu-link">
                             <div data-i18n="Analytics">View Active Streak</div>
