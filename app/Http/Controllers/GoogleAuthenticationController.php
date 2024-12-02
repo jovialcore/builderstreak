@@ -84,6 +84,10 @@ class GoogleAuthenticationController extends Controller
 
     public function continueWithGoogle()
     {
+
+        if (Auth::check()) {
+            return redirect()->route('home');
+        }
         return view('auth.x-authorize');
     }
 }
