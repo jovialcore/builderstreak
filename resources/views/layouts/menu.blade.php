@@ -84,11 +84,14 @@ use function App\Helper\streak_url_slug;
 
 
                 </li>
-                <li class="menu-item">
-                    <a href="{{ route('streak.view', streak_url_slug()) }}" class="menu-link">
-                        <div data-i18n="Analytics">View Active Streak</div>
-                    </a>
-                </li>
+                @isset(streak_url_slug())
+                    <li class="menu-item">
+                        <a href="{{ route('streak.view', streak_url_slug()) }}" class="menu-link">
+                            <div data-i18n="Analytics">View Active Streak</div>
+                        </a>
+                    </li>
+                @endisset
+
             </ul>
         </li>
 
