@@ -46,7 +46,6 @@ Route::prefix('/auth')->name('auth.')->group(function () {
     Route::get('/authorize', [App\Http\Controllers\GoogleAuthenticationController::class, 'continueWithGoogle'])->name('continueWithGoogle');
 });
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 
 Route::prefix('/streak')->name('streak.')->group(function () {
@@ -62,6 +61,9 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
 
     Route::prefix('/streak')->name('streak.')->group(function () {
 
