@@ -27,8 +27,7 @@ class GoogleAuthenticationController extends Controller
 
     public function callback()
     {
-        $userResponse = Socialite::driver('google')->user();
-
+        $userResponse = Socialite::driver('google')->stateless()->user();
 
         $user = User::where('email', $userResponse->getEmail())->first();
 
