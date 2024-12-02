@@ -57,7 +57,7 @@ if (!function_exists('streak_url_slug')) {
         if (Auth::check()) {
             return Streak::where('user_id', Auth::id())
                 ->where('status', Streak::ACTIVE)
-                ->first()->url_slug;
+                ->first()->url_slug ?? null;
         }
 
         return null;
