@@ -26,7 +26,7 @@ class FetchTweetService
             foreach ($users as $user) {
 
                 Log::info('searching the whole bunch of stuff ');
-                return $this->searchResults(streak: $user->streaks[0], username: $user->x_username);
+                $this->searchResults(streak: $user->streaks[0], username: $user->x_username);
             }
         } else {
 

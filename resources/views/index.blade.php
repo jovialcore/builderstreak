@@ -14,14 +14,14 @@
     <meta property="og:description"
         content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency.">
     <meta property="og:url" content="{{ config('app.url') }}">
-    <meta property="og:image" content="https://t4.ftcdn.net/jpg/07/08/47/75/240_F_708477508_DNkzRIsNFgibgCJ6KoTgJjjRZNJD4mb4.jpg">
+    <meta property="og:image" content="https://res.cloudinary.com/chidiebere/image/upload/v1733148184/Screenshot_from_2024-12-02_15-02-14.png">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="BuilderStreak - Track and Celebrate Your Building Journey">
     <meta name="twitter:description"
         content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency.">
-    <meta name="twitter:image" content="https://t4.ftcdn.net/jpg/07/08/47/75/240_F_708477508_DNkzRIsNFgibgCJ6KoTgJjjRZNJD4mb4.jpg">
+    <meta name="twitter:image" content="https://res.cloudinary.com/chidiebere/image/upload/v1733148184/Screenshot_from_2024-12-02_15-02-14.png">
 
     <!-- LinkedIn / WhatsApp -->
     <meta property="og:image:alt"

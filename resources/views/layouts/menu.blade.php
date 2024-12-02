@@ -1,3 +1,7 @@
+<?php
+use function App\Helper\streak_url_slug;
+?>
+
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
         <a href="{{ route('home') }}" class="app-brand-link">
@@ -77,9 +81,11 @@
                         <div data-i18n="CRM">Create Streak</div>
 
                     </a>
+
+
                 </li>
                 <li class="menu-item">
-                    <a href="" class="menu-link">
+                    <a href="{{ route('streak.view', streak_url_slug()) }}" class="menu-link">
                         <div data-i18n="Analytics">View Active Streak</div>
                     </a>
                 </li>
@@ -90,17 +96,18 @@
         <li class="menu-header small text-uppercase"><span class="menu-header-text">Profile & Settings</span></li>
         <!-- Cards -->
         <li class="menu-item">
-            <a href="{{route('account.index')}}" class="menu-link">
+            <a href="{{ route('account.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-user"></i>
                 <div data-i18n="Basic">Profile</div>
             </a>
         </li>
-        <li class="menu-item">
+
+        {{-- <li class="menu-item">
             <a href="{{route('account.billing')}}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-wallet "></i>
                 <div data-i18n="Basic">Subscription</div>
             </a>
-        </li>
+        </li> --}}
     </ul>
 </aside>
 <!-- / Menu -->

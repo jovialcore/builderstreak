@@ -9,7 +9,7 @@
         </p>
 
 
-        <a href="{{ route('streak.fetcher') }}"> Test fetching  </a>
+        {{-- <a href="{{ route('streak.fetcher') }}"> Test fetching  </a> --}}
     </div>
 @else
     <div class="alert alert-secondary " id="alert">
@@ -21,9 +21,9 @@
 
 
 
-    <a href="{{ route('streak.fetcher') }}"> Test fetching  </a>
+    {{-- <a href="{{ route('streak.fetcher') }}"> Test fetching  </a> --}}
 
-    
+
         <a class="btn btn-secondary btn-sm mt-3 disable" id="tool-tipp"
             href="{{ route('streak.story', $streak->url_slug) }}" style="color: white" ">See Streak Story 🤌
                     </a>
