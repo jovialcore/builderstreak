@@ -167,11 +167,11 @@
     <div class="row">
         <div class="col float">
 
-            @auth
+            {{-- @auth
 
                 @include('Streak. miscellaneous.share')
 
-            @endauth
+            @endauth --}}
 
 
             <h5 class="card-title me-auto"> <i class="bx bx-book-content me-2"></i>
@@ -183,7 +183,7 @@
             <div class="row">
                 @foreach ($timeline as $timelinePerWeek)
                     <!-- Start For desktop -->
-                    <div class="col-3 d-md-flex d-none">
+                    {{-- <div class="col-3 ">
                         <div class="card mb-4 most-engaged-tweet mt-3 bg-dar">
 
                             <div class="card-body ">
@@ -209,13 +209,13 @@
 
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                     <!-- End For desktop -->
 
 
 
                     <!-- Start For mobile -->
-                    <div class="accordion d-md-none mt-3" id="accordionExample">
+                    {{-- <div class="accordion d-md-none mt-3" id="accordionExample">
                         <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button" type="button" data-bs-toggle="collapse"
@@ -245,7 +245,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                     <!-- End For mobile -->
                 @endforeach
                 <div class="col-md-9  col-12 mx-auto mx-sm-auto">

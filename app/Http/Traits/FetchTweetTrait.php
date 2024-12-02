@@ -7,6 +7,7 @@ use App\Models\StreakTweet;
 use App\Models\TweetFetcherLogger;
 use App\Notifications\FirstStreakNotification;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;
@@ -29,7 +30,7 @@ trait FetchTweetTrait
     private function request(): PendingRequest
     {
 
-        return Http::withToken(config('services.social_data.key'));
+        return Http::withToken(config('services.social_data.key'))->retry('3', 300);
     }
 
     private function searchTweet(string $url): null|array
@@ -69,44 +70,51 @@ trait FetchTweetTrait
 
 
 
-    public function searchResults(Streak $streak, string $username): string|null
+    public function searchResults(Streak $streak, string $username): void
     {
 
-        $url = $this->buildTweetSearchUrl($streak, $username);
+        try {
 
-        $tweetData = [];
+            Log::info('this is the user name is ' . $username);
 
-        $cursor = null;
+            $url = $this->buildTweetSearchUrl($streak, $username);
 
-        do {
-            // cursor is our switch 💡. it is null by default so this part will definitely not run at first--even though it is the first 
-            if ($cursor) {
-                $url =  $this->getUrlForCursoredTweets($url, $cursor);
-            }
+            $tweetData = [];
 
-            $response = $this->searchTweet($url);
+            $cursor = null;
 
-            $tweetData = array_merge($tweetData, $response['tweets']);
+            do {
+                // cursor is our switch 💡. it is null by default so this part will definitely not run at first--even though it is the first 
+                if ($cursor) {
+                    $url =  $this->getUrlForCursoredTweets($url, $cursor);
+                }
 
-            $cursor = $this->isCursorable($response);
-        } while ($cursor);
+                $response = $this->searchTweet($url);
 
 
-        return $this->saveToDb($tweetData, $streak) ? 'let him cook 👨‍🍳' : 'pheww ';
+                $tweetData = array_merge($tweetData, $response['tweets']);
+
+                $cursor = $this->isCursorable($response);
+            } while ($cursor);
+
+            $this->saveToDb($tweetData, $streak);
+
+            Log::info('I was sccuessful');
+        } catch (\Throwable $th) {
+
+            Log::error($th->getMessage());
+        }
     }
 
 
 
 
 
-    public function saveToDb(array $tweetData, Streak $streak)
+    public function saveToDb(array $tweetData, Streak $streak): void
     {
 
 
         foreach ($tweetData as $tweet) {
-
-
-            $streakTweetQuery = new StreakTweet();
 
             $tweetConversationUrl = 'https://api.socialdata.tools/twitter/thread/' . $tweet['id'];
 
@@ -215,7 +223,7 @@ trait FetchTweetTrait
 
             $user = $streak->user;
 
-             Log::info('the user was notified');
+            Log::info('the user was notified');
 
             $user->notify(new FirstStreakNotification($streak));
         }

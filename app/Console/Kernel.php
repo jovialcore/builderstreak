@@ -6,6 +6,7 @@ use App\Jobs\ProcessFetchingTweetsJob;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
+
 class Kernel extends ConsoleKernel
 {
     /**
@@ -14,17 +15,24 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
 
+            
         if (config('app.env') === 'prod') {
+
+            $schedule->command('queue:restart')
+            ->everyMinute()
+
+            ->withoutOverlapping();
 
             $schedule->command('queue:work --stop-when-empty')
                 ->everyMinute()
 
                 ->withoutOverlapping();
+
+
+
         }
 
 
-        $schedule->job(new ProcessFetchingTweetsJob())
-            ->everyFiveMinutes();
     }
 
     /**

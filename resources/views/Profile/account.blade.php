@@ -6,17 +6,17 @@
             @include('Alerts.session-alert')
 
 
-            <ul class="nav nav-pills flex-column flex-md-row mb-3">
+            {{-- <ul class="nav nav-pills flex-column flex-md-row mb-3">
                 <li class="nav-item">
                     <a class="nav-link btn-secondary text-white" href="javascript:void(0);"><i class="bx bx-user me-1"></i>
-                        Account</a>
+                        Profile</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('account.billing') }}"><i class="bx  bx-wallet me-1"></i>
                         Subscriptions</a>
                 </li>
 
-            </ul>
+            </ul> --}}
             <div class="card mb-4">
                 <h5 class="card-header">Profile Details</h5>
                 <!-- Account -->
