@@ -69,8 +69,10 @@ class StreakService
         $streakQuery = $this->establishQueryForStreakStory();
 
         $streak = $streakQuery->where('url_slug', $urlSlug)->with('streakTweets', function ($queryBuilder) {
-            $queryBuilder->orderBy('tweet_created_at');
+            $queryBuilder;
         })->first();
+
+
 
         $streakTweets = $streak->streakTweets(function ($queryBuilder) {
             return $queryBuilder->orderBy('created_at', 'asc');
