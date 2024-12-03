@@ -189,7 +189,7 @@
             </h5>
 
             <div class="row">
-                @foreach ($timeline as $timelinePerWeek)
+                {{-- @foreach ($timeline as $timelinePerWeek)
                     <!-- Start For desktop -->
                     <div class="col-3 d-md-flex d-none">
                         <div class="card mb-4 most-engaged-tweet mt-3 bg-dar">
@@ -254,7 +254,7 @@
                         </div>
                     </div>
                     <!-- End For mobile -->
-                @endforeach
+                @endforeach --}}
                 <div class="col-md-9  col-12 mx-auto mx-sm-auto">
 
 

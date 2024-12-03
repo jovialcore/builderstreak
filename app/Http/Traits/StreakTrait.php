@@ -38,7 +38,7 @@ trait StreakTrait
             $streakQuery = $streakQuery->where('user_id', $authId);
         } else {
 
-            $streakQuery = $streakQuery->where('sharable', Streak::IS_SHARABLE)->whereNotNull('sharable_activity_timestamp');
+            $streakQuery = $streakQuery->where('sharable', Streak::IS_SHARABLE);
         }
 
         $streak = $streakQuery->where('url_slug', $urlSlug)
@@ -74,7 +74,7 @@ trait StreakTrait
             return $streakQuery->where('user_id', Auth::id());
         } else {
 
-            return $streakQuery->where('sharable', Streak::IS_SHARABLE)->whereNotNull('sharable_activity_timestamp');
+            return $streakQuery->where('sharable', Streak::IS_SHARABLE);
         }
     }
 

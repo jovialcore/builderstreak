@@ -13,6 +13,12 @@
     <meta name="description"
         content="Document your building journey with Builder Streak. Track, share, and celebrate your creative progress. Whether you're coding for 100 days or building in public, leave an inspiring trail that showcases your growth." />
 
+
+        <!--- Favicon -->
+        <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.png" />
+
+
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ config('app.url') }}" />
