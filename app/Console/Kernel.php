@@ -18,7 +18,7 @@ class Kernel extends ConsoleKernel
             
         if (config('app.env') === 'prod') {
 
-            $schedule->command('queue:work queue:work --timeout=180 --tries=30 --stop-when-empty')
+            $schedule->command('queue:work --timeout=180 --tries=30 --stop-when-empty')
                 ->everyMinute()
 
                 ->withoutOverlapping();
