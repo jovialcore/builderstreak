@@ -23,4 +23,4 @@ Artisan::command('inspire', function () {
 
 
 Schedule::job(new ProcessFetchingTweetsJob())
-->hourly();
+->everyFiveMinutes();
