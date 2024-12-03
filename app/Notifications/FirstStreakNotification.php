@@ -8,7 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class FirstStreakNotification extends Notification 
+class FirstStreakNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -19,7 +19,10 @@ class FirstStreakNotification extends Notification
      */
     public function __construct(protected Streak $streak)
     {
-        //
+
+        // $this->onConnection('redis');
+
+        // $this->onQueue('emails');
     }
 
     /**

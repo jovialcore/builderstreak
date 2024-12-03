@@ -9,9 +9,13 @@
             content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
     
         <title>BuilderStreak</title>
+
+
     
         <meta name="description" content="Document your building journey with Builder Streak. Track, share, and celebrate your creative progress. Whether you're coding for 100 days or building in public, leave an inspiring trail that showcases your growth." />
     
+        <meta http-equiv="refresh" content="{{ config('session.lifetime') * 60 }}">
+        
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website" />
         <meta property="og:url" content="{{config('app.url')}}" />
