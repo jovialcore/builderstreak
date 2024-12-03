@@ -8,20 +8,24 @@
     <meta name="description"
         content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency." />
 
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.png" />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="BuilderStreak - Track and Celebrate Your Building Journey">
     <meta property="og:description"
         content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency.">
     <meta property="og:url" content="{{ config('app.url') }}">
-    <meta property="og:image" content="https://res.cloudinary.com/chidiebere/image/upload/v1733148184/Screenshot_from_2024-12-02_15-02-14.png">
+    <meta property="og:image"
+        content="https://res.cloudinary.com/chidiebere/image/upload/v1733148184/Screenshot_from_2024-12-02_15-02-14.png">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="BuilderStreak - Track and Celebrate Your Building Journey">
     <meta name="twitter:description"
         content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency.">
-    <meta name="twitter:image" content="https://res.cloudinary.com/chidiebere/image/upload/v1733148184/Screenshot_from_2024-12-02_15-02-14.png">
+    <meta name="twitter:image"
+        content="https://res.cloudinary.com/chidiebere/image/upload/v1733148184/Screenshot_from_2024-12-02_15-02-14.png">
 
     <!-- LinkedIn / WhatsApp -->
     <meta property="og:image:alt"
@@ -160,7 +164,7 @@
                         <a class="nav-link" href="#pricing">Pricing</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-primary ms-2" href="#signup">Start a free trial</a </li>
+                        <a class="btn btn-primary ms-2" href="{{ asset('images/Landing/pop.png') }}">Get Started </a </li>
                 </ul>
             </div>
         </div>
@@ -173,14 +177,14 @@
                 <div class="col-lg-6">
                     <h1 class="display-4  display-sm-7 fw-bold mb-4 text-dark text-center text-sm-start">Document Your
                         Building Journey</h1>
-                    <p class="lead mb-4 text-dark text-center text-md-start">Track, share, and celebrate your creative
+                    <p class="lead mb-4 text-dark text-center text-md-start">Automatically Track, share, and celebrate
+                        your creative
                         progress. Whether you're
                         coding for
                         100 days or building in public, leave a trail that inspires.</p>
                     <div class="d-flex gap-3 ">
                         <a href="{{ route('auth.continueWithGoogle') }}"
-                            class="btn btn-primary mx-auto mx-md-0 ms-md-start"> Start
-                            documenting your journey
+                            class="btn btn-primary mx-auto mx-md-0 ms-md-start"> Get started
                             ✍️</a>
                     </div>
                 </div>
@@ -240,11 +244,14 @@
                         <h3 class="fw-bold">Starter</h3>
                         <div class="h2 mb-3">Free</div>
                         <ul class="list-unstyled">
-                            <li class="mb-2">✓ Basic journey tracking</li>
+                            <li class="mb-2">✓ Journey tracking</li>
                             <li class="mb-2">✓ Public timeline</li>
-                            <li class="mb-2">✓ Twitter integration</li>
+                            <li class="mb-2">✓ X( formerly twitter ) integration</li>
+                            <li class="mb-2">✓ Reach a potential audience</li>
+                            <li class="mb-2">✓ Sharable Profle handles</li>
+
                         </ul>
-                        <a href="#signup" class="btn btn-outline-primary w-100">Get Started</a>
+                        <a href="{{ route('auth.continueWithGoogle') }}" class="btn btn-primary w-100">Get Started</a>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -256,8 +263,9 @@
                             <li class="mb-2">✓ AI-powered feedback</li>
                             <li class="mb-2">✓ Analytics dashboard</li>
                             <li class="mb-2">✓ Custom hashtag tracking</li>
+                            <li class="mb-2">✓ and more</li>
                         </ul>
-                        <a href="#signup" class="btn btn-primary w-100">Start Free Trial</a>
+                        <button href="#signup" class="btn btn-outline-primary w-100" disabled>Coming soon...</button>
                     </div>
                 </div>
             </div>

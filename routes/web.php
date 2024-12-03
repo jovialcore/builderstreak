@@ -30,8 +30,13 @@ Route::get('/something-went-wrong', function () {
 })->name('500');
 
 
+Auth::routes([
+    'login' => false,
+    'register' => false, 
+    'reset' => false, 
+    'verify' => false, 
+]);
 
-Auth::routes();
 
 
 
