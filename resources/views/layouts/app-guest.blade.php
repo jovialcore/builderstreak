@@ -13,11 +13,8 @@
     <meta name="description"
         content="Document your building journey with Builder Streak. Track, share, and celebrate your creative progress. Whether you're coding for 100 days or building in public, leave an inspiring trail that showcases your growth." />
 
-
-        <!--- Favicon -->
-        <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.png" />
-
-
+    <!--- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.png" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -25,7 +22,8 @@
     <meta property="og:title" content="Builder Streak | Dashboard" />
     <meta property="og:description"
         content="Document your building journey with Builder Streak. Track, share, and celebrate your creative progress, and leave an inspiring trail that motivates others." />
-    <meta property="og:image" content="{{ asset('assets/img/seoMetaa/preview-banner.png') }}" />
+    <meta property="og:image"
+        content="https://res.cloudinary.com/chidiebere/image/upload/v1733148184/Screenshot_from_2024-12-02_15-02-14.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -33,10 +31,9 @@
     <meta property="twitter:title" content="BuilderStreak" />
     <meta property="twitter:description"
         content="Document your building journey with Builder Streak. Share and celebrate your creative progress, inspiring others with your trail." />
-    <meta property="twitter:image" content="{{ asset('assets/img/seoMetaa/preview-banner.png') }}" />
+    <meta property="twitter:image"
+        content="https://res.cloudinary.com/chidiebere/image/upload/v1733148184/Screenshot_from_2024-12-02_15-02-14.png" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,7 +80,7 @@
         body {
             background: #f5f5f9;
 
-        
+
 
         }
 
@@ -124,20 +121,21 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{{config('app.url')}}#features">Features</a>
+                        <a class="nav-link" href="{{ config('app.url') }}#features">Features</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{config('app.url')}}#pricing">Pricing</a>
+                        <a class="nav-link" href="{{ config('app.url') }}#pricing">Pricing</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-primary ms-2" href="{{ route('auth.continueWithGoogle') }}">Start a free trial</a </li>
+                        <a class="btn btn-primary ms-2" href="{{ route('auth.continueWithGoogle') }}">Start a free
+                            trial</a </li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <!-- Layout wrapper -->
-    <div class="layout-wrapper layout-content-navbar " >
+    <div class="layout-wrapper layout-content-navbar ">
         <div class="layout-container">
 
 
@@ -169,7 +167,8 @@
             <div class="row">
                 <div class="col-lg-4 mb-4">
                     <h5 class="fw-bold">BuilderStreak</h5>
-                    <p class="guest-text-color-footer">Document, track, and share your building journey with the world.</p>
+                    <p class="guest-text-color-footer">Document, track, and share your building journey with the world.
+                    </p>
                 </div>
                 <div class="col-lg-2 mb-4">
                     <h5 class="fw-bold">Product</h5>
