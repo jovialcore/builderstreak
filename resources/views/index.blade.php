@@ -276,11 +276,11 @@
     <footer class="footer">
         <div class="container">
             <div class="row">
-                <div class="col-lg-4 mb-4">
+                <div class="col-lg-6 mb-4">
                     <h5 class="fw-bold">BuilderStreak</h5>
                     <p class="text-muted">Document, track, and share your building journey with the world.</p>
                 </div>
-                <div class="col-lg-2 mb-4">
+                <div class="col-lg-3 mb-4">
                     <h5 class="fw-bold">Product</h5>
                     <ul class="list-unstyled">
                         <li><a href="#" class="text-muted text-decoration-none">Features</a></li>
@@ -288,22 +288,22 @@
                         <li><a href="#" class="text-muted text-decoration-none">FAQ</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-2 mb-4">
+                <div class="col-lg-3 mb-4">
                     <h5 class="fw-bold">Company</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#" class="text-muted text-decoration-none">About</a></li>
+                        <li><a href="https://x.com/jovial_core/status/1835700098786881912" class="text-muted text-decoration-none">About</a></li>
                         <li><a href="#" class="text-muted text-decoration-none">Blog</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Contact</a></li>
+                        <li><a href="https://x.com/jovial_core" class="text-muted text-decoration-none">Contact</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-4 mb-4">
+                {{-- <div class="col-lg-4 mb-4">
                     <h5 class="fw-bold">Stay Updated</h5>
                     <p class="text-muted">Get the latest updates about BuilderStreak</p>
                     <div class="input-group">
                         <input type="email" class="form-control" placeholder="Enter your email">
                         <button class="btn btn-primary">Subscribe</button>
                     </div>
-                </div>
+                </div> --}}
             </div>
             <hr>
             <div class="row">
