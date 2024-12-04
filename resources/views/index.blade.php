@@ -164,7 +164,7 @@
                         <a class="nav-link" href="#pricing">Pricing</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-primary ms-2" href="{{ asset('images/Landing/pop.png') }}">Get Started </a </li>
+                        <a class="btn btn-primary ms-2" href="https://builderstreak.kit.com/2541d6017f">Join Waitlist </a </li>
                 </ul>
             </div>
         </div>
@@ -183,9 +183,9 @@
                         coding for
                         100 days or building in public, leave a trail that inspires.</p>
                     <div class="d-flex gap-3 ">
-                        <a href="{{ route('auth.continueWithGoogle') }}"
-                            class="btn btn-primary mx-auto mx-md-0 ms-md-start"> Get started
-                            ✍️</a>
+                        <a href="https://builderstreak.kit.com/2541d6017f"
+                            class="btn btn-primary mx-auto mx-md-0 ms-md-start"> Join Waitlist.
+                            ✋</a>
                     </div>
                 </div>
                 <div class="col-lg-6 d-none d-lg-flex">
@@ -251,7 +251,7 @@
                             <li class="mb-2">✓ Sharable Profle handles</li>
 
                         </ul>
-                        <a href="{{ route('auth.continueWithGoogle') }}" class="btn btn-primary w-100">Get Started</a>
+                        <a href="https://builderstreak.kit.com/2541d6017f" class="btn btn-primary w-100">Join Waitlist </a>
                     </div>
                 </div>
                 <div class="col-md-4">
