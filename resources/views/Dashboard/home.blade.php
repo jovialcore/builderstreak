@@ -72,7 +72,7 @@
 
                         <div class="d-flex align-items-center flex-grow-1 justify-content-center"
                             style="border: 4px solid ed">
-                            <span> Progress :</span>
+                            <span> Progress:</span>
                             <h3 class="card-title text-nowrap mb-0 ms-2">
                                 {{ $details['percentageLeft'] . '%' ?? 0 . '%' }}
 
