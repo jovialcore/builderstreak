@@ -3,7 +3,16 @@
     @push('custom-style')
         <style>
             .card-header {
-                line-height: 23px;
+                line-height: 28px;
+                font-size: 17px;
+
+            }
+
+            @media (min-width: 1024px) {
+                .card-header {
+                    font-size: 20px;
+                    /* Adjust this value to your preference */
+                }
             }
         </style>
     @endpush
@@ -15,7 +24,7 @@
             @include('Streak.View.Notice.tweet-start-notice')
             <div class="card mb-4">
 
-                <h5 class="card-header">All time recorded stats of engagments for this Streak, '{{ $streak->name }}'
+                <h5 class="card-header ">All time recorded stats of engagments for this Streak, '{{ $streak->name }}'
                 </h5>
                 <div class="card-body">
                     <div class="row gy-3">
@@ -75,25 +84,24 @@
             <div class="w-md-50 px-3 mt-md-4 ">
                 <a class="btn btn-secondary btn-sm w-100" id="tool-tipp"
                     href="{{ route('streak.story', $streak->url_slug) }}" style="color: white" ">See Full Streak Story 👉
-                </a>
-            </div>
+                        </a>
+                    </div>
 
-            </div>
-                            <div class="table-responsive text-nowrap">
-                                <table class="table table-borderless">
-                                    <thead>
-                                        <tr>
-                                            <th>Project</th>
-                                            <th>Comments</th>
-                                            <th> Likes </th>
-                                            <th> Quotes </th>
-                                            <th>Retweets</th>
-                                            <th>The tweet </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-
-                                             @foreach ($streakTweets as $streakTweat)
+                    </div>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="table table-borderless">
+                                            <thead>
+                                                <tr>
+                                                    <th>Project</th>
+                                                    <th>Comments</th>
+                                                    <th> Likes </th>
+                                                    <th> Quotes </th>
+                                                    <th>Retweets</th>
+                                                    <th>The tweet </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+            @foreach ($streakTweets as $streakTweat)
                     <tr>
                         <td>
                             <i class="bx bxl-twitter bx-sm text-dark me-3"></i>
