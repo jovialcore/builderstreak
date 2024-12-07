@@ -9,7 +9,9 @@
                     <ul>
                         Hi👋, Please note the following:
                         <li>Select an Ideal title for your streak. <i>E.g Launch an app </i></li>
-                        <li>We will use the #buildInPublic hashtag to monitor your streaks. <a href="www.google.com"> Learn
+                        <li>We will use the #buildInPublic hashtag to monitor your streaks. <a
+                                href="https://dev.to/jovialcore/builderstreak-how-streak-timeline-works-3if6"
+                                target="_blank"> Learn
                                 more.</a></li>
                     </ul>
                 </span>
