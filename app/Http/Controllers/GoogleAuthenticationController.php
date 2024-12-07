@@ -76,7 +76,7 @@ class GoogleAuthenticationController extends Controller
         }
 
 
-        return redirect()->intended('home');
+        return redirect()->intended('dashboard');
     }
 
 

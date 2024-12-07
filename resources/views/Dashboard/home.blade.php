@@ -17,7 +17,12 @@
                         streak.
                     </span>
                 @else
-                    You have no active streak.
+                    You have no active streak. Create one.
+
+                    <div class="mt-2">
+
+                        <a href="{{ route('streak.create') }}" class="btn btn-sm btn-primary">Create a streak 💪</a>
+                    </div>
                 @endif
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
@@ -84,8 +89,12 @@
                             <span> Progress:</span>
                             <h3 class="card-title text-nowrap mb-0 ms-1">
 
-                                <span class="{{ $details['percentageLeft'] == 100 ? 'text-success' : '' }}">
-                                    {{ $details['percentageLeft'] ?? 0 }}<span style="font-size: 16px">%</span></span>
+                                @if (isset($details['percentageLeft']))
+                                    <span class="{{ $details['percentageLeft'] == 100 ? 'text-success' : '' }}">
+                                        {{ $details['percentageLeft'] ?? 0 }}<span style="font-size: 16px">%</span></span>
+                                @else
+                                    0%
+                                @endif
                         </div>
                     </div>
                 </div>

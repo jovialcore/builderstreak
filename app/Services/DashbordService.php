@@ -38,6 +38,7 @@ class DashbordService
         $remainingDaysLeft = (int)   $totalDays - (int) floor($this->getRmainingDaysLeft($startDate));
 
         $totalDaysCompleted =  (int) floor($this->getRmainingDaysLeft($startDate));
+        
         $percentage = ($totalDaysCompleted  / $totalDays) * 100;
 
         $percentageLeft = (int) floor($percentage);
