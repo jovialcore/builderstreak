@@ -17,7 +17,7 @@
                         streak.
                     </span>
                 @else
-                    You have no active streak. Create one.
+                    You have no active streak. Create one
 
                     <div class="mt-2">
 
@@ -160,7 +160,7 @@
 
                         <div class="d-flex align-items-center flex-grow-1 justify-content-center"
                             style="border: 4px solid ed">
-                            <span>Total Days left:</span>
+                            <span>Days left:</span>
                             <h3 class="card-title text-nowrap mb-0 ms-2 text-danger">
                                 {{ $details['remainingDaysLeft'] ?? 0 }}
                             </h3>
@@ -235,8 +235,6 @@
                 <thead>
                     <tr>
                         <th>Streak Name</th>
-                        <th>Date Started</th>
-                        <th>Total Impressions </th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -249,10 +247,7 @@
                                     <i class="bx bx-trophy bx-sm text-danger me-3"></i>
                                     <span class="fw-medium">{{ $topStreak->name }}</span>
                                 </td>
-                                <td> -- </td>
-                                <td>
-
-                                    ---
+                            
                                     {{-- <ul class="list-unstyled users-list m-0 avatar-group d-flex align-items-center">
                                     <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top"
                                         class="avatar avatar-xs pull-up" title="Lilian Fuller">
@@ -267,7 +262,7 @@
                                         <img src="../assets/img/avatars/7.png" alt="Avatar" class="rounded-circle" />
                                     </li>
                                 </ul> --}}
-                                </td>
+                                
                                 <td>
                                     <div class="dropdown">
                                         <button type="button" class="btn p-0 dropdown-toggle hide-arrow"

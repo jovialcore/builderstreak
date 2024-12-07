@@ -1,7 +1,7 @@
 <?php
 use function App\Helper\streak_url_slug;
 
-$streakUrl =      streak_url_slug();
+$streakUrl = streak_url_slug();
 ?>
 
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
@@ -71,31 +71,34 @@ $streakUrl =      streak_url_slug();
             </a>
         </li>
 
-        <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-store"></i>
-                <div data-i18n="Dashboards">Streak Mgt</div>
+        @isset($streakUrl)
 
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="{{ route('streak.create') }}" class="menu-link">
-                        <div data-i18n="CRM">Create Streak</div>
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-store"></i>
+                    <div data-i18n="Dashboards">Streak Mgt</div>
 
-                    </a>
+                </a>
+                <ul class="menu-sub">
+                    @can('createStreak')
+                        <li class="menu-item">
+                            <a href="{{ route('streak.create') }}" class="menu-link">
+                                <div data-i18n="CRM">Create Streak</div>
+                            </a>
+                        </li>
+                    @endcan
 
-
-                </li>
-                @isset($streakUrl)
                     <li class="menu-item">
                         <a href="{{ route('streak.view', streak_url_slug()) }}" class="menu-link">
                             <div data-i18n="Analytics">View Active Streak</div>
                         </a>
                     </li>
-                @endisset
 
-            </ul>
-        </li>
+
+                </ul>
+            </li>
+
+        @endisset
 
         <!-- Components -->
         <li class="menu-header small text-uppercase"><span class="menu-header-text">Profile & Settings</span></li>
