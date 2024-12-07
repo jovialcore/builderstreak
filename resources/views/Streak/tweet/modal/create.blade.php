@@ -13,7 +13,7 @@
                             id="m-streak-duration"></span> )
                     </li>
                     <li>We will use the <strong>#buildInPublic</strong> hashtag to monitor your streaks. <a
-                            href="/official-blog/how-streaks-work">Learn
+                            href="https://dev.to/jovialcore/builderstreak-how-streak-timeline-works-3if6" target="_blank">Learn
                             more.</a></li>
 
                 </ul>

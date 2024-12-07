@@ -25,7 +25,7 @@ class DashbordService
             return false;
         }
 
-        $endDate = Carbon::parse($streak->end_date);
+        $startDate = Carbon::parse($streak->start_date);
 
         $topStreaks = $streakQuery->where('user_id', Auth::id())->get() ?? []; // this is bad. fix
 
@@ -35,13 +35,15 @@ class DashbordService
 
         $totalDays = $this->getTotalDays($streak);
 
-        $remainingDaysLeft = (int) floor($this->getRmainingDaysLeft($endDate));
+        $remainingDaysLeft = (int)   $totalDays - (int) floor($this->getRmainingDaysLeft($startDate));
 
-        $percentage = ($totalDays / $remainingDaysLeft) * 100;
+        $totalDaysCompleted =  (int) floor($this->getRmainingDaysLeft($startDate));
+        
+        $percentage = ($totalDaysCompleted  / $totalDays) * 100;
 
         $percentageLeft = (int) floor($percentage);
 
-  
+
 
 
         return compact('percentageLeft', 'remainingDaysLeft', 'totalDays', 'streakTiny', 'topStreaks');
@@ -50,19 +52,24 @@ class DashbordService
 
     private function getTotalDays(Streak $streak): string
     {
+
+
+
         $startDate = Carbon::parse($streak->start_date);
         $endDate = Carbon::parse($streak->end_date);
+
         $totalDays = (int) floor($startDate->diffInDays($endDate));
 
 
         return $totalDays;
     }
 
-    private function getRmainingDaysLeft(Carbon $endDate): string
+    private function getRmainingDaysLeft(Carbon $startDate): string
     {
         $todayDate = Carbon::now();
-        $endDate = Carbon::parse($endDate);
-        $remainingDays =     $todayDate->diffInDays($endDate);
+        $remainingDays = $startDate->diffInDays($todayDate);
+
+
         return $remainingDays;
     }
 }

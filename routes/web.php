@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Auth;
 Route::get('/', function () {
 
     return view('index');
-});
+})->name('index');
 
 
 
@@ -68,7 +68,7 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+    Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 
     Route::prefix('/streak')->name('streak.')->group(function () {
