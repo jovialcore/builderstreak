@@ -63,8 +63,17 @@
         <div class="col-sm-3 col-6 mb-4">
             <div class="card">
                 <div class="card-body">
-                    <div class="avatar mb-2 flex-grow-0 d-flex align-items-center" style="border: 3px solid rd">
-                        <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
+                    <div class=" mb-2 flex-grow-1 d-flex align-items-center">
+                        <div class="avatar">
+                            <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
+
+                        </div>
+                        <div class="flex-grow-1 text-end">
+                            <i class="bx bx-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-offset="0,4"
+                                data-bs-placement="top" data-bs-html="true"
+                                data-bs-original-title="<i class='bx bx-bulb bx-xs'></i> <span>Progress starting from the day you choose to start your streak before the last day. Turns 100% on the day streak ends.</span>">
+                            </i>
+                        </div>
                     </div>
 
                     <div class="card-title mb-0 d-flex align-items-center justify-content-between"
@@ -73,10 +82,10 @@
                         <div class="d-flex align-items-center flex-grow-1 justify-content-center"
                             style="border: 4px solid ed">
                             <span> Progress:</span>
-                            <h3 class="card-title text-nowrap mb-0 ms-2">
-                                {{ $details['percentageLeft'] . '%' ?? 0 . '%' }}
+                            <h3 class="card-title text-nowrap mb-0 ms-1">
 
-                            </h3>
+                                <span class="{{ $details['percentageLeft'] == 100 ? 'text-success' : '' }}">
+                                    {{ $details['percentageLeft'] ?? 0 }}<span style="font-size: 16px">%</span></span>
                         </div>
                     </div>
                 </div>
@@ -89,9 +98,19 @@
         <div class="col-sm-3 col-6 mb-4">
             <div class="card">
                 <div class="card-body">
-                    <div class="avatar mb-2 flex-grow-0 d-flex align-items-center" style="border: 3px solid rd">
-                        <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
+                    <div class=" mb-2 flex-grow-1 d-flex align-items-center">
+                        <div class="avatar">
+                            <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
+
+                        </div>
+                        <div class="flex-grow-1 text-end">
+                            <i class="bx bx-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-offset="0,4"
+                                data-bs-placement="top" data-bs-html="true"
+                                data-bs-original-title="<i class='bx bx-bulb  bx-xs'></i> <span>Total days from start date to end date.</span>">
+                            </i>
+                        </div>
                     </div>
+
 
                     <div class="card-title mb-0 d-flex align-items-center justify-content-between"
                         style="border: 3px solid gren">
@@ -113,8 +132,17 @@
         <div class="col-sm-3 col-6 mb-4">
             <div class="card">
                 <div class="card-body">
-                    <div class="avatar mb-2 flex-grow-0 d-flex align-items-center" style="border: 3px solid rd">
-                        <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
+                    <div class=" mb-2 flex-grow-1 d-flex align-items-center">
+                        <div class="avatar">
+                            <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
+
+                        </div>
+                        <div class="flex-grow-1 text-end">
+                            <i class="bx bx-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-offset="0,4"
+                                data-bs-placement="top" data-bs-html="true"
+                                data-bs-original-title="<i class='bx bx-bulb bx-xs'></i> <span>Days remaining before your streak is complete. </span>">
+                            </i>
+                        </div>
                     </div>
 
 
@@ -139,14 +167,25 @@
         <div class="col-sm-3 col-6 mb-4 ">
             <div class="card">
                 <div class="card-body">
-                    <div class="avatar mb-2 flex-grow-0 d-flex align-items-center" style="border: 3px solid rd">
-                        <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
+                    <div class=" mb-2 flex-grow-1 d-flex align-items-center">
+                        <div class="avatar">
+                            <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
+
+                        </div>
+                        <div class="flex-grow-1 text-end">
+                            <i class="bx bx-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-offset="0,4"
+                                data-bs-placement="top" data-bs-html="true"
+                                data-bs-original-title="<i class='bx bx-bulb bx-xs'></i> <span>Trails is our word for things like tweets or posts from X, linkedin, facebook, etc</span>">
+                            </i>
+                        </div>
                     </div>
+
+
                     <div class="card-title mb-0 d-flex align-items-center justify-content-between"
                         style="border: 3px solid gren">
                         <div class="d-flex align-items-center flex-grow-1 justify-content-center"
                             style="border: 4px solid ed">
-                            <span>Total tweets:</span>
+                            <span>Total trails:</span>
                             <h3 class="card-title text-nowrap mb-0 ms-2">
                                 {{ $details['streakTiny']->streak_tweets_count ?? 0 }}
                             </h3>
