@@ -3,15 +3,17 @@
 namespace App\Models;
 
 
-
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Streak extends Model
 {
 
     const ACTIVE = 1;
+
+    const INACTIVE = 0;
 
     const IS_SHARABLE = 1;
 
@@ -55,5 +57,13 @@ class Streak extends Model
         return $this->belongsTo(User::class);
     }
 
+    public static function hasActiveStreak()
+    {
+        return self::where('user_id', Auth::id())->where('status', Streak::ACTIVE)->exists();
+    }
 
+    public static function hasNoActiveStreak()
+    {
+        return self::where('user_id', Auth::id())->where('status', Streak::INACTIVE)->exists();
+    }
 }
