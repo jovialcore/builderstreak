@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Streak;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\URL;
@@ -39,6 +40,14 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('viewPulse', function (User $user) {
 
             return in_array($user->email, ['chidideveloper@gmail.com', 'jollydosky@gmail.com']) ?? false;
+        });
+
+
+        Gate::define('createStreak', function (User $user) {
+
+            // you need to pass the streak and not make a new call here tho but anyway
+            $v = Streak::hasNoActiveStreak() ?? false;
+
         });
     }
 }
