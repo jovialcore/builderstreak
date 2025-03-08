@@ -15,10 +15,9 @@ class BlogController extends Controller
     public function allPosts()
     {
         try {
-            // $allBlogPost =   $this->blogService->getAllBlogPost();
+            $allBlogPost =   $this->blogService->getAllBlogPost();
 
-            return view('Blog.index');
-
+            return view('Blog.index', compact('allBlogPost'));
         } catch (\Throwable $th) {
             throw $th;
             return redirect()->back()->with('error', 'Something went wrong. Please try again');
@@ -26,15 +25,15 @@ class BlogController extends Controller
     }
 
 
-    public function viewPost(Request $request)
+    public function viewPost(Request $request, Blog $post)
     {
-
+        
         try {
-            $blogPost =   $this->blogService->getBlogPost($request);
-
-            return view('blog.view', compact('blogPost'));
+            return view('Blog.view', compact('post'));
 
         } catch (\Throwable $th) {
+
+            throw $th;
             return redirect()->back()->with('error', 'Something went wrong. Please try again');
         }
     }

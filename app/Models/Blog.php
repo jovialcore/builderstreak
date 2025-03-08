@@ -7,11 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Blog extends Model
 {
 
+    protected $fillable = ['slug', 'content', 'title'];
 
-
-    
-    public function getRouteKey()
+    public function getRouteKeyName()
     {
-        return $this->slug;
+        return 'slug';
     }
 }

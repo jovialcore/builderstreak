@@ -70,7 +70,7 @@ Route::prefix('/blog')->name('blog.')->group(function(){
 
     Route::get('/posts', [App\Http\Controllers\BlogController::class, 'allPosts'])->name('allposts');
 
-    Route::get('/{slug}', [App\Http\Controllers\BlogController::class, 'viewPost'])->name('post');
+    Route::get('/{post}', [App\Http\Controllers\BlogController::class, 'viewPost'])->name('post');
 });
 Route::middleware('auth')->group(function () {
 
