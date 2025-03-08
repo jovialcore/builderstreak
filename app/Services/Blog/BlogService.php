@@ -16,6 +16,7 @@ class BlogService
 
     public function getBlogPost($request)
     {
+
         return Blog::where('slug', $request->slug)->first();
     }
 }
