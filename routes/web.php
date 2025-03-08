@@ -68,7 +68,7 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 Route::prefix('/blog')->name('blog.')->group(function(){
 
 
-    Route::get('/posts', [App\Http\Controllers\BlogController::class, 'posts'])->name('allposts');
+    Route::get('/posts', [App\Http\Controllers\BlogController::class, 'allPosts'])->name('allposts');
 
     Route::get('/{slug}', [App\Http\Controllers\BlogController::class, 'viewPost'])->name('post');
 });
