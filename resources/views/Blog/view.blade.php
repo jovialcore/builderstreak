@@ -17,7 +17,7 @@
                     style="width: 50px; height: 50px; object-fit: cover;">
                 <div>
                     <p class="mb-1 "> <span class="fw-bold">Chidiebere, </span> created <a href="https://builderstreak.com"
-                            target="_blank">builderstreak.com</a> & <a href="https://builderstreak.com"
+                            target="_blank">builderstreak.com</a> & <a href="https://whatcompanystack.com"
                             target="_blank">whatcompanystack.com</a> </p>
                     <div>
                         <a href="https://x.com/jovial_core" target="_blank" class="me-2">
