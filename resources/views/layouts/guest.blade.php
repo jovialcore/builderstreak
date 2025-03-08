@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BuilderStreak - Track and Celebrate Your Building Journey</title>
+    <title> BuilderStreak - @yield('title', 'Track and Celebrate Your Building Journey') </title>
     <meta name="description"
         content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency." />
 
@@ -12,7 +12,7 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="BuilderStreak - Track and Celebrate Your Building Journey">
+    <meta property="og:title" content=" BuilderStreak - @yield('title', 'Track and Celebrate Your Building Journey') ">
     <meta property="og:description"
         content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency.">
     <meta property="og:url" content="{{ config('app.url') }}">
@@ -21,7 +21,7 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="BuilderStreak - Track and Celebrate Your Building Journey">
+    <meta name="twitter:title" content="">
     <meta name="twitter:description"
         content="BuilderStreak helps you document your building journey, track progress, share milestones, and celebrate creative growth. Whether you're coding, designing, or building in public, showcase your story with inspiring transparency.">
     <meta name="twitter:image"
@@ -155,7 +155,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg fixed-top" style="background: #f7f7f7">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">BuilderStreak</a>
+            <a class="navbar-brand fw-bold" href="/">BuilderStreak</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -165,19 +165,20 @@
                         <a class="nav-link" href="#features">Features</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{route('blog.allposts')}}">Blog</a>
+                        <a class="nav-link" href="{{ route('blog.allposts') }}">Blog</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#pricing">Pricing</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-primary ms-2" href="{{ route('auth.continueWithGoogle') }}">Get Started </a </li>
+                        <a class="btn btn-primary ms-2" href="{{ route('auth.continueWithGoogle') }}">Get Started </a
+                            </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-        @yield('content')
+    @yield('content')
 
     <!-- Footer -->
     <footer class="footer">
