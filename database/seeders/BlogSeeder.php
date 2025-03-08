@@ -20,7 +20,7 @@ class BlogSeeder extends Seeder
 
         $allData = [
             [
-                'title' => "Happy Women's Day ",
+                'title' => "Happy International Women's Day ",
                 'content' => " <p> Nature is often referred to as a mother, and the gift of womanhood is truly a blessing to humanity. Nurturing, caring, and navigating life—which happens to be part of the beautiful journey. </p>
 
 
@@ -33,7 +33,7 @@ class BlogSeeder extends Seeder
 
             [
                 'title' => "BuilderStreak: How Streak timeline Works",
-                'content' => "Your streak on builderstreak.com has a start date and an end date. For example, when you commit to a 7-day streak, we track your progress starting from the start date (e.g., December 7, 2024) and ending on the end date",
+                'content' => "Your streak on builderstreak.com has a start date and an end date. </p> <p>For example, when you commit to a 7-day streak, we track your progress starting from the start date (e.g., December 7, 2024) and ending on the end date  (e.g., December 14, 2024). </p> That's your window to build, share, and inspire.</p> <p> We follow along using the #buildInPublic hashtag to keep an eye on your trail of progress (your tweets). Once your streak ends, we stop monitoring your updates. But don't worry—the footprints you've left behind are yours to revisit and celebrate! </p> <p> Cheers to building and auto-documenting your journey!  </p>",
             ],
 
         ];
