@@ -21,7 +21,14 @@ class BlogSeeder extends Seeder
         $allData = [
             [
                 'title' => "Happy Women's Day ",
-                'content' => " Nature is often referred to as a mother, and the gift of womanhood is truly a blessing to humanity. Nurturing, caring, and navigating life—which happens to be part of the beautiful journey.\n\nTo all the amazing women out there, balancing life and their career paths, you are a true inspiration and a point of reference for us all. You are, indeed, incredible.\n\nHappy International Women’s Day from all of us at Builderstreak.",
+                'content' => " <p> Nature is often referred to as a mother, and the gift of womanhood is truly a blessing to humanity. Nurturing, caring, and navigating life—which happens to be part of the beautiful journey. </p>
+
+
+<p>To all the amazing women out there, balancing life and their career paths, you are a true inspiration and a point of reference for us all.  </p>
+
+
+<p>You are, indeed, incredible. 
+</p> <p> Happy International Women’s Day! </p>.",
             ],
 
             [
@@ -33,9 +40,8 @@ class BlogSeeder extends Seeder
 
         foreach ($allData as $key => $post) {
 
-            $post['slug']  = Str::slug($post['title'] . '-' .Str::random(5));
+            $post['slug']  = Str::slug($post['title'] . '-' . Str::random(5));
             Blog::create($post);
-          
         }
     }
 }
