@@ -7,7 +7,7 @@
                 <h2 class="fw-bold">Blog</h2>
                 <p class="text-muted">Keep a record  of  your building journey with us.</p>
             </div>
-            <div class="row justify-content-center ">
+            <div class="row justify-content-center position-relative">
                 <div class="col-md-12  p-4  bg-light">
                     <div class="d-flex align-items-center">
                         <h3 class="fw-bold mb-0">Happy Women's Day</h3>
@@ -15,6 +15,8 @@
                     </div>
 
                     <p class="mt-2 text-muted"> Wishing all the amazing women out there a happy new women's day. Marking our first </p>
+
+                    <a class="stretched-link" href=""></a>
                 </div>
 
             </div>
