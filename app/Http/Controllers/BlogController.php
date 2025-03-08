@@ -15,11 +15,12 @@ class BlogController extends Controller
     public function allPosts()
     {
         try {
-            $allBlogPost =   $this->blogService->getAllBlogPost();
+            // $allBlogPost =   $this->blogService->getAllBlogPost();
 
-            return view('blog.view', compact('$allBlogPost'));
+            return view('Blog.index');
 
         } catch (\Throwable $th) {
+            throw $th;
             return redirect()->back()->with('error', 'Something went wrong. Please try again');
         }
     }
