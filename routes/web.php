@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
 
-    return view('index');
+    return view('homepage');
 })->name('index');
 
 
@@ -43,9 +43,7 @@ Auth::routes([
 
 Route::prefix('/auth')->name('auth.')->group(function () {
 
-
     Route::get('/redirect', [App\Http\Controllers\GoogleAuthenticationController::class, 'redirect'])->name('redirect');
-
 
     Route::get('/callback', [App\Http\Controllers\GoogleAuthenticationController::class, 'callback'])->name('callback');
 
@@ -66,6 +64,14 @@ Route::prefix('/streak')->name('streak.')->group(function () {
 });
 
 
+
+Route::prefix('/blog')->name('blog.')->group(function(){
+
+
+    Route::get('/posts', [App\Http\Controllers\BlogController::class, 'posts'])->name('allposts');
+
+    Route::get('/{slug}', [App\Http\Controllers\BlogController::class, 'viewPost'])->name('post');
+});
 Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
@@ -77,8 +83,6 @@ Route::middleware('auth')->group(function () {
 
 
         Route::get('/x/authorize/callback', [App\Http\Controllers\xAuthorizerController::class, 'callback'])->name('x-authorize.callback');
-
-
 
 
         Route::middleware('xauth')->group(function () {
