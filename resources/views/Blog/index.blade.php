@@ -1,7 +1,7 @@
 @extends('layouts.guest')
 
 @section('content')
-    <section id="pricing" class="py-5 mt-5 " style="">
+    <section id="pricing" class="py-5 mt-5">
         <div class="container blog">
             <div class="text-center mb-5">
                 <h2 class="fw-bold">Blog</h2>
@@ -9,15 +9,18 @@
             </div>
 
             @foreach ($allBlogPost as $post)
-                <div class="col-md-12  p-4  bg-light mt-3 position-relative">
+                <div class="col-md-12 p-4 bg-light mt-3 position-relative">
                     <div class="d-flex align-items-center">
                         <h3 class="fw-bold mb-0"> {{ $post->title }}</h3>
                         <span class="ms-3 text-muted"> {{ $post->created_at }}</span>
                     </div>
 
-                    <p class="mt-2 text-muted">{{ $post->content }}</p>
+                    <!-- Shorten the content and add ellipsis -->
+                    <p class="mt-2 text-muted">
+                        {!! Illuminate\Support\Str::limit($post->content, 100, '...') !!}
+                    </p>
 
-                    <a class="stretched-link" href="{{route('blog.post', $post)}}"></a>
+                    <a class="stretched-link" href="{{ route('blog.post', $post) }}"></a>
                 </div>
             @endforeach
         </div>
