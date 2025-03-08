@@ -10,9 +10,9 @@
 
             @foreach ($allBlogPost as $post)
                 <div class="col-md-12 p-4 bg-light mt-3 position-relative">
-                    <div class="d-flex align-items-center">
+                    <div class="d-sm-flex d-inline align-items-center " style="border: 3px">
                         <h3 class="fw-bold mb-0"> {{ $post->title }}</h3>
-                        <span class="ms-3 text-muted"> {{ $post->created_at }}</span>
+                        <span class="ms-auto ms-sm-3 text-muted"> {{ $post->created_at->diffForHumans() }}</span>
                     </div>
 
                     <!-- Shorten the content and add ellipsis -->
