@@ -56,6 +56,8 @@ class StreakController extends Controller
         }
     }
 
+    
+
     public function streakStory($urlSlug, Request $request)
     {
         $streakStory = $this->streakService->streakStory($urlSlug, $request);
