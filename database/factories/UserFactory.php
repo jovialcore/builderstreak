@@ -25,8 +25,12 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
+            'email' => 'chidi@builderstreak.com',
             'email_verified_at' => now(),
+            'google_id' => fake()->uuid(),
+            'bds_username' => fake()->username(),
+            'x_authorized' => 1,
+            'x_username' => 'jovial_core',
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
