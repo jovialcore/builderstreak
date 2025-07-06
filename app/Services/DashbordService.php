@@ -15,61 +15,58 @@ class DashbordService
 
     public function getStreakDetails(): array|bool
     {
-
-
         $streakQuery = new Streak();
 
-        $streak = $streakQuery->with('streakTweets')->withCount('streakTweets')->where('user_id', Auth::id())->where('status', Streak::ACTIVE)->first();
+        $streak = $streakQuery->with('streakTweets')->withCount('streakTweets')
+            ->where('user_id', Auth::id())
+            ->where('status', Streak::ACTIVE)
+            ->first();
 
         if (!$streak) {
             return false;
         }
 
         $startDate = Carbon::parse($streak->start_date);
+        $endDate = Carbon::parse($streak->end_date);
+        $todayDate = Carbon::now();
 
-        $topStreaks = $streakQuery->where('user_id', Auth::id())->get() ?? []; // this is bad. fix
+        $topStreaks = $streakQuery->where('user_id', Auth::id())->get() ?? []; 
 
         $activeStreakUrl = $streak->url_slug ?? [];
 
         $streakTiny = $streak;
 
         $totalDays = $this->getTotalDays($streak);
-
-        $remainingDaysLeft = (int)   $totalDays - (int) floor($this->getRmainingDaysLeft($startDate));
-
-        $totalDaysCompleted =  (int) floor($this->getRmainingDaysLeft($startDate));
+        $remainingDaysLeft = $this->getRemainingDaysLeft($endDate);
         
-        $percentage = ($totalDaysCompleted  / $totalDays) * 100;
-
+        $totalDaysCompleted = max(0, $totalDays - $remainingDaysLeft);
+        $totalDaysCompleted = min($totalDaysCompleted, $totalDays);
+        
+        $percentage = $totalDays > 0 ? min(100, ($totalDaysCompleted / $totalDays) * 100) : 0;
         $percentageLeft = (int) floor($percentage);
-
-
-
 
         return compact('percentageLeft', 'remainingDaysLeft', 'totalDays', 'streakTiny', 'topStreaks');
     }
 
 
-    private function getTotalDays(Streak $streak): string
+    private function getTotalDays(Streak $streak): int
     {
-
-
-
         $startDate = Carbon::parse($streak->start_date);
         $endDate = Carbon::parse($streak->end_date);
 
-        $totalDays = (int) floor($startDate->diffInDays($endDate));
-
+        $totalDays = (int) $startDate->diffInDays($endDate) + 1;
 
         return $totalDays;
     }
 
-    private function getRmainingDaysLeft(Carbon $startDate): string
+    private function getRemainingDaysLeft(Carbon $endDate): int
     {
         $todayDate = Carbon::now();
-        $remainingDays = $startDate->diffInDays($todayDate);
-
-
-        return $remainingDays;
+        
+        if ($endDate->greaterThan($todayDate)) {
+            return (int) $todayDate->diffInDays($endDate);
+        }
+        
+        return 0;
     }
 }

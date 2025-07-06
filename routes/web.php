@@ -35,9 +35,20 @@ Auth::routes([
     'login' => false,
     'register' => false, 
     'reset' => false, 
-    'verify' => false, 
+    'verify' => false,
 ]);
 
+Route::get('/dev/login', function () {
+    if (app()->environment('local')) {
+        $user = \App\Models\User::where('email', 'chidi@builderstreak.com')->first();
+        if ($user) {
+            \Illuminate\Support\Facades\Auth::login($user);
+            return redirect('/dashboard');
+        }
+        return 'User not found.';
+    }
+    abort(404);
+});
 
 
 
