@@ -15,12 +15,11 @@ class DashbordService
 
     public function getStreakDetails(): array|bool
     {
+
+
         $streakQuery = new Streak();
 
-        $streak = $streakQuery->with('streakTweets')->withCount('streakTweets')
-            ->where('user_id', Auth::id())
-            ->where('status', Streak::ACTIVE)
-            ->first();
+        $streak = $streakQuery->with('streakTweets')->withCount('streakTweets')->where('user_id', Auth::id())->where('status', Streak::ACTIVE)->first();
 
         if (!$streak) {
             return false;
@@ -28,9 +27,8 @@ class DashbordService
 
         $startDate = Carbon::parse($streak->start_date);
         $endDate = Carbon::parse($streak->end_date);
-        $todayDate = Carbon::now();
 
-        $topStreaks = $streakQuery->where('user_id', Auth::id())->get() ?? []; 
+        $topStreaks = $streakQuery->where('user_id', Auth::id())->get() ?? []; // this is bad. fix
 
         $activeStreakUrl = $streak->url_slug ?? [];
 
@@ -38,11 +36,11 @@ class DashbordService
 
         $totalDays = $this->getTotalDays($streak);
         $remainingDaysLeft = $this->getRemainingDaysLeft($endDate);
+        $totalDaysCompleted = $totalDays - $remainingDaysLeft;
         
-        $totalDaysCompleted = max(0, $totalDays - $remainingDaysLeft);
-        $totalDaysCompleted = min($totalDaysCompleted, $totalDays);
-        
-        $percentage = $totalDays > 0 ? min(100, ($totalDaysCompleted / $totalDays) * 100) : 0;
+
+        $percentage = ($totalDaysCompleted  / $totalDays) * 100;
+
         $percentageLeft = (int) floor($percentage);
 
         return compact('percentageLeft', 'remainingDaysLeft', 'totalDays', 'streakTiny', 'topStreaks');
@@ -53,20 +51,16 @@ class DashbordService
     {
         $startDate = Carbon::parse($streak->start_date);
         $endDate = Carbon::parse($streak->end_date);
-
         $totalDays = (int) $startDate->diffInDays($endDate) + 1;
-
         return $totalDays;
     }
 
     private function getRemainingDaysLeft(Carbon $endDate): int
     {
         $todayDate = Carbon::now();
-        
         if ($endDate->greaterThan($todayDate)) {
             return (int) $todayDate->diffInDays($endDate);
         }
-        
         return 0;
     }
 }
