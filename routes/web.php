@@ -85,7 +85,7 @@ Route::prefix('/blog')->name('blog.')->group(function(){
 });
 Route::middleware('auth')->group(function () {
 
-    Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+    Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 
     Route::prefix('/streak')->name('streak.')->group(function () {

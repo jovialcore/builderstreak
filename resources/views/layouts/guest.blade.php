@@ -171,8 +171,13 @@
                         <a class="nav-link" href="#pricing">Pricing</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-primary ms-2" href="{{ route('auth.continueWithGoogle') }}">Get Started </a
-                            </li>
+                        @if (auth()->check())
+                            <a class="btn btn-primary btn-sm ms-2" href="{{ route('dashboard') }}">Dashboard</a>
+                        @else
+                            <a class="btn btn-primary btn-sm ms-2" href="{{ route('auth.continueWithGoogle') }}">Get Started
+                                </a>
+                        @endif
+                    </li>
                 </ul>
             </div>
         </div>

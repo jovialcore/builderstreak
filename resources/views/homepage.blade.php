@@ -13,9 +13,17 @@
                         coding for
                         100 days or building in public, leave a trail that inspires.</p>
                     <div class="d-flex gap-3 ">
-                        <a href="{{ route('auth.continueWithGoogle') }}" class="btn btn-primary mx-auto mx-md-0 ms-md-start">
-                            Get started
-                            ✍️</a>
+                        @if (auth()->check())
+                            <a href="{{ route('dashboard') }}"
+                                class="btn btn-primary mx-auto mx-md-0 ms-md-start">
+                               Dashboard
+                            </a>
+                        @else
+                            <a href="{{ route('auth.continueWithGoogle') }}"
+                                class="btn btn-primary mx-auto mx-md-0 ms-md-start">
+                                Get started
+                                ✍️</a>
+                        @endif
                     </div>
                 </div>
                 <div class="col-lg-6 d-none d-lg-flex">
@@ -81,7 +89,7 @@
                             <li class="mb-2">✓ Sharable Profle handles</li>
 
                         </ul>
-                        <a href="{{ route('auth.continueWithGoogle') }}" class="btn btn-primary w-100">Get Started</a>
+                        <a href="{{ route('auth.continueWithGoogle') }}" class="btn btn-primary w-100">Get Started </a>
                     </div>
                 </div>
                 <div class="col-md-4">
