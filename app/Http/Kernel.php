@@ -66,8 +66,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'private-streak' => \App\Http\Middleware\StreakMiddleware::class,
         'OneStreakAtATime' => \App\Http\Middleware\OneStreakAtATimeMiddleware::class,
-        'xauth' => \App\Http\Middleware\XAuthorizationCheck::class
-
-
+        'xauth' => \App\Http\Middleware\XAuthorizationCheck::class,
+        'github' => \App\Http\Middleware\GithubMiddleware::class
     ];
 }

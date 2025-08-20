@@ -19,14 +19,24 @@
                                         <i class="bi bi-arrow-repeat fs-1 text-primary"></i>
                                     </div>
                                     <h5>Start Fresh</h5>
-                                    <p class="text-muted mb-3">Begin tracking new commits from today onwards</p>
+                                    <p class="text-muted mb-2">Generate a story from your core github activity from today!</p>
                                     <form action="{{ route('github.start-tracking') }}" method="POST" class="mt-auto">
                                         @csrf
                                         <input type="hidden" name="repository" value="{{ $repositoryName }}">
                                         <input type="hidden" name="tracking_type" value="fresh">
-                                        <button type="submit" class="btn btn-sm btn-outline-secondary ">
-                                            Start Fresh Tracking
-                                        </button>
+
+
+                                        <input type="checkbox" name="tracking_type" value="commits" checked>
+                                        <label for="commits">Commits</label>
+
+                                        <input type="checkbox" name="tracking_type" value="pull_requests" checked>
+                                        <label for="pull_requests">Pull Requests</label>
+
+                                        <div class="mt-3">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary ">
+                                                Start Fresh Tracking
+                                            </button>
+                                        </div>
                                     </form>
                                 </div>
                             </div>
@@ -37,7 +47,8 @@
                                     </div>
                                     <h5>Custom Start Date</h5>
                                     <p class="text-muted mb-3">Track commits starting from a specific date</p>
-                                    <form action="{{ route('github.start-tracking') }}" method="POST" class="needs-validation mt-auto" novalidate>
+                                    <form action="{{ route('github.start-tracking') }}" method="POST"
+                                        class="needs-validation mt-auto" novalidate>
                                         @csrf
                                         <input type="hidden" name="repository" value="{{ $repositoryName }}">
                                         <input type="hidden" name="tracking_type" value="custom">
