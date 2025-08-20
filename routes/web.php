@@ -2,8 +2,6 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
-use Laravel\Socialite\Facades\Socialite;
-use App\Http\Controllers\UserController;
 
 use App\Http\Controllers\ImageController;
 use Illuminate\Support\Facades\Auth;
@@ -116,6 +114,15 @@ Route::middleware('auth')->group(function () {
     });
 });
 
+// GitHub Integration Routes
+Route::prefix('github')->name('github.')->middleware(['auth'])->group(function () {
+    Route::get('/', [App\Http\Controllers\GitHubController::class, 'index'])->name('index');
+    Route::get('/authorize', [App\Http\Controllers\GitHubController::class, 'redirectToGitHub'])->name('authorize');
+    Route::get('/callback', [App\Http\Controllers\GitHubController::class, 'handleGitHubCallback'])->name('callback');
+    Route::post('/select-project', [App\Http\Controllers\GitHubController::class, 'selectProject'])->name('select-project');
+    Route::get('/tracking-options', [App\Http\Controllers\GitHubController::class, 'showTrackingOptions'])->name('tracking-options');
+    Route::post('/start-tracking', [App\Http\Controllers\GitHubController::class, 'startTracking'])->name('start-tracking');
+});
 
 Route::prefix('/account')->name('account.')->group(function () {
 
