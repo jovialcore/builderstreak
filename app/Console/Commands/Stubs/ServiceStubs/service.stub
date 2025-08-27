@@ -1,8 +1,9 @@
-<?php 
-  namespace {{ namespace }};
+<?php
 
-    class {{ class }}
-    {
-    
-    }
+namespace {{ namespace }};
+
+class {{ class }}
+{
+  public function __construct() {}
+}
         

@@ -55,24 +55,32 @@ class MakeServiceCommand extends GeneratorCommand
 
 
     /**
-     *  Create the stub 
+     *  Create the stub file
      *  @return void 
      */
     protected function createStub(): void
     { 
-        $stub =  "<?php 
-  namespace {{ namespace }};
-
-    class {{ class }}
-    {
-    
-    }
-        ";
-
         $path = $this->getStubPath();
 
         $realPath = $this->makeDirectory($path);
 
-        $this->files->put($realPath, $stub);
+        $this->files->put($realPath, $this->getStubContent());
+    }
+
+    /**
+     * Get the stub content
+     * 
+     * @return string
+     */
+    private function getStubContent(): string {
+        return "<?php
+
+namespace {{ namespace }};
+
+class {{ class }}
+{
+  public function __construct() {}
+}
+        ";
     }
 }
