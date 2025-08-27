@@ -52,6 +52,8 @@ class GitHubController extends Controller
 
     public function handleGitHubCallback(Request $request)
     {
+
+        
         // Implementation for GitHub OAuth callback
     }
     
