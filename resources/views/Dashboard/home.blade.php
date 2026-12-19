@@ -28,46 +28,12 @@
             </div>
         </div>
 
-        {{-- 
-        <div class="col-lg-4 mb-4 order-0 col-4">
-
-            <div class="card">
-                <div class="d-flex align-items-end row">
-                    <div class="col-sm-12">
-                        <div class="card-body">
-                            <h5 class="card-title text-primary">Welcome back, {{ auth()->user()->name }} 👋</h5>
-                            <p class="mb-4">
-                                @if (isset($details['percentageLeft']))
-                                    You have completed <span
-                                        class="fw-medium"><b>{{ $details['percentageLeft'] . '%' ?? 0 . '%' }}</b></span> of
-                                    your
-                                    active
-                                    streak.
-                                @else
-                                    You have no active streak.
-                                @endif
-
-
-
-                            </p>
-
-                            @if (isset($details['streakTiny']))
-                                <a href="{{ route('streak.view', $details['streakTiny']->url_slug) }}"
-                                    class="btn btn-sm btn-outline-primary">View Streak</a>
-                            @else
-                                <a href="{{ route('streak.create') }}" class="btn btn-sm btn-primary">Create a streak 💪</a>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> --}}
 
 
 
         <div class="col-sm-3 col-6 mb-4">
-            <div class="card">
-                <div class="card-body">
+            <div class="card border shadow-none">
+                <div class="card-body shadow-none">
                     <div class=" mb-2 flex-grow-1 d-flex align-items-center">
                         <div class="avatar">
                             <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
@@ -105,8 +71,8 @@
 
 
         <div class="col-sm-3 col-6 mb-4">
-            <div class="card">
-                <div class="card-body">
+            <div class="card shadow-none">
+                <div class="card-body shadow-none">
                     <div class=" mb-2 flex-grow-1 d-flex align-items-center">
                         <div class="avatar">
                             <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
@@ -139,8 +105,8 @@
 
 
         <div class="col-sm-3 col-6 mb-4">
-            <div class="card">
-                <div class="card-body">
+            <div class="card border shadow-none">
+                <div class="card-body shadow-none">
                     <div class=" mb-2 flex-grow-1 d-flex align-items-center">
                         <div class="avatar">
                             <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
@@ -174,8 +140,8 @@
 
 
         <div class="col-sm-3 col-6 mb-4 ">
-            <div class="card">
-                <div class="card-body">
+            <div class="card border shadow-none">
+                <div class="card-body shadow-none">
                     <div class=" mb-2 flex-grow-1 d-flex align-items-center">
                         <div class="avatar">
                             <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card" class="rounded me-2" />
@@ -206,8 +172,8 @@
 
 
         {{-- <div class="col-lg-6 col-md-12 col-6 mb-4">
-                    <div class="card">
-                        <div class="card-body">
+                    <div class="card border shadow-none">
+                        <div class="card-body shadow-none">
                             <div class="d-flex justify-content-between flex-sm-row flex-column gap-3">
                                 <div class="d-flex flex-sm-column flex-row align-items-start justify-content-between">
                                     <div class="card-title">
@@ -228,8 +194,8 @@
 
 
     <!-- Hoverable Table rows -->
-    <div class="card">
-        <h5 class="card-header">Top 10 Streaks !</h5>
+    <div class="card border shadow-none">
+        <h5 class="card-header shadow-none bg-white border-0">Top 10 Streaks !</h5>
         <div class="table-responsive text-nowrap">
             <table class="table table-hover">
                 <thead>

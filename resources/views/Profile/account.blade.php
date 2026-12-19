@@ -17,8 +17,8 @@
                 </li>
 
             </ul> --}}
-            <div class="card mb-4">
-                <h5 class="card-header">Profile Details</h5>
+            <div class="card mb-4 shadow-none">
+                <h5 class="card-header shadow-none bg-white border-0">Profile Details</h5>
                 <!-- Account -->
                 <hr class="my-0" />
                 <div class="card-body">
@@ -85,8 +85,8 @@
                 </div>
                 <!-- /Account -->
             </div>
-            {{-- <div class="card">
-                    <h5 class="card-header">Delete Account</h5>
+            {{-- <div class="card shadow-none">
+                    <h5 class="card-header shadow-none bg-white border-0">Delete Account</h5>
                     <div class="card-body">
                         <div class="mb-3 col-12 mb-0">
                             <div class="alert alert-warning">

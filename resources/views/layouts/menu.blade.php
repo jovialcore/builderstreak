@@ -110,6 +110,14 @@ $streakUrl = streak_url_slug();
             </a>
         </li>
 
+        <!-- GitHub Integration -->
+        <li class="menu-item">
+            <a href="{{ route('github.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bxl-github"></i>
+                <div data-i18n="Basic">GitHub</div>
+            </a>
+        </li>
+        
         {{-- <li class="menu-item">
             <a href="{{route('account.billing')}}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-wallet "></i>
